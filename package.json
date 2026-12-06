@@ -1,21 +1,26 @@
 {
-  "name": "turbo",
+  "name": "marketplace",
   "private": true,
-  "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
-  },
-  "devDependencies": {
-    "prettier": "3.9.6",
-    "supabase": "^3.5.0",
-    "turbo": "^2.11.13",
-    "typescript": "7.0.2"
-  },
-  "packageManager": "pnpm@11.25.0",
+  "version": "0.0.0",
+  "description": "Online marketplace: seller registration, seller profiles and product photos (prototype)",
   "engines": {
-    "node": ">=24"
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:status": "supabase status",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:new": "supabase migration new"
   }
 }

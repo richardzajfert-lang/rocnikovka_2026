@@ -1,3 +1,13 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# pnpm blocks dependency install scripts by default. These packages need theirs
+# (the Supabase CLI downloads its binary this way). If pnpm still reports
+# "ignored build scripts", run `pnpm approve-builds` and tick what you trust.
+onlyBuiltDependencies:
+  - supabase
+  - esbuild
+  - sharp
+  - unrs-resolver
+  - "@tailwindcss/oxide"

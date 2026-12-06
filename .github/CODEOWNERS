@@ -1,0 +1,8 @@
+# Replace GITHUB_USERNAME with your GitHub username (keep the leading @).
+# Code owners are requested for review automatically. With branch protection
+# ("Require review from Code Owners") this becomes enforced; see docs/github-setup.md.
+
+*                  @GITHUB_USERNAME
+/supabase/         @GITHUB_USERNAME
+/.github/          @GITHUB_USERNAME
+/.claude/          @GITHUB_USERNAME

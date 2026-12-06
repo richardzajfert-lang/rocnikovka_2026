@@ -1,0 +1,3 @@
+# Always use LF line endings in the repository so Windows, CI (Ubuntu) and
+# AI tools produce identical files and diffs.
+* text=auto eol=lf
