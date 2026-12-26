@@ -1,0 +1,226 @@
+import type { ReactNode } from "react";
+import { Accordion, AccordionItem } from "@/components/ui/accordion";
+import { BlackBlock } from "@/components/ui/black-block";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Chip, ChipRadioGroup } from "@/components/ui/chip";
+import { ICON_NAMES, Icon } from "@/components/ui/icon";
+import { Image } from "@/components/ui/image";
+import { Input } from "@/components/ui/input";
+import { Logo } from "@/components/ui/logo";
+import { ChipToggleDemo, PriceRangeDemo, SortSelectDemo } from "./interactive-demos";
+import { Section } from "./section";
+
+/** One state of a component with its name. */
+function State({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <div>
+      <p className="mb-2 text-caption opacity-75">{name}</p>
+      {children}
+    </div>
+  );
+}
+
+// `data-hover` forces the hover look, see the `hovered` variant in globals.css.
+const HOVER = { "data-hover": "" };
+
+export function ComponentsShowcase() {
+  return (
+    <>
+      <Section id="logo" title="Logo">
+        <div className="grid gap-grid md:grid-cols-2">
+          <div className="rounded-block border border-line p-block-pad">
+            <Logo />
+          </div>
+          <BlackBlock aria-label="Logo na černém">
+            <Logo />
+          </BlackBlock>
+        </div>
+      </Section>
+
+      <Section id="ikony" title="Ikony">
+        <ul className="flex flex-wrap gap-6">
+          {ICON_NAMES.map((name) => (
+            <li key={name} className="flex w-20 flex-col items-center gap-2 text-caption">
+              <Icon name={name} size={24} />
+              {name}
+            </li>
+          ))}
+          <li className="flex w-20 flex-col items-center gap-2 text-caption">
+            <Icon name="heart" size={24} filled />
+            heart (plné)
+          </li>
+        </ul>
+      </Section>
+
+      <Section id="tlacitka" title="Tlačítka">
+        <div className="flex flex-wrap gap-6">
+          <State name="Primární">
+            <Button>Do košíku</Button>
+          </State>
+          <State name="Primární, hover">
+            <Button {...HOVER}>Do košíku</Button>
+          </State>
+          <State name="Vedlejší">
+            <Button variant="secondary">Zrušit filtry</Button>
+          </State>
+          <State name="Vedlejší, hover">
+            <Button variant="secondary" {...HOVER}>
+              Zrušit filtry
+            </Button>
+          </State>
+          <State name="Neaktivní">
+            <Button disabled>Vyprodáno</Button>
+          </State>
+        </div>
+        <BlackBlock aria-label="Tlačítka na černém" className="mt-8 flex flex-wrap gap-6">
+          <State name="Na černém">
+            <Button variant="on-dark">Zobrazit profil</Button>
+          </State>
+          <State name="Na černém, hover">
+            <Button variant="on-dark" {...HOVER}>
+              Zobrazit profil
+            </Button>
+          </State>
+          <State name="Na černém, obrys">
+            <Button variant="on-dark-outline">Napsat tvůrci</Button>
+          </State>
+          <State name="Na černém, obrys, hover">
+            <Button variant="on-dark-outline" {...HOVER}>
+              Napsat tvůrci
+            </Button>
+          </State>
+        </BlackBlock>
+      </Section>
+
+      <Section id="chipy" title="Chipy">
+        <div className="flex flex-wrap gap-6">
+          <State name="Výchozí">
+            <Chip>Kůže</Chip>
+          </State>
+          <State name="Hover">
+            <Chip {...HOVER}>Kůže</Chip>
+          </State>
+          <State name="Vybraný">
+            <Chip selected>Stříbro</Chip>
+          </State>
+          <State name="Vybraný, malý">
+            <Chip selected size="sm">
+              Stříbro
+            </Chip>
+          </State>
+          <State name="Neaktivní">
+            <Chip disabled>Vlna</Chip>
+          </State>
+        </div>
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          <State name="Výběr více možností">
+            <div className="flex flex-wrap gap-2.5">
+              <ChipToggleDemo />
+            </div>
+          </State>
+          <ChipRadioGroup
+            legend="Délka řetízku (výběr jedné možnosti)"
+            name="chain-length-demo"
+            options={["40 cm", "45 cm", "50 cm"]}
+            defaultValue="45 cm"
+          />
+        </div>
+      </Section>
+
+      <Section id="formulare" title="Formulářové prvky">
+        <div className="grid gap-8 md:grid-cols-2">
+          <Input label="Jméno" placeholder="Jana Nováková" autoComplete="off" />
+          <Input
+            label="Název obchodu"
+            defaultValue="Moje dílna"
+            hint="Uvidí ho zákazníci."
+            autoComplete="off"
+          />
+          <Input
+            label="E-mail"
+            type="email"
+            defaultValue="jana@"
+            error="Zadejte celou e-mailovou adresu."
+            autoComplete="off"
+          />
+          <Input label="Město" defaultValue="Praha" disabled />
+          <Input
+            label="Hledat"
+            hideLabel
+            icon="search"
+            type="search"
+            placeholder="Hledat výrobky, prodejce…"
+          />
+        </div>
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <State name="Zaškrtávací pole">
+            <div className="w-filters max-w-full">
+              <Checkbox label="Stříbro" count={16} defaultChecked />
+              <Checkbox label="Kůže" count={4} />
+              <Checkbox label="Papír" count={0} disabled />
+              <Checkbox label="Dřevo (vybrané, neaktivní)" disabled defaultChecked />
+            </div>
+          </State>
+          <State name="Rozsah ceny">
+            <PriceRangeDemo />
+          </State>
+          <State name="Řazení">
+            <SortSelectDemo />
+          </State>
+        </div>
+      </Section>
+
+      <Section id="harmonika" title="Harmonika">
+        <div className="grid items-start gap-8 md:grid-cols-2">
+          <Accordion>
+            <AccordionItem title="Popis" defaultOpen>
+              <p className="text-ink-2">Ručně kovaný stříbrný náhrdelník ve tvaru kapky.</p>
+            </AccordionItem>
+            <AccordionItem title="Materiály">
+              <p className="text-ink-2">Stříbro 925/1000.</p>
+            </AccordionItem>
+          </Accordion>
+          <BlackBlock aria-label="Harmonika na černém">
+            <Accordion onDark>
+              <AccordionItem title="Nakupujte" defaultOpen>
+                <p className="text-on-dark-muted">Šperky, dekorace, oblečení</p>
+              </AccordionItem>
+              <AccordionItem title="Pomoc">
+                <p className="text-on-dark-muted">Doprava a platba</p>
+              </AccordionItem>
+            </Accordion>
+          </BlackBlock>
+        </div>
+      </Section>
+
+      <Section id="fotky" title="Fotky">
+        <div className="grid grid-cols-2 gap-grid md:grid-cols-4">
+          <State name="Karta 4:5">
+            <Image
+              path={null}
+              alt="Keramický hrnek Ráno"
+              caption
+              className="aspect-4/5 rounded-card"
+            />
+          </State>
+          <State name="Kategorie 3:4">
+            <Image path={null} alt="Šperky" tone={1} caption className="aspect-3/4 rounded-card" />
+          </State>
+          <State name="Detail 1:1">
+            <Image
+              path={null}
+              alt="Stříbrný náhrdelník"
+              tone={2}
+              caption
+              className="aspect-square rounded-card"
+            />
+          </State>
+          <State name="Avatar">
+            <Image path={null} alt="Atelier Stříbro" tone={4} className="size-30 rounded-pill" />
+          </State>
+        </div>
+      </Section>
+    </>
+  );
+}

@@ -43,6 +43,8 @@
   --text-*: initial;
   --text-hero: clamp(2.5rem, 3.8095vw + 1.5714rem, 5rem);
   --text-hero--line-height: 1.02;
+  --text-logo: clamp(2.0625rem, 1.7143vw + 1.6446rem, 3.1875rem);
+  --text-logo--line-height: 1.1;
   --text-section: clamp(1.875rem, 1.3333vw + 1.55rem, 2.75rem);
   --text-section--line-height: 1.15;
   --text-card-title: 1.1875rem;
@@ -66,6 +68,7 @@
   --spacing-grid: clamp(14px, 0.9524vw + 10.29px, 24px);
   --spacing-block-edge: clamp(12px, 2.6667vw + 1.6px, 40px);
   --spacing-footer-edge: clamp(12px, 1.1429vw + 7.54px, 24px);
+  --spacing-block-pad: clamp(20px, 3.4286vw + 6.63px, 56px);
   --spacing-filters: 280px;
   --container-page: 1440px;
 }
@@ -76,6 +79,18 @@
   --font-heading: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-source-sans), Arial, sans-serif;
   --font-logo: var(--font-playfair), Georgia, serif;
+}
+
+/* Hover on devices that have it. `data-hover` shows the same state in the style guide. */
+@custom-variant hovered {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-hover] {
+    @slot;
+  }
 }
 
 @layer base {
@@ -121,4 +136,52 @@
   letter-spacing: var(--text-button--letter-spacing);
   font-weight: 600;
   text-transform: uppercase;
+}
+
+/*
+ * One of the two overlaid <input type="range"> in PriceRange. The track lets clicks through,
+ * only the thumb can be grabbed.
+ */
+@utility range-thumb {
+  appearance: none;
+  pointer-events: none;
+  background: transparent;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    pointer-events: auto;
+    cursor: grab;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+  }
+
+  &::-moz-range-thumb {
+    pointer-events: auto;
+    cursor: grab;
+    width: 16px;
+    height: 16px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
 }

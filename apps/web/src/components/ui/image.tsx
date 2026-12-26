@@ -1,0 +1,54 @@
+import NextImage from "next/image";
+import { cn } from "@/lib/cn";
+
+const TONES = ["bg-photo-1", "bg-photo-2", "bg-photo-3", "bg-photo-4", "bg-photo-5"] as const;
+
+interface ImageProps {
+  /** Path in the `media` bucket; `null` renders the placeholder. */
+  path: string | null;
+  alt: string;
+  /** Shade of the placeholder, e.g. the position in a list. */
+  tone?: number;
+  /** Shows the alt text in the corner of the placeholder. */
+  caption?: boolean;
+  /** Rendered width for the browser, see `sizes` of next/image. */
+  sizes?: string;
+  /** Aspect ratio and radius, e.g. `aspect-4/5 rounded-card`. */
+  className?: string;
+}
+
+/** Public URL of a file in the `media` storage bucket. */
+function mediaUrl(path: string): string {
+  return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/media/${path}`;
+}
+
+/**
+ * Catalog photo filling its box. Without a file it renders a grey placeholder of the same size.
+ * Before real photos are used, allow the storage host in `images.remotePatterns`.
+ */
+export function Image({
+  path,
+  alt,
+  tone = 0,
+  caption = false,
+  sizes = "100vw",
+  className,
+}: ImageProps) {
+  const classes = cn("relative overflow-hidden", TONES[tone % TONES.length], className);
+  if (path !== null) {
+    return (
+      <div className={classes}>
+        <NextImage src={mediaUrl(path)} alt={alt} fill sizes={sizes} className="object-cover" />
+      </div>
+    );
+  }
+  return (
+    <div role="img" aria-label={alt} className={classes}>
+      {caption && (
+        <span className="absolute inset-x-3 bottom-3 text-label text-photo-caption tracking-normal">
+          {alt}
+        </span>
+      )}
+    </div>
+  );
+}

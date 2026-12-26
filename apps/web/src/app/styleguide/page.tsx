@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ComponentsShowcase } from "./components-showcase";
 import { Section } from "./section";
 
 export const metadata: Metadata = { title: "Styleguide" };
@@ -48,11 +49,6 @@ const TYPE_SAMPLES = [
   { token: "text-caption", className: "text-caption text-muted", text: "Domů / Šperky" },
   { token: "type-label", className: "type-label text-muted", text: "Atelier Stříbro" },
   { token: "type-button", className: "type-button", text: "Přidat do košíku" },
-  {
-    token: "font-logo",
-    className: "font-logo text-section font-semibold tracking-[-0.01em]",
-    text: "ByHand",
-  },
 ];
 
 const RADII = [
@@ -70,6 +66,7 @@ const SPACING = [
   { token: "grid", className: "w-grid", use: "Mezera v mřížce výrobků" },
   { token: "block-edge", className: "w-block-edge", use: "Okraj černých bloků" },
   { token: "footer-edge", className: "w-footer-edge", use: "Okraj patičky" },
+  { token: "block-pad", className: "w-block-pad", use: "Vnitřní okraj černých bloků" },
   { token: "filters", className: "w-filters", use: "Šířka panelu filtrů" },
 ];
 
@@ -145,6 +142,8 @@ export default function StyleguidePage() {
           </p>
         </div>
       </Section>
+
+      <ComponentsShowcase />
     </main>
   );
 }
