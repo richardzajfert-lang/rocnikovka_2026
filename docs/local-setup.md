@@ -74,6 +74,10 @@ pnpm install
 
 Web čte lokální databázi, takže před `pnpm dev` musí běžet `pnpm db:start`.
 
+E-maily z registrace a obnovy hesla se lokálně nikam neodesílají, najdete je na
+http://127.0.0.1:54324. Web otevírejte na http://localhost:3000, vedou tam i odkazy v e-mailech.
+Po změně `supabase/config.jsonc` spusťte `pnpm db:stop` a `pnpm db:start`.
+
 ## 5. Formátování, kontrola a první commit
 
 ```powershell

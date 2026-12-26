@@ -1,6 +1,6 @@
 # Úkol 002: Databáze katalogu a napojení webu
 
-Stav: schváleno
+Stav: hotovo (PR #13, #14, #15)
 
 ## Cíl
 

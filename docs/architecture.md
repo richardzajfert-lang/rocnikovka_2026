@@ -14,19 +14,25 @@ packages/shared (Zod schémata, limity obrázků)
 Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipaměti
 ([ADR 0003](adr/0003-cteni-bez-mezipameti.md)).
 
-| Cesta               | Obsah                                                             |
-| ------------------- | ----------------------------------------------------------------- |
-| `/`                 | Homepage                                                          |
-| `/kategorie/[slug]` | Výpis kategorie s filtry, řazením a stránkováním (stav je v URL)  |
-| `/produkt/[slug]`   | Detail produktu                                                   |
-| `/pripravujeme`     | Cíl všeho, co je zatím jen vizuální (košík, přihlášení, oblíbené) |
-| `/styleguide`       | Přehled tokenů a komponent se stavy                               |
+| Cesta                              | Obsah                                                            |
+| ---------------------------------- | ---------------------------------------------------------------- |
+| `/`                                | Homepage                                                         |
+| `/kategorie/[slug]`                | Výpis kategorie s filtry, řazením a stránkováním (stav je v URL) |
+| `/produkt/[slug]`                  | Detail produktu                                                  |
+| `/registrace`, `/prihlaseni`       | Vytvoření účtu a přihlášení                                      |
+| `/zapomenute-heslo`, `/nove-heslo` | Obnova hesla                                                     |
+| `/overeni`                         | Cíl odkazů z e-mailů                                             |
+| `/ucet`                            | Účet přihlášeného, změna hesla, odhlášení                        |
+| `/pripravujeme`                    | Cíl všeho, co je zatím jen vizuální (košík, oblíbené, podmínky)  |
+| `/styleguide`                      | Přehled tokenů a komponent se stavy                              |
 
 - `src/app/globals.css`: jediné místo s hodnotami barev, zaoblení, velikostí a rozměrů.
 - `src/components/`: `ui` (základní prvky), `layout`, `catalog`, `product`, `home`.
 - `src/lib/catalog/data.ts`: jediný modul, který čte katalog. `rows.ts` převádí řádky databáze na
   sdílené typy a ověřuje je.
 - `src/lib/catalog/samples.ts`: vymyšlená data jen pro `/styleguide` a testy.
+- `src/lib/auth/`: přihlášení ([ADR 0004](adr/0004-prihlaseni.md)). `src/proxy.ts` obnovuje končící
+  přihlášení.
 - Sdílené typy katalogu a formátování cen jsou v `packages/shared`.
 
 Filtry platí už v HTML ze serveru, další změny filtruje prohlížeč nad všemi výrobky kategorie. API
@@ -52,7 +58,8 @@ v [zadání 002](tasks/002-databaze-katalog.md).
 
 ## Tok registrace prodejce
 
-1. Uživatel se zaregistruje (Supabase Auth). Trigger vytvoří řádek v `profiles` s rolí `buyer`.
+1. Uživatel se zaregistruje (Supabase Auth). Trigger vytvoří řádek v `profiles` s rolí `buyer`
+   a uloží souhlas s podmínkami.
 2. Přihlášený uživatel odešle žádost: vznikne `seller_profiles` se stavem `pending`.
 3. Admin žádost schválí nebo zamítne funkcí `public.review_seller(...)`. Při schválení se
    uživateli nastaví role `seller`.
