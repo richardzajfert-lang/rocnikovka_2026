@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="cs">
+  <body
+    style="
+      margin: 0;
+      padding: 32px 20px;
+      background: #ffffff;
+      color: #111111;
+      font-family: Arial, sans-serif;
+    "
+  >
+    <div style="max-width: 480px; margin: 0 auto">
+      <p style="margin: 0 0 32px; font-family: Georgia, serif; font-size: 28px; font-weight: bold">
+        ByHand
+      </p>
+      <h1
+        style="margin: 0 0 16px; font-family: Georgia, serif; font-size: 24px; font-weight: normal"
+      >
+        Nastavte si nové heslo
+      </h1>
+      <p style="margin: 0 0 24px; font-size: 16px; line-height: 1.5">
+        Požádali jste o obnovení hesla k účtu na tržišti ByHand.
+      </p>
+      <p style="margin: 0 0 24px">
+        <a
+          href="{{ .SiteURL }}/overeni?typ=heslo&token_hash={{ .TokenHash }}"
+          style="
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 999px;
+            background: #111111;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+          "
+          >Nastavit nové heslo</a
+        >
+      </p>
+      <p style="margin: 0; color: #5c5c5c; font-size: 14px; line-height: 1.5">
+        Odkaz platí jednu hodinu. Pokud jste o nové heslo nežádali, tento e-mail prosím ignorujte.
+        Vaše heslo se nezmění.
+      </p>
+    </div>
+  </body>
+</html>

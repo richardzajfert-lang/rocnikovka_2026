@@ -14,6 +14,8 @@ import { ICON_NAMES, Icon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/ui/logo";
+import { Notice } from "@/components/ui/notice";
+import { PasswordInput } from "@/components/ui/password-input";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SAMPLE_PRODUCTS, SAMPLE_SELLER } from "@/lib/catalog/samples";
 import { COMING_SOON } from "@/lib/navigation";
@@ -176,6 +178,18 @@ export function ComponentsShowcase() {
               <Checkbox label="Papír" count={0} disabled />
               <Checkbox label="Dřevo (vybrané, neaktivní)" disabled defaultChecked />
             </div>
+          </State>
+          <State name="Heslo">
+            <PasswordInput label="Heslo" hint="Alespoň 10 znaků" defaultValue="tajne heslo" />
+          </State>
+          <State name="Souhlas s chybou">
+            <Checkbox
+              label={<>Souhlasím s obchodními podmínkami</>}
+              error="Bez souhlasu účet nevytvoříme"
+            />
+          </State>
+          <State name="Hlášení k celému formuláři">
+            <Notice title="Příliš mnoho pokusů. Zkuste to prosím za chvíli znovu." />
           </State>
           <State name="Rozsah ceny">
             <PriceRangeDemo />

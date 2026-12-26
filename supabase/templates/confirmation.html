@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="cs">
+  <body
+    style="
+      margin: 0;
+      padding: 32px 20px;
+      background: #ffffff;
+      color: #111111;
+      font-family: Arial, sans-serif;
+    "
+  >
+    <div style="max-width: 480px; margin: 0 auto">
+      <p style="margin: 0 0 32px; font-family: Georgia, serif; font-size: 28px; font-weight: bold">
+        ByHand
+      </p>
+      <h1
+        style="margin: 0 0 16px; font-family: Georgia, serif; font-size: 24px; font-weight: normal"
+      >
+        Potvrďte svůj e-mail
+      </h1>
+      <p style="margin: 0 0 24px; font-size: 16px; line-height: 1.5">
+        Děkujeme za registraci na tržišti ByHand. Zbývá jen potvrdit, že tato adresa patří vám.
+      </p>
+      <p style="margin: 0 0 24px">
+        <a
+          href="{{ .SiteURL }}/overeni?typ=registrace&token_hash={{ .TokenHash }}"
+          style="
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 999px;
+            background: #111111;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+          "
+          >Potvrdit e-mail</a
+        >
+      </p>
+      <p style="margin: 0; color: #5c5c5c; font-size: 14px; line-height: 1.5">
+        Odkaz platí jednu hodinu. Pokud jste se neregistrovali, tento e-mail prosím ignorujte.
+      </p>
+    </div>
+  </body>
+</html>
