@@ -72,6 +72,8 @@ pnpm --filter @marketplace/web add @marketplace/shared@workspace:* @supabase/sup
 pnpm install
 ```
 
+Web čte lokální databázi, takže před `pnpm dev` musí běžet `pnpm db:start`.
+
 ## 5. Formátování, kontrola a první commit
 
 ```powershell

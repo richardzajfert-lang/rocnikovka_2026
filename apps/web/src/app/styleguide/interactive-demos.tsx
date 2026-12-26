@@ -1,18 +1,17 @@
 "use client";
 
-import { MATERIAL_LABELS, formatPriceRange, type PriceRange as Range } from "@marketplace/shared";
+import { formatPriceRange, type PriceRange as Range } from "@marketplace/shared";
 import { useState } from "react";
 import { ActiveFilters } from "@/components/catalog/active-filters";
 import { FilterPanel } from "@/components/catalog/filter-panel";
 import { FilterSheet } from "@/components/catalog/filter-sheet";
 import { Pagination } from "@/components/catalog/pagination";
-import { Chip } from "@/components/ui/chip";
+import { Chip, ChipRadioGroup } from "@/components/ui/chip";
 import { PriceRange } from "@/components/ui/price-range";
 import { SortSelect } from "@/components/ui/sort-select";
-import { DEFAULT_SORT, EMPTY_FILTERS, type CatalogFilters } from "@/lib/catalog/filters";
+import { DEFAULT_SORT, EMPTY_FILTERS, toggle, type CatalogFilters } from "@/lib/catalog/filters";
 import { getFilterOptions } from "@/lib/catalog/filter-options";
-import { products } from "@/mock/products";
-import { sellers } from "@/mock/sellers";
+import { SAMPLE_PRODUCTS } from "@/lib/catalog/samples";
 
 export function PriceRangeDemo() {
   const [range, setRange] = useState<Range>({ min: 700, max: 2300 });
@@ -37,32 +36,35 @@ export function SortSelectDemo() {
 }
 
 export function ChipToggleDemo() {
-  const [selected, setSelected] = useState<string[]>(["stribro"]);
-  return Object.entries(MATERIAL_LABELS)
-    .slice(0, 5)
-    .map(([key, label]) => (
-      <Chip
-        key={key}
-        selected={selected.includes(key)}
-        onClick={() =>
-          setSelected((current) =>
-            current.includes(key) ? current.filter((item) => item !== key) : [...current, key],
-          )
-        }
-      >
-        {label}
-      </Chip>
-    ));
+  const [selected, setSelected] = useState<string[]>(["Stříbro"]);
+  return ["Stříbro", "Dřevo", "Kůže", "Přírodní kámen", "Len"].map((label) => (
+    <Chip
+      key={label}
+      selected={selected.includes(label)}
+      onClick={() => setSelected((current) => toggle(current, label))}
+    >
+      {label}
+    </Chip>
+  ));
 }
 
-const DEMO_OPTIONS = getFilterOptions(
-  products.filter((product) => product.categorySlug === "sperky"),
-  [
-    { slug: "nahrdelniky", name: "Náhrdelníky" },
-    { slug: "prsteny", name: "Prsteny" },
-  ],
-  Object.fromEntries(sellers.map(({ slug, name }) => [slug, name])),
-);
+export function ChipRadioDemo() {
+  const [value, setValue] = useState("45 cm");
+  return (
+    <ChipRadioGroup
+      legend="Délka řetízku"
+      name="delka"
+      options={[{ value: "40 cm" }, { value: "45 cm" }, { value: "50 cm", soldOut: true }]}
+      value={value}
+      onChange={setValue}
+    />
+  );
+}
+
+const DEMO_OPTIONS = getFilterOptions(SAMPLE_PRODUCTS, [
+  { slug: "nahrdelniky", name: "Náhrdelníky" },
+  { slug: "prsteny", name: "Prsteny" },
+]);
 
 /** Panel and sheet share one state here. */
 export function FilterDemo() {

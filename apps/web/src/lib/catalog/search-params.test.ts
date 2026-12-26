@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_SORT, EMPTY_FILTERS, type CatalogState } from "./filters";
 import { parseCatalogState, toQueryString } from "./search-params";
 
-const allowed = { subcategories: ["prsteny"], sellers: ["atelier-stribro", "drevo-marek"] };
+const allowed = {
+  subcategories: ["prsteny"],
+  materials: ["stribro", "drevo"],
+  sellers: ["atelier-stribro", "drevo-marek"],
+};
 const parse = (query: string) => parseCatalogState(new URLSearchParams(query), allowed);
 const defaults: CatalogState = { filters: EMPTY_FILTERS, sort: DEFAULT_SORT, page: 1 };
 

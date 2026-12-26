@@ -1,12 +1,11 @@
 "use client";
 
 import { formatProductCount, type Category, type Product } from "@marketplace/shared";
-import { Suspense, useRef } from "react";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { SortSelect } from "@/components/ui/sort-select";
-import { getFilterOptions, type FilterOptions } from "@/lib/catalog/filter-options";
+import { getFilterOptions } from "@/lib/catalog/filter-options";
 import {
-  DEFAULT_SORT,
   EMPTY_FILTERS,
   PAGE_SIZE,
   filterProducts,
@@ -16,66 +15,29 @@ import {
   type UpdateFilters,
 } from "@/lib/catalog/filters";
 import { toQueryString } from "@/lib/catalog/search-params";
-import { useCatalogState, type UpdateCatalogState } from "@/lib/catalog/use-catalog-state";
+import { useCatalogState } from "@/lib/catalog/use-catalog-state";
 import { ActiveFilters } from "./active-filters";
 import { CategoryIntro } from "./category-intro";
 import { CustomOrderBanner } from "./custom-order-banner";
 import { FilterPanel } from "./filter-panel";
 import { FilterSheet } from "./filter-sheet";
 import { Pagination } from "./pagination";
-import { ProductGrid, type CardContext } from "./product-grid";
+import { ProductGrid } from "./product-grid";
 
 interface CategoryCatalogProps {
   category: Category;
   products: readonly Product[];
-  cardContext: CardContext;
 }
 
-interface CatalogViewProps extends CategoryCatalogProps {
-  options: FilterOptions;
-  state: CatalogState;
-  onUpdate: UpdateCatalogState;
-}
-
-const DEFAULT_STATE: CatalogState = { filters: EMPTY_FILTERS, sort: DEFAULT_SORT, page: 1 };
-
-/**
- * Category page driven by the URL. The prerendered HTML contains the unfiltered listing; the
- * browser applies the URL parameters after loading.
- */
-export function CategoryCatalog(props: CategoryCatalogProps) {
-  const options = getFilterOptions(
-    props.products,
-    props.category.subcategories,
-    props.cardContext.sellerNames,
-  );
-  return (
-    <Suspense
-      fallback={
-        <CatalogView {...props} options={options} state={DEFAULT_STATE} onUpdate={() => {}} />
-      }
-    >
-      <CatalogFromUrl {...props} options={options} />
-    </Suspense>
-  );
-}
-
-function CatalogFromUrl(props: Omit<CatalogViewProps, "state" | "onUpdate">) {
-  const [state, update] = useCatalogState({
-    subcategories: props.options.subcategories.map(({ value }) => value),
-    sellers: props.options.sellers.map(({ value }) => value),
+/** Category page driven by the URL. The server already renders the listing with its filters. */
+export function CategoryCatalog({ category, products }: CategoryCatalogProps) {
+  const options = getFilterOptions(products, category.subcategories);
+  const values = (list: { value: string }[]) => list.map(({ value }) => value);
+  const [state, onUpdate] = useCatalogState({
+    subcategories: values(options.subcategories),
+    materials: values(options.materials),
+    sellers: values(options.sellers),
   });
-  return <CatalogView {...props} state={state} onUpdate={update} />;
-}
-
-function CatalogView({
-  category,
-  products,
-  cardContext,
-  options,
-  state,
-  onUpdate,
-}: CatalogViewProps) {
   const listingRef = useRef<HTMLDivElement>(null);
   const { filters, sort } = state;
   const matching = sortProducts(filterProducts(products, filters), sort);
@@ -145,7 +107,6 @@ function CatalogView({
                 columns={3}
                 desktopStart={(page - 1) * PAGE_SIZE}
                 banner={<CustomOrderBanner />}
-                {...cardContext}
               />
               {page < pageCount && (
                 <Button

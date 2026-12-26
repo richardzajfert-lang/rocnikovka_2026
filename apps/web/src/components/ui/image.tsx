@@ -14,6 +14,8 @@ interface ImageProps {
   caption?: boolean;
   /** Rendered width for the browser, see `sizes` of next/image. */
   sizes?: string;
+  /** For the main photo of a page: loads right away instead of when it scrolls into view. */
+  preload?: boolean;
   /** Aspect ratio and radius, e.g. `aspect-4/5 rounded-card`. */
   className?: string;
 }
@@ -25,7 +27,7 @@ function mediaUrl(path: string): string {
 
 /**
  * Catalog photo filling its box. Without a file it renders a grey placeholder of the same size.
- * Before real photos are used, allow the storage host in `images.remotePatterns`.
+ * The storage host is allowed in `images.remotePatterns` of next.config.ts.
  */
 export function Image({
   path,
@@ -33,13 +35,21 @@ export function Image({
   tone = 0,
   caption = false,
   sizes = "100vw",
+  preload = false,
   className,
 }: ImageProps) {
   const classes = cn("relative overflow-hidden", TONES[tone % TONES.length], className);
   if (path !== null) {
     return (
       <div className={classes}>
-        <NextImage src={mediaUrl(path)} alt={alt} fill sizes={sizes} className="object-cover" />
+        <NextImage
+          src={mediaUrl(path)}
+          alt={alt}
+          fill
+          sizes={sizes}
+          preload={preload}
+          className="object-cover"
+        />
       </div>
     );
   }

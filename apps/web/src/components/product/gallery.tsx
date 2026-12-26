@@ -24,6 +24,7 @@ export function Gallery({ images, action }: GalleryProps) {
           alt={main.alt}
           tone={selected}
           caption
+          preload={selected === 0}
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="aspect-square rounded-card"
         />

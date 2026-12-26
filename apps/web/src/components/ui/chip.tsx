@@ -60,17 +60,21 @@ export function Chip({ selected = false, size = "md", className, children, ...pr
 interface ChipRadioGroupProps {
   legend: string;
   name: string;
-  options: readonly string[];
-  defaultValue?: string;
+  options: readonly { value: string; soldOut?: boolean }[];
+  value: string | undefined;
+  onChange: (value: string) => void;
 }
 
-/** Choice of exactly one value, e.g. chain length. Native radios keep arrow-key control. */
-export function ChipRadioGroup({ legend, name, options, defaultValue }: ChipRadioGroupProps) {
+/**
+ * Choice of exactly one value, e.g. chain length. Native radios keep arrow-key control. A sold
+ * out value is crossed out, but it can be selected so that the page explains why.
+ */
+export function ChipRadioGroup({ legend, name, options, value, onChange }: ChipRadioGroupProps) {
   return (
     <fieldset>
       <legend className="mb-2.5 text-small font-semibold">{legend}</legend>
       <div className="flex flex-wrap gap-2.5">
-        {options.map((option) => (
+        {options.map(({ value: option, soldOut = false }) => (
           <label
             key={option}
             className={cn(
@@ -84,10 +88,12 @@ export function ChipRadioGroup({ legend, name, options, defaultValue }: ChipRadi
               type="radio"
               name={name}
               value={option}
-              defaultChecked={option === defaultValue}
+              checked={option === value}
+              onChange={() => onChange(option)}
               className="absolute inset-0 cursor-pointer appearance-none rounded-pill outline-none"
             />
-            {option}
+            <span className={soldOut ? "line-through" : undefined}>{option}</span>
+            {soldOut && <span className="sr-only">, vyprodáno</span>}
           </label>
         ))}
       </div>

@@ -1,9 +1,10 @@
 import type { PriceRange } from "@marketplace/shared";
-import { DEFAULT_SORT, SORT_LABELS, isMaterial, type CatalogState, type SortKey } from "./filters";
+import { DEFAULT_SORT, SORT_LABELS, type CatalogState, type SortKey } from "./filters";
 
 /** Values that exist in the current category; anything else in the URL is ignored. */
 export interface AllowedValues {
   subcategories: readonly string[];
+  materials: readonly string[];
   sellers: readonly string[];
 }
 
@@ -32,7 +33,9 @@ export function parseCatalogState(params: URLSearchParams, allowed: AllowedValue
     filters: {
       subcategory:
         subcategory !== null && allowed.subcategories.includes(subcategory) ? subcategory : null,
-      materials: parseList(params.get("material")).filter(isMaterial),
+      materials: parseList(params.get("material")).filter((slug) =>
+        allowed.materials.includes(slug),
+      ),
       sellers: parseList(params.get("prodejce")).filter((slug) => allowed.sellers.includes(slug)),
       price: parsePrice(params.get("cena")),
     },

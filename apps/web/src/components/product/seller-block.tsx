@@ -2,20 +2,21 @@ import { formatProductCount, getProductNoun, type CatalogSeller } from "@marketp
 import { BlackBlock } from "@/components/ui/black-block";
 import { Button } from "@/components/ui/button";
 import { Image } from "@/components/ui/image";
+import { joinDetails } from "@/lib/join-details";
 import { COMING_SOON } from "@/lib/navigation";
 
 interface SellerBlockProps {
   seller: CatalogSeller;
-  productCount: number;
 }
 
 /** Black profile of the maker across the whole page width. */
-export function SellerBlock({ seller, productCount }: SellerBlockProps) {
+export function SellerBlock({ seller }: SellerBlockProps) {
+  const { productCount } = seller;
   const stats = [
     { value: productCount, label: getProductNoun(productCount) },
     { value: seller.sellingSince, label: "prodává od" },
     { value: seller.city, label: "dílna" },
-  ];
+  ].filter(({ value }) => value !== null);
   return (
     <BlackBlock
       aria-labelledby="tvurce"
@@ -34,7 +35,7 @@ export function SellerBlock({ seller, productCount }: SellerBlockProps) {
           {seller.name}
         </h2>
         <p className="text-small text-on-dark-muted lg:hidden">
-          {seller.city} · {formatProductCount(productCount)}
+          {joinDetails(seller.city, formatProductCount(productCount))}
         </p>
         <p className="mt-1 max-w-130 text-on-dark-muted max-lg:hidden">{seller.description}</p>
       </div>

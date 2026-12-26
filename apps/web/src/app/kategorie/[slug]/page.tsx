@@ -2,19 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryCatalog } from "@/components/catalog/category-catalog";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import {
-  getCardContext,
-  getCategories,
-  getCategory,
-  getProductsByCategory,
-} from "@/lib/catalog/data";
-
-// Unknown categories are resolved before the response starts, so they get a real 404 status.
-export const ensureStatic = "navigation";
-
-export async function generateStaticParams() {
-  return (await getCategories()).map(({ slug }) => ({ slug }));
-}
+import { getCategory, getProductsByCategory } from "@/lib/catalog/data";
 
 export async function generateMetadata({
   params,
@@ -27,16 +15,13 @@ export default async function CategoryPage({ params }: PageProps<"/kategorie/[sl
   const { slug } = await params;
   const category = await getCategory(slug);
   if (!category) notFound();
-  const [products, cardContext] = await Promise.all([
-    getProductsByCategory(slug),
-    getCardContext(),
-  ]);
+  const products = await getProductsByCategory(slug);
   return (
     <>
       <div className="page-container pt-4 pb-4 lg:pt-5 lg:pb-7">
         <Breadcrumbs items={[{ label: category.name }]} />
       </div>
-      <CategoryCatalog category={category} products={products} cardContext={cardContext} />
+      <CategoryCatalog category={category} products={products} />
     </>
   );
 }

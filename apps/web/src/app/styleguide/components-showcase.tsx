@@ -9,16 +9,16 @@ import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { BlackBlock } from "@/components/ui/black-block";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Chip, ChipRadioGroup } from "@/components/ui/chip";
+import { Chip } from "@/components/ui/chip";
 import { ICON_NAMES, Icon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/ui/logo";
 import { SectionHeader } from "@/components/ui/section-header";
+import { SAMPLE_PRODUCTS, SAMPLE_SELLER } from "@/lib/catalog/samples";
 import { COMING_SOON } from "@/lib/navigation";
-import { products } from "@/mock/products";
-import { sellers } from "@/mock/sellers";
 import {
+  ChipRadioDemo,
   ChipToggleDemo,
   FilterDemo,
   PaginationDemo,
@@ -41,8 +41,8 @@ function State({ name, children }: { name: string; children: ReactNode }) {
 const HOVER = { "data-hover": "" };
 
 export function ComponentsShowcase() {
-  const [product] = products;
-  const [seller] = sellers;
+  const [product] = SAMPLE_PRODUCTS;
+  const seller = SAMPLE_SELLER;
   return (
     <>
       <Section id="logo" title="Logo">
@@ -137,12 +137,9 @@ export function ComponentsShowcase() {
               <ChipToggleDemo />
             </div>
           </State>
-          <ChipRadioGroup
-            legend="Délka řetízku (výběr jedné možnosti)"
-            name="chain-length-demo"
-            options={["40 cm", "45 cm", "50 cm"]}
-            defaultValue="45 cm"
-          />
+          <State name="Výběr jedné možnosti (poslední je vyprodaná)">
+            <ChipRadioDemo />
+          </State>
         </div>
       </Section>
 
@@ -228,20 +225,20 @@ export function ComponentsShowcase() {
         {product && (
           <div className="grid grid-cols-2 gap-grid md:grid-cols-4">
             <State name="Výchozí">
-              <ProductCard product={product} sellerName="Atelier Stříbro" />
+              <ProductCard product={product} />
             </State>
             <State name="Hover (rámeček a druhá fotka)">
-              <ProductCard product={product} sellerName="Atelier Stříbro" {...HOVER} />
+              <ProductCard product={product} {...HOVER} />
             </State>
             <State name="V oblíbených">
-              <ProductCard product={product} sellerName="Atelier Stříbro" favorite />
+              <ProductCard product={product} favorite />
             </State>
           </div>
         )}
         {seller && (
           <BlackBlock aria-label="Karta prodejce" className="mt-8">
             <div className="max-w-100">
-              <SellerCard seller={seller} productCount={5} />
+              <SellerCard seller={seller} />
             </div>
           </BlackBlock>
         )}
@@ -258,7 +255,7 @@ export function ComponentsShowcase() {
         {seller && (
           <div className="mt-10">
             <State name="Profil tvůrce">
-              <SellerBlock seller={seller} productCount={4} />
+              <SellerBlock seller={seller} />
             </State>
           </div>
         )}
