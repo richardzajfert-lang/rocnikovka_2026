@@ -5,7 +5,7 @@ import {
   type Product,
 } from "@marketplace/shared";
 import { cache } from "react";
-import { getPublicDb } from "@/lib/supabase/server";
+import { getPublicDb } from "@/lib/supabase/public";
 import { PRODUCT_COLUMNS, SELLER_COLUMNS, toProduct, toSeller } from "./rows";
 
 type Db = Awaited<ReturnType<typeof getPublicDb>>;

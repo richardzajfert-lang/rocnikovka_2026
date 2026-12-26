@@ -5,17 +5,19 @@ import { useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { Modal } from "@/components/ui/modal";
 import { cn } from "@/lib/cn";
-import { COMING_SOON, type NavLink } from "@/lib/navigation";
+import type { NavLink } from "@/lib/navigation";
 
 const ICON_BUTTON = "flex size-11 cursor-pointer items-center justify-center rounded-pill";
 
 interface MobileMenuProps {
   links: NavLink[];
+  /** Sign-in, or the account of a signed-in user. */
+  account: NavLink;
   className?: string;
 }
 
 /** Menu button and the side panel it opens. */
-export function MobileMenu({ links, className }: MobileMenuProps) {
+export function MobileMenu({ links, account, className }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -64,12 +66,12 @@ export function MobileMenu({ links, className }: MobileMenuProps) {
             </ul>
           </nav>
           <Link
-            href={COMING_SOON}
+            href={account.href}
             onClick={close}
             className="mt-4 flex min-h-13 items-center gap-2.5"
           >
             <Icon name="user" size={20} />
-            Přihlásit se
+            {account.label}
           </Link>
         </div>
       </Modal>

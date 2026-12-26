@@ -5,8 +5,14 @@ export interface NavLink {
   href: string;
 }
 
-/** Target of every feature that is only visual for now (cart, login, favorites...). */
+/** Target of every feature that is only visual for now (cart, favorites, terms...). */
 export const COMING_SOON = "/pripravujeme";
+
+export const SIGN_IN = "/prihlaseni";
+export const SIGN_UP = "/registrace";
+export const FORGOTTEN_PASSWORD = "/zapomenute-heslo";
+export const NEW_PASSWORD = "/nove-heslo";
+export const ACCOUNT = "/ucet";
 
 export function categoryPath(slug: string): string {
   return `/kategorie/${slug}`;

@@ -1,5 +1,6 @@
-import { useId, type ComponentProps } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { FieldMessage } from "./field-message";
 import { Icon, type IconName } from "./icon";
 
 interface InputProps extends ComponentProps<"input"> {
@@ -7,6 +8,8 @@ interface InputProps extends ComponentProps<"input"> {
   /** Keeps the label for screen readers only, e.g. in the search field. */
   hideLabel?: boolean;
   icon?: IconName;
+  /** Control inside the right end of the field. */
+  trailing?: ReactNode;
   hint?: string;
   error?: string;
 }
@@ -16,6 +19,7 @@ export function Input({
   label,
   hideLabel = false,
   icon,
+  trailing,
   hint,
   error,
   id,
@@ -48,22 +52,20 @@ export function Input({
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           className={cn(
-            "min-h-10.5 w-full rounded-pill border-ink bg-paper pr-4 text-ink placeholder:text-muted",
+            "min-h-10.5 w-full rounded-pill border-ink bg-paper text-ink placeholder:text-muted",
             "disabled:cursor-not-allowed disabled:border-disabled disabled:bg-disabled disabled:text-disabled-ink",
             icon ? "pl-12" : "pl-4",
+            trailing ? "pr-24" : "pr-4",
             // The focus ring covers the border; with an error it stays outside to be visible.
             error ? "border-2" : "border focus-visible:-outline-offset-2",
           )}
         />
+        {trailing}
       </div>
       {message && (
-        <p
-          id={messageId}
-          className={cn("mt-1.5 text-small", error ? "font-semibold" : "text-muted")}
-        >
-          {error && <span aria-hidden="true">× </span>}
+        <FieldMessage id={messageId} error={error !== undefined}>
           {message}
-        </p>
+        </FieldMessage>
       )}
     </div>
   );

@@ -1,6 +1,7 @@
 import type { Database } from "@marketplace/shared";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { connection } from "next/server";
+import { getSupabaseEnv } from "./env";
 
 let client: SupabaseClient<Database> | undefined;
 
@@ -11,11 +12,7 @@ let client: SupabaseClient<Database> | undefined;
 export async function getPublicDb(): Promise<SupabaseClient<Database>> {
   await connection();
   if (!client) {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!url || !key) {
-      throw new Error("Missing Supabase settings, copy .env.example to apps/web/.env.local");
-    }
+    const { url, key } = getSupabaseEnv();
     client = createClient<Database>(url, key, {
       // Without these a page would wait half a minute before it reports an outage.
       db: { timeout: 5000, retry: false },
