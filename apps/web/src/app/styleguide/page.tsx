@@ -36,6 +36,21 @@ const TYPE_SAMPLES = [
     text: "Příliš žluťoučký kůň úpěl ďábelské ódy",
   },
   {
+    token: "text-subtitle",
+    className: "font-heading text-subtitle font-medium",
+    text: "Přímo od tvůrců",
+  },
+  {
+    token: "text-tile",
+    className: "font-heading text-tile",
+    text: "Domácí dekorace",
+  },
+  {
+    token: "text-lead",
+    className: "text-lead text-ink-2",
+    text: "Každý kus má svůj příběh a svého autora.",
+  },
+  {
     token: "text-card-title",
     className: "font-heading text-card-title font-medium",
     text: "Mísa z ořechového dřeva",

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { ProductCard } from "@/components/catalog/product-card";
+import { SellerCard } from "@/components/home/seller-card";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { BlackBlock } from "@/components/ui/black-block";
@@ -9,6 +11,10 @@ import { ICON_NAMES, Icon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/ui/logo";
+import { SectionHeader } from "@/components/ui/section-header";
+import { COMING_SOON } from "@/lib/navigation";
+import { products } from "@/mock/products";
+import { sellers } from "@/mock/sellers";
 import { ChipToggleDemo, PriceRangeDemo, SortSelectDemo } from "./interactive-demos";
 import { Section } from "./section";
 
@@ -26,6 +32,8 @@ function State({ name, children }: { name: string; children: ReactNode }) {
 const HOVER = { "data-hover": "" };
 
 export function ComponentsShowcase() {
+  const [product] = products;
+  const [seller] = sellers;
   return (
     <>
       <Section id="logo" title="Logo">
@@ -205,6 +213,37 @@ export function ComponentsShowcase() {
           Hlavička a patička jsou nahoře a dole na této stránce. Mobilní menu se zobrazí na užší
           obrazovce.
         </p>
+      </Section>
+
+      <Section id="karty" title="Karty">
+        {product && (
+          <div className="grid grid-cols-2 gap-grid md:grid-cols-4">
+            <State name="Výchozí">
+              <ProductCard product={product} sellerName="Atelier Stříbro" />
+            </State>
+            <State name="Hover (rámeček a druhá fotka)">
+              <ProductCard product={product} sellerName="Atelier Stříbro" {...HOVER} />
+            </State>
+            <State name="V oblíbených">
+              <ProductCard product={product} sellerName="Atelier Stříbro" favorite />
+            </State>
+          </div>
+        )}
+        {seller && (
+          <BlackBlock aria-label="Karta prodejce" className="mt-8">
+            <div className="max-w-100">
+              <SellerCard seller={seller} productCount={5} />
+            </div>
+          </BlackBlock>
+        )}
+      </Section>
+
+      <Section id="nadpis-sekce" title="Nadpis sekce">
+        <SectionHeader
+          id="nadpis-sekce-ukazka"
+          title="Vybrané výrobky"
+          link={{ label: "Zobrazit novinky", href: COMING_SOON }}
+        />
       </Section>
 
       <Section id="fotky" title="Fotky">

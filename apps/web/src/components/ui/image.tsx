@@ -6,6 +6,7 @@ const TONES = ["bg-photo-1", "bg-photo-2", "bg-photo-3", "bg-photo-4", "bg-photo
 interface ImageProps {
   /** Path in the `media` bucket; `null` renders the placeholder. */
   path: string | null;
+  /** Empty for a decorative image whose meaning is in the text next to it. */
   alt: string;
   /** Shade of the placeholder, e.g. the position in a list. */
   tone?: number;
@@ -43,7 +44,7 @@ export function Image({
     );
   }
   return (
-    <div role="img" aria-label={alt} className={classes}>
+    <div {...(alt ? { role: "img", "aria-label": alt } : {})} className={classes}>
       {caption && (
         <span className="absolute inset-x-3 bottom-3 text-label text-photo-caption tracking-normal">
           {alt}

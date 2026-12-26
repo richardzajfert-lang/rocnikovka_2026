@@ -1,4 +1,5 @@
 import type { CatalogSeller, Category, Product } from "@marketplace/shared";
+import type { CardContext } from "@/components/catalog/product-grid";
 import { categories } from "@/mock/categories";
 import { favoriteProductSlugs, featuredProductSlugs, products } from "@/mock/products";
 import { sellers } from "@/mock/sellers";
@@ -49,6 +50,10 @@ export async function getSimilarProducts(product: Product, limit = 4): Promise<P
   return [...others.filter(isSameType), ...others.filter((p) => !isSameType(p))].slice(0, limit);
 }
 
-export async function getFavoriteSlugs(): Promise<ReadonlySet<string>> {
-  return new Set(favoriteProductSlugs);
+/** Seller names and favorites needed to render product cards. */
+export async function getCardContext(): Promise<CardContext> {
+  return {
+    sellerNames: Object.fromEntries(sellers.map(({ slug, name }) => [slug, name])),
+    favoriteSlugs: favoriteProductSlugs,
+  };
 }
