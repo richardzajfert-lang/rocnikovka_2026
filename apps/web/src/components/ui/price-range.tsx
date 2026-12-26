@@ -38,15 +38,15 @@ export function PriceRange({ bounds, value, onCommit }: PriceRangeProps) {
   }
 
   const share = (price: number) => (price - bounds.min) / (bounds.max - bounds.min);
-  // The thumb is 16 px wide, so its center moves between 8 px and 100 % - 8 px.
-  const position = (price: number) => `calc(8px + ${share(price)} * (100% - 16px))`;
+  // The thumb is 24 px wide, so its center moves between 12 px and 100 % - 12 px.
+  const position = (price: number) => `calc(12px + ${share(price)} * (100% - 24px))`;
   const slider = {
     min: bounds.min,
     max: bounds.max,
     step: PRICE_STEP,
     onPointerUp: () => commit(shown),
     onKeyUp: () => commit(shown),
-    className: "range-thumb absolute inset-x-0 top-0 h-4 w-full",
+    className: "range-thumb absolute inset-x-0 top-0 h-6 w-full",
   } as const;
 
   return (
@@ -64,10 +64,10 @@ export function PriceRange({ bounds, value, onCommit }: PriceRangeProps) {
           onCommit={(max) => commit({ min: shown.min, max })}
         />
       </div>
-      <div className="relative mx-1.5 mt-3 h-4">
-        <div className="absolute inset-x-0 top-1.5 h-1 rounded-pill bg-line" />
+      <div className="relative mx-0.5 mt-2 -mb-1 h-6">
+        <div className="absolute inset-x-1 top-2.5 h-1 rounded-pill bg-line" />
         <div
-          className="absolute top-1.5 h-1 bg-ink"
+          className="absolute top-2.5 h-1 bg-ink"
           style={{ left: position(low), right: `calc(100% - ${position(high)})` }}
         />
         <input

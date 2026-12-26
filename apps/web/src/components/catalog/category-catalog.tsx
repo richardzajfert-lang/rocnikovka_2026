@@ -110,6 +110,7 @@ function CatalogView({
           aria-label="Výrobky"
           className="scroll-mt-4 outline-none"
         >
+          <h2 className="sr-only">Výrobky</h2>
           <div className="grid grid-cols-2 gap-2.5 lg:hidden">
             <FilterSheet
               options={options}

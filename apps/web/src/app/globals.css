@@ -206,29 +206,32 @@
     appearance: none;
     pointer-events: auto;
     cursor: grab;
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
+    /* 24 px to grab, the transparent border leaves a 16 px dot. */
+    border: 4px solid transparent;
     border-radius: var(--radius-pill);
-    background: var(--color-ink);
+    background: var(--color-ink) padding-box;
   }
 
   &::-moz-range-thumb {
     pointer-events: auto;
     cursor: grab;
-    width: 16px;
-    height: 16px;
-    border: 0;
+    width: 24px;
+    height: 24px;
+    /* 24 px to grab, the transparent border leaves a 16 px dot. */
+    border: 4px solid transparent;
     border-radius: var(--radius-pill);
-    background: var(--color-ink);
+    background: var(--color-ink) padding-box;
   }
 
   &:focus-visible::-webkit-slider-thumb {
     outline: 2px solid var(--color-ink);
-    outline-offset: 2px;
+    outline-offset: -2px;
   }
 
   &:focus-visible::-moz-range-thumb {
     outline: 2px solid var(--color-ink);
-    outline-offset: 2px;
+    outline-offset: -2px;
   }
 }

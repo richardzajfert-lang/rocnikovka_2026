@@ -40,7 +40,7 @@ export function CategoryTiles({ categories, productCounts }: CategoryTilesProps)
       <li className="lg:hidden">
         <Link
           href={COMING_SOON}
-          aria-label="Všechny výrobky"
+          aria-label="Vše: všechny výrobky"
           className={`flex items-center justify-center gap-1.5 border border-ink font-semibold ${PHOTO}`}
         >
           Vše
