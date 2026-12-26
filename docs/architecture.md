@@ -60,9 +60,12 @@ v [zadání 002](tasks/002-databaze-katalog.md).
 
 1. Uživatel se zaregistruje (Supabase Auth). Trigger vytvoří řádek v `profiles` s rolí `buyer`
    a uloží souhlas s podmínkami.
-2. Přihlášený uživatel odešle žádost: vznikne `seller_profiles` se stavem `pending`.
+2. Přihlášený uživatel odešle žádost: vznikne `seller_profiles` se stavem `pending`. Povinné údaje
+   vynucuje databáze. Poštovní adresu, IČO a kontaktní e-mail vidí jen majitel a admin (funkce
+   `get_seller_private_details`).
 3. Admin žádost schválí nebo zamítne funkcí `public.review_seller(...)`. Při schválení se
-   uživateli nastaví role `seller`.
+   uživateli nastaví role `seller`. Zamítnutý prodejce údaje opraví a žádost pošle znovu funkcí
+   `public.resubmit_seller_application()`.
 4. Schválený prodejce vytváří produkty a nahrává fotky do bucketu `media` do složky
    `<id uživatele>/`.
 5. Veřejnost vidí jen schválené prodejce a zveřejněné produkty (to vynucuje RLS v databázi).

@@ -20,14 +20,18 @@ insert into auth.users (id, email) values
 update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-0000000000d1';
 
 insert into public.seller_profiles
-  (id, owner_id, slug, name, contact_email, status, approved_at)
+  (id, owner_id, slug, name, contact_email, status, approved_at,
+   description, city, craft, address_street, address_city, address_postal_code)
 values
   ('11111111-1111-1111-1111-1111111111a1', '00000000-0000-0000-0000-0000000000a1',
-   'shop-one', 'Shop One', 'one@example.test', 'approved', now()),
+   'shop-one', 'Shop One', 'one@example.test', 'approved', now(),
+   'Text', 'Praha', 'keramika', 'Dlouhá 1', 'Praha', '11000'),
   ('11111111-1111-1111-1111-1111111111a2', '00000000-0000-0000-0000-0000000000a2',
-   'shop-two', 'Shop Two', 'two@example.test', 'approved', now()),
+   'shop-two', 'Shop Two', 'two@example.test', 'approved', now(),
+   'Text', 'Praha', 'keramika', 'Dlouhá 1', 'Praha', '11000'),
   ('11111111-1111-1111-1111-1111111111b1', '00000000-0000-0000-0000-0000000000b1',
-   'shop-pending', 'Shop Pending', 'pending@example.test', 'pending', null);
+   'shop-pending', 'Shop Pending', 'pending@example.test', 'pending', null,
+   'Text', 'Praha', 'keramika', 'Dlouhá 1', 'Praha', '11000');
 
 insert into public.products
   (id, seller_id, title, is_published, price_czk, category_slug, subcategory_slug, dimensions)
@@ -156,7 +160,7 @@ select throws_ok(
   '42501', null, 'anon cannot read contact e-mails'
 );
 select throws_ok(
-  $$select public.get_seller_contact_email('11111111-1111-1111-1111-1111111111a1')$$,
+  $$select contact_email from public.get_seller_private_details('11111111-1111-1111-1111-1111111111a1')$$,
   '42501', null, 'anon cannot ask for a contact e-mail'
 );
 select throws_ok(
@@ -294,11 +298,11 @@ select throws_ok(
   '23514', null, 'a seller cannot use a logo from a foreign folder'
 );
 select is(
-  public.get_seller_contact_email('11111111-1111-1111-1111-1111111111a1'),
+  (select contact_email from public.get_seller_private_details('11111111-1111-1111-1111-1111111111a1')),
   'one@example.test', 'a seller reads their own contact e-mail'
 );
 select is(
-  public.get_seller_contact_email('11111111-1111-1111-1111-1111111111a2'),
+  (select contact_email from public.get_seller_private_details('11111111-1111-1111-1111-1111111111a2')),
   null, 'a seller does not get a foreign contact e-mail'
 );
 
@@ -325,7 +329,7 @@ select set_config(
 set local role authenticated;
 
 select is(
-  public.get_seller_contact_email('11111111-1111-1111-1111-1111111111a2'),
+  (select contact_email from public.get_seller_private_details('11111111-1111-1111-1111-1111111111a2')),
   'two@example.test', 'an admin reads contact e-mails'
 );
 select public.review_seller('11111111-1111-1111-1111-1111111111b1', 'approved');
