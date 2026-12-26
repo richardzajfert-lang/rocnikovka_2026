@@ -238,8 +238,12 @@ export type Database = {
       };
       seller_profiles: {
         Row: {
+          address_city: string | null;
+          address_postal_code: string | null;
+          address_street: string | null;
           approved_at: string | null;
           city: string | null;
+          company_number: string | null;
           contact_email: string | null;
           craft: string | null;
           created_at: string;
@@ -256,8 +260,12 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          address_city?: string | null;
+          address_postal_code?: string | null;
+          address_street?: string | null;
           approved_at?: string | null;
           city?: string | null;
+          company_number?: string | null;
           contact_email?: string | null;
           craft?: string | null;
           created_at?: string;
@@ -273,8 +281,12 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          address_city?: string | null;
+          address_postal_code?: string | null;
+          address_street?: string | null;
           approved_at?: string | null;
           city?: string | null;
+          company_number?: string | null;
           contact_email?: string | null;
           craft?: string | null;
           created_at?: string;
@@ -335,9 +347,19 @@ export type Database = {
     };
     Functions: {
       current_user_has_seller_profile: { Args: Record<PropertyKey, never>; Returns: boolean };
-      get_seller_contact_email: { Args: { p_seller_id: string }; Returns: string };
+      get_seller_private_details: {
+        Args: { p_seller_id: string };
+        Returns: {
+          address_city: string;
+          address_postal_code: string;
+          address_street: string;
+          company_number: string;
+          contact_email: string;
+        }[];
+      };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       owns_approved_seller: { Args: { p_seller_id: string }; Returns: boolean };
+      resubmit_seller_application: { Args: Record<PropertyKey, never>; Returns: undefined };
       review_seller: {
         Args: {
           p_reason?: string;

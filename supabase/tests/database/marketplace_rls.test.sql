@@ -21,11 +21,16 @@ insert into auth.users (id, email) values
 
 update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-0000000000d1';
 
-insert into public.seller_profiles (id, owner_id, slug, name, status, approved_at) values
+insert into public.seller_profiles
+  (id, owner_id, slug, name, status, approved_at, description, city, craft, contact_email,
+   address_street, address_city, address_postal_code)
+values
   ('11111111-1111-1111-1111-1111111111a1', '00000000-0000-0000-0000-0000000000a1',
-   'approved-shop', 'Approved Shop', 'approved', now()),
+   'approved-shop', 'Approved Shop', 'approved', now(), 'Text', 'Praha', 'keramika',
+   'approved-seller@example.test', 'Dlouhá 1', 'Praha', '11000'),
   ('11111111-1111-1111-1111-1111111111b1', '00000000-0000-0000-0000-0000000000b1',
-   'pending-shop', 'Pending Shop', 'pending', null);
+   'pending-shop', 'Pending Shop', 'pending', null, 'Text', 'Brno', 'šperky',
+   'pending-seller@example.test', 'Krátká 2', 'Brno', '60200');
 
 insert into public.products
   (id, seller_id, title, is_published, price_czk, category_slug, subcategory_slug, dimensions)

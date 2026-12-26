@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { emailSchema } from "./auth";
 
 /**
  * Seller validation shared by web, mobile and (later) any API.
@@ -9,19 +10,74 @@ import { z } from "zod";
 export const sellerStatusSchema = z.enum(["pending", "approved", "rejected"]);
 export type SellerStatus = z.infer<typeof sellerStatusSchema>;
 
-/** URL-friendly shop name: lowercase letters, digits and single hyphens, 3-50 chars. */
+/** Address of the shop: lowercase letters, digits and single hyphens. It never changes. */
 export const sellerSlugSchema = z
   .string()
-  .min(3)
-  .max(50)
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, digits and single hyphens");
+  .trim()
+  .min(1, "Vyplňte adresu obchodu")
+  .min(3, "Adresa obchodu musí mít alespoň 3 znaky")
+  .max(50, "Adresa obchodu může mít nejvýš 50 znaků")
+  .regex(
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    "Použijte jen malá písmena bez diakritiky, číslice a jednotlivé pomlčky",
+  );
+
+const requiredText = (max: number, missing: string) =>
+  z.string().trim().min(1, missing).max(max, `Použijte nejvýš ${max} znaků`);
+
+/** An empty form field means "not given" and is stored as null. */
+const emptyToNull = (value: string) => value || null;
+
+const withoutSpaces = (value: string) => value.replace(/\s/g, "");
+
+/** Czech company number (IČO): 8 digits, the last one is a checksum of the others. */
+export function isValidCompanyNumber(value: string): boolean {
+  if (!/^[0-9]{8}$/.test(value)) return false;
+  const digits = Array.from(value, Number);
+  const sum = digits.slice(0, 7).reduce((total, digit, index) => total + digit * (8 - index), 0);
+  return digits[7] === (11 - (sum % 11)) % 10;
+}
+
+/** What a seller can change at any time. */
+export const sellerDetailsSchema = z.object({
+  name: requiredText(100, "Vyplňte název obchodu").min(2, "Název musí mít alespoň 2 znaky"),
+  /** Town or region shown to the public. */
+  city: requiredText(100, "Vyplňte město"),
+  craft: requiredText(100, "Vyplňte, co vyrábíte"),
+  description: requiredText(2000, "Popište svou tvorbu"),
+  quote: z
+    .string()
+    .trim()
+    .max(300, "Použijte nejvýš 300 znaků")
+    .transform(emptyToNull)
+    .nullable()
+    .default(null),
+  // Private: only the seller and admins can read everything below.
+  contactEmail: emailSchema,
+  addressStreet: requiredText(150, "Vyplňte ulici a číslo"),
+  addressCity: requiredText(100, "Vyplňte obec"),
+  addressPostalCode: z
+    .string()
+    .transform(withoutSpaces)
+    .pipe(
+      z
+        .string()
+        .min(1, "Vyplňte PSČ")
+        .regex(/^[0-9]{5}$/, "PSČ má 5 číslic"),
+    ),
+  companyNumber: z
+    .string()
+    .transform(withoutSpaces)
+    .refine(
+      (value) => value === "" || isValidCompanyNumber(value),
+      "IČO nesouhlasí, zkontrolujte všech 8 číslic",
+    )
+    .transform(emptyToNull)
+    .nullable()
+    .default(null),
+});
+export type SellerDetails = z.infer<typeof sellerDetailsSchema>;
 
 /** Data a seller submits when applying for an account. */
-export const sellerApplicationSchema = z.object({
-  slug: sellerSlugSchema,
-  name: z.string().trim().min(2).max(100),
-  description: z.string().trim().max(2000).optional(),
-  /** Private: readable only by the seller and admins. */
-  contactEmail: z.string().trim().email().max(254).optional(),
-});
+export const sellerApplicationSchema = sellerDetailsSchema.extend({ slug: sellerSlugSchema });
 export type SellerApplication = z.infer<typeof sellerApplicationSchema>;
