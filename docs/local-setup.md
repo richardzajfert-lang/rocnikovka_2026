@@ -38,7 +38,7 @@ Pokud pnpm hlásí "Ignored build scripts", spusťte `pnpm approve-builds` a pov
 pnpm exec supabase init
 ```
 
-Na otázku o nastavení pro VS Code / Deno odpovězte `N`. Příkaz vytvoří `supabase/config.toml`
+Na otázku o nastavení pro VS Code / Deno odpovězte `N`. Příkaz vytvoří `supabase/config.jsonc`
 (složky `migrations` a `tests` už existují).
 
 ```powershell
@@ -61,7 +61,7 @@ import alias ponechat výchozí. Pak:
 
 1. Pokud generátor vytvořil `apps/web/.git` nebo `apps/web/pnpm-workspace.yaml`, smažte je.
 2. V `apps/web/package.json` změňte `name` na `@marketplace/web` a přidejte skript
-   `"typecheck": "tsc --noEmit"`.
+   `"typecheck": "next typegen && tsc --noEmit"`.
 3. Do `apps/web/next.config.ts` přidejte `transpilePackages: ["@marketplace/shared"]`.
 4. Závislosti:
 
