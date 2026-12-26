@@ -11,11 +11,11 @@ Zdroj pravdy pro vzhled. Náhledy stránek jsou v `docs/design/mockups/` (A1-*.p
 
 ## Písma (next/font/google, subset `latin` + `latin-ext`, kvůli češtině)
 
-| Použití                 | Písmo                         | Poznámka                                                           |
-| ----------------------- | ----------------------------- | ------------------------------------------------------------------ |
-| Nadpisy                 | Playfair Display 500          | h1 hero 80/1.02 (mobil 40), h2 sekce 44 (mobil 30), název karty 19 |
-| Text, popisky, tlačítka | Source Sans 3 400/500/600/700 | základ 16/1.5, malý text 14, popisky 12–13                         |
-| Logo                    | Bodoni Moda 600               | VELKÁ písmena „BYHAND“, letter-spacing -0.01em                     |
+| Použití                 | Písmo                         | Poznámka                                                                                      |
+| ----------------------- | ----------------------------- | --------------------------------------------------------------------------------------------- |
+| Nadpisy                 | Playfair Display 500          | h1 hero 80/1.02 (mobil 40), h2 sekce 44 (mobil 30), název karty 19                            |
+| Text, popisky, tlačítka | Source Sans 3 400/500/600/700 | základ 16/1.5, malý text 14, popisky 12–13                                                    |
+| Logo                    | Playfair Display 600          | Psaní „ByHand“, letter-spacing -0.01em (náhledy ještě ukazují původní „BYHAND“ v Bodoni Moda) |
 
 Popisek (label): 12 px, VELKÁ písmena, letter-spacing 0.12em, barva `#5c5c5c`.
 Tlačítko: 14 px, VELKÁ písmena, letter-spacing 0.08em, váha 600.

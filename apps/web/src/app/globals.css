@@ -75,7 +75,7 @@
   --font-*: initial;
   --font-heading: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-source-sans), Arial, sans-serif;
-  --font-logo: var(--font-bodoni), Georgia, serif;
+  --font-logo: var(--font-playfair), Georgia, serif;
 }
 
 @layer base {

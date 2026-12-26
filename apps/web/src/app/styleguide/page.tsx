@@ -51,7 +51,7 @@ const TYPE_SAMPLES = [
   {
     token: "font-logo",
     className: "font-logo text-section font-semibold tracking-[-0.01em]",
-    text: "BYHAND",
+    text: "ByHand",
   },
 ];
 
