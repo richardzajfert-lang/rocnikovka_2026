@@ -40,6 +40,10 @@ databázového dotazu. Pro fotky je nutné povolit adresu úložiště v `next.c
 | `product_materials`                        | materiály výrobku                                          |
 | `product_images`                           | cesty k fotkám v bucketu `media`                           |
 
+Ukázkové prodejce a výrobky pro lokální vývoj vkládá `supabase/seed.sql`, do produkce nepatří.
+Typy v `packages/shared/src/database.types.ts` se po každé migraci generují příkazem `pnpm db:types`;
+jejich aktuálnost hlídá CI.
+
 Důvody jsou v [ADR 0002](adr/0002-schema-katalogu.md), postup napojení webu
 v [zadání 002](tasks/002-databaze-katalog.md).
 

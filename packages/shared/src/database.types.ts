@@ -1,0 +1,462 @@
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+export type Database = {
+  public: {
+    Tables: {
+      categories: {
+        Row: {
+          description: string;
+          name: string;
+          slug: string;
+          sort_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          description: string;
+          name: string;
+          slug: string;
+          sort_order?: number;
+        };
+        Update: {
+          description?: string;
+          name?: string;
+          slug?: string;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
+      materials: {
+        Row: {
+          name: string;
+          slug: string;
+          sort_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          name: string;
+          slug: string;
+          sort_order?: number;
+        };
+        Update: {
+          name?: string;
+          slug?: string;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
+      product_images: {
+        Row: {
+          alt_text: string | null;
+          created_at: string;
+          id: string;
+          product_id: string;
+          sort_order: number;
+          storage_path: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          alt_text?: string | null;
+          created_at?: string;
+          id?: string;
+          product_id: string;
+          sort_order?: number;
+          storage_path: string;
+        };
+        Update: {
+          alt_text?: string | null;
+          created_at?: string;
+          id?: string;
+          product_id?: string;
+          sort_order?: number;
+          storage_path?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "product_images_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      product_materials: {
+        Row: {
+          material_slug: string;
+          product_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          material_slug: string;
+          product_id: string;
+        };
+        Update: {
+          material_slug?: string;
+          product_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "product_materials_material_slug_fkey";
+            columns: ["material_slug"];
+            isOneToOne: false;
+            referencedRelation: "materials";
+            referencedColumns: ["slug"];
+          },
+          {
+            foreignKeyName: "product_materials_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      product_variants: {
+        Row: {
+          id: string;
+          product_id: string;
+          sort_order: number;
+          stock: number;
+          value: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          product_id: string;
+          sort_order?: number;
+          stock?: number;
+          value?: string | null;
+        };
+        Update: {
+          id?: string;
+          product_id?: string;
+          sort_order?: number;
+          stock?: number;
+          value?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      products: {
+        Row: {
+          category_slug: string | null;
+          created_at: string;
+          description: string | null;
+          dimensions: string | null;
+          id: string;
+          is_published: boolean;
+          option_name: string | null;
+          price_czk: number | null;
+          seller_id: string;
+          slug: string;
+          subcategory_slug: string | null;
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category_slug?: string | null;
+          created_at?: string;
+          description?: string | null;
+          dimensions?: string | null;
+          id?: string;
+          is_published?: boolean;
+          option_name?: string | null;
+          price_czk?: number | null;
+          seller_id: string;
+          slug: string;
+          subcategory_slug?: string | null;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          category_slug?: string | null;
+          created_at?: string;
+          description?: string | null;
+          dimensions?: string | null;
+          id?: string;
+          is_published?: boolean;
+          option_name?: string | null;
+          price_czk?: number | null;
+          seller_id?: string;
+          slug?: string;
+          subcategory_slug?: string | null;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "products_seller_id_fkey";
+            columns: ["seller_id"];
+            isOneToOne: false;
+            referencedRelation: "seller_profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "products_subcategory_fkey";
+            columns: ["category_slug", "subcategory_slug"];
+            isOneToOne: false;
+            referencedRelation: "subcategories";
+            referencedColumns: ["category_slug", "slug"];
+          },
+        ];
+      };
+      profiles: {
+        Row: {
+          created_at: string;
+          display_name: string | null;
+          id: string;
+          role: Database["public"]["Enums"]["user_role"];
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          display_name?: string | null;
+          id: string;
+          role?: Database["public"]["Enums"]["user_role"];
+        };
+        Update: {
+          created_at?: string;
+          display_name?: string | null;
+          id?: string;
+          role?: Database["public"]["Enums"]["user_role"];
+        };
+        Relationships: [];
+      };
+      seller_profiles: {
+        Row: {
+          approved_at: string | null;
+          city: string | null;
+          contact_email: string | null;
+          craft: string | null;
+          created_at: string;
+          description: string | null;
+          id: string;
+          logo_path: string | null;
+          name: string;
+          owner_id: string;
+          quote: string | null;
+          rejection_reason: string | null;
+          slug: string;
+          status: Database["public"]["Enums"]["seller_status"];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          approved_at?: string | null;
+          city?: string | null;
+          contact_email?: string | null;
+          craft?: string | null;
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          logo_path?: string | null;
+          name: string;
+          owner_id: string;
+          quote?: string | null;
+          rejection_reason?: string | null;
+          slug: string;
+          status?: Database["public"]["Enums"]["seller_status"];
+          updated_at?: string;
+        };
+        Update: {
+          approved_at?: string | null;
+          city?: string | null;
+          contact_email?: string | null;
+          craft?: string | null;
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          logo_path?: string | null;
+          name?: string;
+          owner_id?: string;
+          quote?: string | null;
+          rejection_reason?: string | null;
+          slug?: string;
+          status?: Database["public"]["Enums"]["seller_status"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "seller_profiles_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      subcategories: {
+        Row: {
+          category_slug: string;
+          name: string;
+          slug: string;
+          sort_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          category_slug: string;
+          name: string;
+          slug: string;
+          sort_order?: number;
+        };
+        Update: {
+          category_slug?: string;
+          name?: string;
+          slug?: string;
+          sort_order?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "subcategories_category_slug_fkey";
+            columns: ["category_slug"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["slug"];
+          },
+        ];
+      };
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      current_user_has_seller_profile: { Args: Record<PropertyKey, never>; Returns: boolean };
+      get_seller_contact_email: { Args: { p_seller_id: string }; Returns: string };
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      owns_approved_seller: { Args: { p_seller_id: string }; Returns: boolean };
+      review_seller: {
+        Args: {
+          p_reason?: string;
+          p_seller_id: string;
+          p_status: Database["public"]["Enums"]["seller_status"];
+        };
+        Returns: undefined;
+      };
+    };
+    Enums: {
+      seller_status: "pending" | "approved" | "rejected";
+      user_role: "buyer" | "seller" | "admin";
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never;
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never;
+
+export const Constants = {
+  public: {
+    Enums: {
+      seller_status: ["pending", "approved", "rejected"],
+      user_role: ["buyer", "seller", "admin"],
+    },
+  },
+} as const;
