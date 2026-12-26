@@ -27,9 +27,21 @@ Veřejné stránky zatím běží nad ukázkovými daty a nejsou napojené na Su
   na Supabase se nahradí jeho funkce, stránky zůstanou.
 - Sdílené typy katalogu a formátování cen jsou v `packages/shared`.
 
-Než se katalog napojí na databázi, je potřeba migrace: tabulka `products` nemá cenu, kategorii,
-materiály, varianty ani sklad. Filtrování pak patří do databázového dotazu, dnes běží v prohlížeči
-nad všemi výrobky kategorie. Pro fotky je nutné povolit adresu úložiště v `next.config.ts`.
+Filtrování běží v prohlížeči nad všemi výrobky kategorie. Až jich budou stovky, patří do
+databázového dotazu. Pro fotky je nutné povolit adresu úložiště v `next.config.ts`.
+
+## Katalog v databázi
+
+| Tabulka                                    | Obsah                                                      |
+| ------------------------------------------ | ---------------------------------------------------------- |
+| `categories`, `subcategories`, `materials` | číselníky, plní je migrace                                 |
+| `products`                                 | název, popis, cena, podkategorie, rozměry, název volby     |
+| `product_variants`                         | hodnoty volby a sklad; výrobek bez volby má jednu variantu |
+| `product_materials`                        | materiály výrobku                                          |
+| `product_images`                           | cesty k fotkám v bucketu `media`                           |
+
+Důvody jsou v [ADR 0002](adr/0002-schema-katalogu.md), postup napojení webu
+v [zadání 002](tasks/002-databaze-katalog.md).
 
 ## Tok registrace prodejce
 
