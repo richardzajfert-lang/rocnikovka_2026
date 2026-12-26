@@ -1,26 +1,237 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens (direction A1). This file is the only place with raw color, radius and
+ * font values; see docs/design/design-system.md. Tailwind defaults for these groups are
+ * removed on purpose, so `bg-red-500` or `rounded-lg` do not exist.
+ *
+ * Fluid values go linearly from the 390 px mockup to the 1440 px mockup.
+ */
+@theme static {
+  /* Colors */
+  --color-*: initial;
+  --color-ink: #111111;
+  --color-ink-2: #333333;
+  --color-muted: #5c5c5c;
+  --color-line: #d8d8d8;
+  --color-surface: #f3f3f3;
+  --color-paper: #ffffff;
+  --color-on-dark-muted: #cfcfcf;
+  --color-line-on-dark: #444444;
+  --color-disabled: #d8d8d8;
+  --color-disabled-ink: #6b6b6b;
+
+  /* Page behind an open menu or bottom sheet */
+  --color-backdrop: rgb(17 17 17 / 0.5);
+
+  /* Photo placeholders */
+  --color-photo-1: #e8e8e8;
+  --color-photo-2: #dfdfdf;
+  --color-photo-3: #ececec;
+  --color-photo-4: #e3e3e3;
+  --color-photo-5: #dcdcdc;
+  --color-photo-caption: #4a4a4a;
+
+  /* Radii */
+  --radius-*: initial;
+  --radius-checkbox: 6px;
+  --radius-thumb: 16px;
+  --radius-textarea: 16px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+  --radius-block: clamp(28px, 1.1429vw + 23.54px, 40px);
+  --radius-pill: 999px;
+
+  /* Type scale */
+  --text-*: initial;
+  --text-hero: clamp(2.5rem, 3.8095vw + 1.5714rem, 5rem);
+  --text-hero--line-height: 1.02;
+  --text-page-title: clamp(2.75rem, 2.6667vw + 2.1rem, 4.5rem);
+  --text-page-title--line-height: 1.1;
+  --text-logo: clamp(2.0625rem, 1.7143vw + 1.6446rem, 3.1875rem);
+  --text-logo--line-height: 1.1;
+  --text-logo-footer: clamp(2.3125rem, 0.5714vw + 2.1732rem, 2.6875rem);
+  --text-logo-footer--line-height: 1.1;
+  --text-section: clamp(1.875rem, 1.3333vw + 1.55rem, 2.75rem);
+  --text-section--line-height: 1.15;
+  --text-subtitle: clamp(1.375rem, 0.5714vw + 1.2357rem, 1.75rem);
+  --text-subtitle--line-height: 1.25;
+  --text-tile: clamp(1.125rem, 0.5714vw + 0.9857rem, 1.5rem);
+  --text-tile--line-height: 1.4;
+  --text-lead: clamp(1rem, 0.381vw + 0.9071rem, 1.25rem);
+  --text-lead--line-height: 1.5;
+  --text-product-title: clamp(2.375rem, 0.9524vw + 2.143rem, 3rem);
+  --text-product-title--line-height: 1.15;
+  --text-price: clamp(1.625rem, 0.381vw + 1.532rem, 1.875rem);
+  --text-price--line-height: 1.3;
+  --text-seller: clamp(1.5625rem, 1.4286vw + 1.2143rem, 2.5rem);
+  --text-seller--line-height: 1.2;
+  --text-card-title: 1.1875rem;
+  --text-card-title--line-height: 1.35;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.12em;
+  --text-button: 0.875rem;
+  --text-button--line-height: 1.2;
+  --text-button--letter-spacing: 0.08em;
+
+  /* Layout: page gutter 20 to 64, product grid gap 14 to 24,
+     distance of black blocks (12 to 40) and the footer (12 to 24) from the page edge */
+  --spacing-gutter: clamp(20px, 4.1905vw + 3.66px, 64px);
+  --spacing-grid: clamp(14px, 0.9524vw + 10.29px, 24px);
+  --spacing-block-edge: clamp(12px, 2.6667vw + 1.6px, 40px);
+  --spacing-footer-edge: clamp(12px, 1.1429vw + 7.54px, 24px);
+  --spacing-block-pad: clamp(20px, 3.4286vw + 6.63px, 56px);
+  --spacing-filters: 280px;
+  --container-page: 1440px;
 }
 
+/* Font files come from src/app/fonts.ts (next/font variables on <html>). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-*: initial;
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-source-sans), Arial, sans-serif;
+  --font-logo: var(--font-playfair), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Hover on devices that have it. `data-hover` shows the same state in the style guide. */
+@custom-variant hovered {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-hover] {
+    @slot;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Hover of the closest `group` ancestor, e.g. a whole product card. */
+@custom-variant card-hover {
+  @media (hover: hover) {
+    :where(.group):hover & {
+      @slot;
+    }
+  }
+  :where(.group)[data-hover] & {
+    @slot;
+  }
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-paper);
+    font-family: var(--font-source-sans), Arial, sans-serif;
+  }
+
+  /* The page must not scroll behind an open modal dialog. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* Room for the fixed buy bar, so it covers neither the footer nor a focused control. */
+  @media (width < 64rem) {
+    html:has([data-buy-bar]) {
+      scroll-padding-bottom: 6rem;
+    }
+
+    body:has([data-buy-bar]) {
+      padding-bottom: 5.25rem;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-color, var(--color-ink));
+    outline-offset: 2px;
+  }
+}
+
+/* Centered page content with the fluid side gutter. */
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Black surface; also switches the focus ring to white. */
+@utility on-dark {
+  --focus-color: var(--color-paper);
+  color: var(--color-paper);
+  background: var(--color-ink);
+}
+
+/* Small uppercase label (seller name, column heading). */
+@utility type-label {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+}
+
+/* Uppercase button text. */
+@utility type-button {
+  font-size: var(--text-button);
+  line-height: var(--text-button--line-height);
+  letter-spacing: var(--text-button--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/*
+ * One of the two overlaid <input type="range"> in PriceRange. The track lets clicks through,
+ * only the thumb can be grabbed.
+ */
+@utility range-thumb {
+  appearance: none;
+  pointer-events: none;
+  background: transparent;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    pointer-events: auto;
+    cursor: grab;
+    width: 24px;
+    height: 24px;
+    /* 24 px to grab, the transparent border leaves a 16 px dot. */
+    border: 4px solid transparent;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink) padding-box;
+  }
+
+  &::-moz-range-thumb {
+    pointer-events: auto;
+    cursor: grab;
+    width: 24px;
+    height: 24px;
+    /* 24 px to grab, the transparent border leaves a 16 px dot. */
+    border: 4px solid transparent;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink) padding-box;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--color-ink);
+    outline-offset: -2px;
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--color-ink);
+    outline-offset: -2px;
+  }
 }

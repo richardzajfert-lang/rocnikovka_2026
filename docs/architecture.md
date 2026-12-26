@@ -9,6 +9,28 @@ apps/mobile (Expo)  ──┘        │
 packages/shared (Zod schémata, limity obrázků)
 ```
 
+## Webová aplikace (`apps/web`)
+
+Veřejné stránky zatím běží nad ukázkovými daty a nejsou napojené na Supabase.
+
+| Cesta               | Obsah                                                             |
+| ------------------- | ----------------------------------------------------------------- |
+| `/`                 | Homepage                                                          |
+| `/kategorie/[slug]` | Výpis kategorie s filtry, řazením a stránkováním (stav je v URL)  |
+| `/produkt/[slug]`   | Detail produktu                                                   |
+| `/pripravujeme`     | Cíl všeho, co je zatím jen vizuální (košík, přihlášení, oblíbené) |
+| `/styleguide`       | Přehled tokenů a komponent se stavy                               |
+
+- `src/app/globals.css`: jediné místo s hodnotami barev, zaoblení, velikostí a rozměrů.
+- `src/components/`: `ui` (základní prvky), `layout`, `catalog`, `product`, `home`.
+- `src/lib/catalog/data.ts`: jediný modul, který čte ukázková data ze `src/mock/`. Při napojení
+  na Supabase se nahradí jeho funkce, stránky zůstanou.
+- Sdílené typy katalogu a formátování cen jsou v `packages/shared`.
+
+Než se katalog napojí na databázi, je potřeba migrace: tabulka `products` nemá cenu, kategorii,
+materiály, varianty ani sklad. Filtrování pak patří do databázového dotazu, dnes běží v prohlížeči
+nad všemi výrobky kategorie. Pro fotky je nutné povolit adresu úložiště v `next.config.ts`.
+
 ## Tok registrace prodejce
 
 1. Uživatel se zaregistruje (Supabase Auth). Trigger vytvoří řádek v `profiles` s rolí `buyer`.
