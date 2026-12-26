@@ -27,8 +27,9 @@ pnpm format         # prettier --write .
 pnpm lint | typecheck | test | build
 pnpm db:start       # start local Supabase (Docker must be running)
 pnpm db:test        # pgTAP tests in supabase/tests/database
-pnpm db:reset       # recreate the local database from migrations
+pnpm db:reset       # recreate the local database from migrations and supabase/seed.sql
 pnpm db:new <name>  # create a new migration file
+pnpm db:types       # regenerate packages/shared/src/database.types.ts (after every migration)
 ```
 
 ## Rules (important)

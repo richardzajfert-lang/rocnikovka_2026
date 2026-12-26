@@ -48,12 +48,25 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
+      - uses: pnpm/action-setup@v4
 
-      # Starts a throw-away local Supabase in Docker and applies supabase/migrations.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      # Brings the Supabase CLI in the same version as on developer machines, so the
+      # generated types do not differ because of a newer CLI.
+      - run: pnpm install --frozen-lockfile
+
+      # Starts a throw-away local Supabase in Docker, applies supabase/migrations and seed.sql.
       # No secrets needed. If this gets slow, exclude services you do not use
       # (see `supabase start --help`, option -x).
-      - run: supabase start
-      - run: supabase test db
+      - run: pnpm db:start
+      - run: pnpm db:test
+
+      - name: Check that the generated database types are up to date
+        run: |
+          pnpm db:types
+          git diff --exit-code -- packages/shared/src/database.types.ts \
+            || { echo "::error::Run 'pnpm db:types' and commit the result."; exit 1; }

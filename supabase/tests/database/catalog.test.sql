@@ -3,6 +3,10 @@ begin;
 
 select plan(50);
 
+-- The local sample data (supabase/seed.sql) would change the counts below.
+-- Everything else is removed by cascade, and the final rollback brings it back.
+delete from auth.users;
+
 -- ---------------------------------------------------------------------------
 -- Seed data (as superuser, which bypasses RLS)
 --   a1, a2 = sellers with approved shops   b1 = seller with pending shop   d1 = admin

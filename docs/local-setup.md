@@ -44,7 +44,9 @@ Na otázku o nastavení pro VS Code / Deno odpovězte `N`. Příkaz vytvoří `s
 ```powershell
 pnpm db:start     # poprvé stahuje obrazy, trvá několik minut
 pnpm db:status    # vypíše adresy a lokální klíče
-pnpm db:test      # databázové testy musí projít (14 testů)
+pnpm db:test      # databázové testy musí projít všechny
+pnpm db:reset     # smaže lokální data a znovu vloží ukázková (supabase/seed.sql)
+pnpm db:types     # po každé migraci vygeneruje typy pro TypeScript
 ```
 
 Zkopírujte `.env.example` do `apps/web/.env.local` a doplňte klíč `anon` / `publishable`
