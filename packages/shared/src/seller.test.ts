@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { isValidCompanyNumber, sellerApplicationSchema, sellerSlugSchema } from "./seller";
+import {
+  isValidCompanyNumber,
+  sellerApplicationSchema,
+  sellerSlugSchema,
+  suggestSlug,
+} from "./seller";
 import { buildMediaPath, isAllowedImageType } from "./media";
 
 describe("sellerSlugSchema", () => {
@@ -13,6 +18,17 @@ describe("sellerSlugSchema", () => {
       expect(sellerSlugSchema.safeParse(value).success).toBe(false);
     },
   );
+});
+
+describe("suggestSlug", () => {
+  it.each([
+    ["Dílna U Šípku", "dilna-u-sipku"],
+    ["  Len & Vlna! ", "len-vlna"],
+    [`${"a".repeat(49)} b`, "a".repeat(49)],
+    ["???", ""],
+  ])("turns %j into %j", (name, slug) => {
+    expect(suggestSlug(name)).toBe(slug);
+  });
 });
 
 const application = {

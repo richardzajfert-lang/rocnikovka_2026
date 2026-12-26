@@ -9,6 +9,7 @@ import {
   signUpSchema,
 } from "@marketplace/shared";
 import { createClient, type AuthError } from "@supabase/supabase-js";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ACCOUNT, NEW_PASSWORD } from "@/lib/navigation";
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -22,6 +23,7 @@ export type SignUpField = "email" | "password" | "terms";
 export type SignInField = "email" | "password";
 export type PasswordChangeField = "currentPassword" | "password";
 
+const RETURN_COOKIE = "zpet";
 const TRY_LATER = "Zkuste to prosím za chvíli znovu.";
 const TOO_MANY_ATTEMPTS = `Příliš mnoho pokusů. ${TRY_LATER}`;
 
@@ -68,7 +70,15 @@ export async function signUp(
   const isHidden =
     error &&
     (["user_already_exists", "email_exists"].includes(error.code ?? "") || wasJustSent(error));
-  if (!error || isHidden) return { done: true, email: input.data.email };
+  if (!error || isHidden) {
+    // Remembered in this browser until the link from the e-mail is opened.
+    (await cookies()).set(RETURN_COOKIE, getReturnPath(data.get("zpet")), {
+      httpOnly: true,
+      sameSite: "lax",
+      maxAge: 3600,
+    });
+    return { done: true, email: input.data.email };
+  }
 
   switch (error.code) {
     case "weak_password":
@@ -139,7 +149,13 @@ export async function verifyEmailLink(_previous: FormState, data: FormData): Pro
     type: isRecovery ? "recovery" : "signup",
     token_hash: getText(data, "token_hash"),
   });
-  if (!error) redirect(isRecovery ? NEW_PASSWORD : ACCOUNT);
+  if (!error) {
+    if (isRecovery) redirect(NEW_PASSWORD);
+    const cookieStore = await cookies();
+    const returnTo = getReturnPath(cookieStore.get(RETURN_COOKIE)?.value);
+    cookieStore.delete(RETURN_COOKIE);
+    redirect(returnTo);
+  }
   if (error.status === 429 || (error.status ?? 0) >= 500 || !error.status) {
     return { problem: getProblem(error, "Odkaz se nepodařilo ověřit.") };
   }

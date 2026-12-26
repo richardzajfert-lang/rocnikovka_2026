@@ -1,4 +1,4 @@
-import { ACCOUNT, SIGN_IN } from "@/lib/navigation";
+import { ACCOUNT, SIGN_IN, SIGN_UP } from "@/lib/navigation";
 
 const BASE = "http://local.invalid";
 
@@ -14,4 +14,8 @@ export function getReturnPath(value: unknown): string {
 
 export function signInPath(returnTo: string): string {
   return `${SIGN_IN}?${new URLSearchParams({ zpet: returnTo })}`;
+}
+
+export function signUpPath(returnTo: string): string {
+  return `${SIGN_UP}?${new URLSearchParams({ zpet: returnTo })}`;
 }

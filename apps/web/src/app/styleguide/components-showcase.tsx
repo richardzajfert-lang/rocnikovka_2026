@@ -15,6 +15,7 @@ import { Image } from "@/components/ui/image";
 import { Input } from "@/components/ui/input";
 import { Logo } from "@/components/ui/logo";
 import { Notice } from "@/components/ui/notice";
+import { Textarea } from "@/components/ui/textarea";
 import { PasswordInput } from "@/components/ui/password-input";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SAMPLE_PRODUCTS, SAMPLE_SELLER } from "@/lib/catalog/samples";
@@ -178,6 +179,12 @@ export function ComponentsShowcase() {
               <Checkbox label="Papír" count={0} disabled />
               <Checkbox label="Dřevo (vybrané, neaktivní)" disabled defaultChecked />
             </div>
+          </State>
+          <State name="Delší text">
+            <Textarea label="Popis" hint="Nejvýš 2000 znaků" defaultValue="Hrnky a misky." />
+          </State>
+          <State name="Delší text s chybou">
+            <Textarea label="Popis" error="Popište svou tvorbu" />
           </State>
           <State name="Heslo">
             <PasswordInput label="Heslo" hint="Alespoň 10 znaků" defaultValue="tajne heslo" />

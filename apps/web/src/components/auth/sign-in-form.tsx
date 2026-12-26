@@ -5,7 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { PasswordInput } from "@/components/ui/password-input";
 import { signIn } from "@/lib/auth/actions";
-import { FORGOTTEN_PASSWORD, SIGN_UP } from "@/lib/navigation";
+import { signUpPath } from "@/lib/auth/return-path";
+import { FORGOTTEN_PASSWORD } from "@/lib/navigation";
 import { AuthPage } from "./auth-page";
 import { TextLink } from "./text-link";
 import { useAuthForm } from "./use-auth-form";
@@ -42,7 +43,7 @@ export function SignInForm({ returnTo }: { returnTo: string }) {
         </Button>
       </form>
       <p className="mt-8 border-t border-line pt-6 text-ink-2">
-        Ještě účet nemáte? <TextLink href={SIGN_UP}>Vytvořte si ho</TextLink>
+        Ještě účet nemáte? <TextLink href={signUpPath(returnTo)}>Vytvořte si ho</TextLink>
       </p>
     </AuthPage>
   );
