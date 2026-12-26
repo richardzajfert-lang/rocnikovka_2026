@@ -214,6 +214,8 @@ export type Database = {
           display_name: string | null;
           id: string;
           role: Database["public"]["Enums"]["user_role"];
+          terms_accepted_at: string | null;
+          terms_version: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -221,12 +223,16 @@ export type Database = {
           display_name?: string | null;
           id: string;
           role?: Database["public"]["Enums"]["user_role"];
+          terms_accepted_at?: string | null;
+          terms_version?: string | null;
         };
         Update: {
           created_at?: string;
           display_name?: string | null;
           id?: string;
           role?: Database["public"]["Enums"]["user_role"];
+          terms_accepted_at?: string | null;
+          terms_version?: string | null;
         };
         Relationships: [];
       };
