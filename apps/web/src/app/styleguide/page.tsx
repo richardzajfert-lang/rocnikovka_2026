@@ -72,7 +72,7 @@ const SPACING = [
 
 export default function StyleguidePage() {
   return (
-    <main className="page-container py-12">
+    <div className="page-container py-12">
       <h1 className="font-heading text-hero font-medium">Styleguide</h1>
       <p className="mt-4 mb-12 text-ink-2">
         Přehled vzhledu ByHand. Hodnoty jsou definované v souboru globals.css.
@@ -144,6 +144,6 @@ export default function StyleguidePage() {
       </Section>
 
       <ComponentsShowcase />
-    </main>
+    </div>
   );
 }

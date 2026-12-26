@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { BlackBlock } from "@/components/ui/black-block";
 import { Button } from "@/components/ui/button";
@@ -192,6 +193,18 @@ export function ComponentsShowcase() {
             </Accordion>
           </BlackBlock>
         </div>
+      </Section>
+
+      <Section id="navigace" title="Navigace">
+        <State name="Drobečková navigace">
+          <Breadcrumbs
+            items={[{ label: "Šperky", href: "/kategorie/sperky" }, { label: "Náhrdelník Kapka" }]}
+          />
+        </State>
+        <p className="mt-6 text-ink-2">
+          Hlavička a patička jsou nahoře a dole na této stránce. Mobilní menu se zobrazí na užší
+          obrazovce.
+        </p>
       </Section>
 
       <Section id="fotky" title="Fotky">

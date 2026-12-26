@@ -21,6 +21,9 @@
   --color-disabled: #d8d8d8;
   --color-disabled-ink: #6b6b6b;
 
+  /* Page behind an open menu or bottom sheet */
+  --color-backdrop: rgb(17 17 17 / 0.5);
+
   /* Photo placeholders */
   --color-photo-1: #e8e8e8;
   --color-photo-2: #dfdfdf;
@@ -45,6 +48,8 @@
   --text-hero--line-height: 1.02;
   --text-logo: clamp(2.0625rem, 1.7143vw + 1.6446rem, 3.1875rem);
   --text-logo--line-height: 1.1;
+  --text-logo-footer: clamp(2.3125rem, 0.5714vw + 2.1732rem, 2.6875rem);
+  --text-logo-footer--line-height: 1.1;
   --text-section: clamp(1.875rem, 1.3333vw + 1.55rem, 2.75rem);
   --text-section--line-height: 1.15;
   --text-card-title: 1.1875rem;
@@ -98,6 +103,11 @@
     color: var(--color-ink);
     background: var(--color-paper);
     font-family: var(--font-source-sans), Arial, sans-serif;
+  }
+
+  /* The page must not scroll behind an open modal dialog. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   :focus-visible {
