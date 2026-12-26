@@ -65,9 +65,11 @@ pnpm db:types       # regenerate packages/shared/src/database.types.ts (after ev
   database and never changes
 - `product_variants` hold the stock; a product without an option has one variant with a null value
 - `categories`, `subcategories` and `materials` are lookup tables filled by migrations
-- `seller_profiles.contact_email` is private: `select *` is refused, name the columns
+- `seller_profiles.contact_email`, `address_*` and `company_number` are private: `select *` is
+  refused, name the columns. The owner and admins read them by `get_seller_private_details(...)`
 - `product_images` metadata; files in the public `media` bucket under `<user id>/...`
-- Admin approves or rejects sellers via `public.review_seller(...)`
+- Admin approves or rejects sellers via `public.review_seller(...)`; a rejected seller applies again via
+  `public.resubmit_seller_application()`
 
 ## Data access (web)
 
