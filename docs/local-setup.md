@@ -78,6 +78,28 @@ E-maily z registrace a obnovy hesla se lokálně nikam neodesílají, najdete je
 http://127.0.0.1:54324. Web otevírejte na http://localhost:3000, vedou tam i odkazy v e-mailech.
 Po změně `supabase/config.jsonc` spusťte `pnpm db:stop` a `pnpm db:start`.
 
+### Schválení prodejce bez administrace
+
+Administrace zatím není. Lokálně žádost vyřídíte v Supabase Studiu (http://127.0.0.1:54323, SQL
+Editor). Nejdřív si na webu zaregistrujte účet admina a jednou mu nastavte roli:
+
+```sql
+update public.profiles set role = 'admin'
+where id = (select id from auth.users where email = 'admin@example.test');
+```
+
+Potom schvalte obchod podle jeho adresy. Pro zamítnutí použijte `'rejected'` a jako třetí hodnotu
+důvod, například `'Doplňte prosím popis.'`.
+
+```sql
+begin;
+select set_config('request.jwt.claims', json_build_object('sub',
+  (select id from auth.users where email = 'admin@example.test'))::text, true);
+select public.review_seller(
+  (select id from public.seller_profiles where slug = 'moje-dilna'), 'approved', null);
+commit;
+```
+
 ## 5. Formátování, kontrola a první commit
 
 ```powershell

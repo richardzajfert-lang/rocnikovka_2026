@@ -23,6 +23,8 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
 | `/zapomenute-heslo`, `/nove-heslo` | Obnova hesla                                                     |
 | `/overeni`                         | Cíl odkazů z e-mailů                                             |
 | `/ucet`                            | Účet přihlášeného, změna hesla, odhlášení                        |
+| `/stat-se-prodejcem`               | Postup a žádost prodejce                                         |
+| `/ucet/obchod`                     | Úprava údajů obchodu, opětovné podání žádosti                    |
 | `/pripravujeme`                    | Cíl všeho, co je zatím jen vizuální (košík, oblíbené, podmínky)  |
 | `/styleguide`                      | Přehled tokenů a komponent se stavy                              |
 
@@ -33,6 +35,7 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
 - `src/lib/catalog/samples.ts`: vymyšlená data jen pro `/styleguide` a testy.
 - `src/lib/auth/`: přihlášení ([ADR 0004](adr/0004-prihlaseni.md)). `src/proxy.ts` obnovuje končící
   přihlášení.
+- `src/lib/seller/`: vlastní žádost a údaje prodejce.
 - Sdílené typy katalogu a formátování cen jsou v `packages/shared`.
 
 Filtry platí už v HTML ze serveru, další změny filtruje prohlížeč nad všemi výrobky kategorie. API

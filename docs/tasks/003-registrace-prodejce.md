@@ -1,6 +1,6 @@
 # Úkol 003: Přihlášení a žádost prodejce
 
-Stav: schváleno
+Stav: hotovo
 
 ## Cíl
 
