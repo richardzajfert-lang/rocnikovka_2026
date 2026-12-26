@@ -23,8 +23,13 @@ export function formatPriceRange({ min, max }: PriceRange): string {
   return "";
 }
 
-/** Czech plural for a number of products: 1 výrobek, 2 výrobky, 5 výrobků. */
+/** Czech plural of "product" for a count: 1 výrobek, 2 výrobky, 5 výrobků. */
+export function getProductNoun(count: number): string {
+  if (count === 1) return "výrobek";
+  return count >= 2 && count <= 4 ? "výrobky" : "výrobků";
+}
+
+/** Count with the right noun, e.g. `26 výrobků`. */
 export function formatProductCount(count: number): string {
-  const noun = count === 1 ? "výrobek" : count >= 2 && count <= 4 ? "výrobky" : "výrobků";
-  return `${groupThousands(count)}${NBSP}${noun}`;
+  return `${groupThousands(count)}${NBSP}${getProductNoun(count)}`;
 }

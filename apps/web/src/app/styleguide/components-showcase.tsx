@@ -3,6 +3,8 @@ import { CustomOrderBanner } from "@/components/catalog/custom-order-banner";
 import { ProductCard } from "@/components/catalog/product-card";
 import { SellerCard } from "@/components/home/seller-card";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { Gallery } from "@/components/product/gallery";
+import { SellerBlock } from "@/components/product/seller-block";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { BlackBlock } from "@/components/ui/black-block";
 import { Button } from "@/components/ui/button";
@@ -243,6 +245,26 @@ export function ComponentsShowcase() {
             </div>
           </BlackBlock>
         )}
+      </Section>
+
+      <Section id="detail" title="Detail produktu">
+        {product && (
+          <State name="Galerie">
+            <div className="max-w-120">
+              <Gallery images={product.images} />
+            </div>
+          </State>
+        )}
+        {seller && (
+          <div className="mt-10">
+            <State name="Profil tvůrce">
+              <SellerBlock seller={seller} productCount={4} />
+            </State>
+          </div>
+        )}
+        <p className="mt-6 text-ink-2">
+          Lepkavá lišta s cenou je na užší obrazovce dole na každém detailu produktu.
+        </p>
       </Section>
 
       <Section id="vypis" title="Výpis výrobků">

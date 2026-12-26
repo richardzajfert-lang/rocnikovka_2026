@@ -1,9 +1,8 @@
 import { formatPrice, type Product } from "@marketplace/shared";
 import Link from "next/link";
-import { Icon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
-import { cn } from "@/lib/cn";
-import { COMING_SOON, productPath } from "@/lib/navigation";
+import { productPath } from "@/lib/navigation";
+import { FavoriteLink } from "./favorite-link";
 
 interface ProductCardProps {
   product: Product;
@@ -64,18 +63,7 @@ export function ProductCard({
         </h3>
         <p className="mt-1 font-bold">{formatPrice(product.priceCzk)}</p>
       </div>
-      <Link
-        href={COMING_SOON}
-        aria-label={`${favorite ? "V oblíbených" : "Přidat do oblíbených"}: ${product.title}`}
-        className={cn(
-          "absolute top-3 right-3 flex size-10 items-center justify-center rounded-pill transition-colors",
-          favorite
-            ? "bg-ink text-paper hovered:bg-ink-2"
-            : "bg-paper text-ink hovered:bg-ink hovered:text-paper",
-        )}
-      >
-        <Icon name="heart" size={18} filled={favorite} />
-      </Link>
+      <FavoriteLink title={product.title} favorite={favorite} className="absolute top-3 right-3" />
     </article>
   );
 }

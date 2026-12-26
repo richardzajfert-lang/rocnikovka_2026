@@ -41,6 +41,13 @@ const TYPE_SAMPLES = [
     text: "Příliš žluťoučký kůň úpěl ďábelské ódy",
   },
   {
+    token: "text-product-title",
+    className: "font-heading text-product-title font-medium",
+    text: "Náhrdelník Kapka",
+  },
+  { token: "text-price", className: "text-price font-bold", text: "1\u00a0490\u00a0Kč" },
+  { token: "text-seller", className: "font-heading text-seller", text: "Atelier Stříbro" },
+  {
     token: "text-subtitle",
     className: "font-heading text-subtitle font-medium",
     text: "Přímo od tvůrců",

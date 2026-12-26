@@ -41,6 +41,10 @@ export async function getFeaturedProducts(): Promise<Product[]> {
   return featuredProductSlugs.flatMap((slug) => products.filter((p) => p.slug === slug));
 }
 
+export async function countProductsBySeller(sellerSlug: string): Promise<number> {
+  return products.filter((product) => product.sellerSlug === sellerSlug).length;
+}
+
 /** Other products from the same category; the same subcategory comes first. */
 export async function getSimilarProducts(product: Product, limit = 4): Promise<Product[]> {
   const others = products.filter(

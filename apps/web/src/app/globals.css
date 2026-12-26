@@ -60,6 +60,12 @@
   --text-tile--line-height: 1.4;
   --text-lead: clamp(1rem, 0.381vw + 0.9071rem, 1.25rem);
   --text-lead--line-height: 1.5;
+  --text-product-title: clamp(2.375rem, 0.9524vw + 2.143rem, 3rem);
+  --text-product-title--line-height: 1.15;
+  --text-price: clamp(1.625rem, 0.381vw + 1.532rem, 1.875rem);
+  --text-price--line-height: 1.3;
+  --text-seller: clamp(1.5625rem, 1.4286vw + 1.2143rem, 2.5rem);
+  --text-seller--line-height: 1.2;
   --text-card-title: 1.1875rem;
   --text-card-title--line-height: 1.35;
   --text-body: 1rem;
@@ -128,6 +134,17 @@
   /* The page must not scroll behind an open modal dialog. */
   html:has(dialog[open]) {
     overflow: hidden;
+  }
+
+  /* Room for the fixed buy bar, so it covers neither the footer nor a focused control. */
+  @media (width < 64rem) {
+    html:has([data-buy-bar]) {
+      scroll-padding-bottom: 6rem;
+    }
+
+    body:has([data-buy-bar]) {
+      padding-bottom: 5.25rem;
+    }
   }
 
   :focus-visible {
