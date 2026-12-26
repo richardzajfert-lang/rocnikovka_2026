@@ -5,7 +5,8 @@
 - [Architektura](architecture.md)
 - [Designový systém](design/design-system.md) a náhledy v `design/mockups/`
 - Zadání úkolů: `tasks/`
-- Rozhodnutí o architektuře (ADR): [0001 Technologický stack](adr/0001-tech-stack.md)
+- Rozhodnutí o architektuře (ADR): [0001 Technologický stack](adr/0001-tech-stack.md),
+  [0002 Schéma katalogu](adr/0002-schema-katalogu.md)
 
 Nová významná rozhodnutí zapisujte jako další soubor v `adr/` (číslo, název, kontext,
 rozhodnutí, důsledky).

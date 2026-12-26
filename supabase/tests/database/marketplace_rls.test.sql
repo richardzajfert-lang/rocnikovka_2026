@@ -17,23 +17,27 @@ insert into auth.users (id, email) values
 
 update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-0000000000d1';
 
-insert into public.seller_profiles (id, owner_id, slug, name, status) values
+insert into public.seller_profiles (id, owner_id, slug, name, status, approved_at) values
   ('11111111-1111-1111-1111-1111111111a1', '00000000-0000-0000-0000-0000000000a1',
-   'approved-shop', 'Approved Shop', 'approved'),
+   'approved-shop', 'Approved Shop', 'approved', now()),
   ('11111111-1111-1111-1111-1111111111b1', '00000000-0000-0000-0000-0000000000b1',
-   'pending-shop', 'Pending Shop', 'pending');
+   'pending-shop', 'Pending Shop', 'pending', null);
 
-insert into public.products (id, seller_id, title, is_published) values
+insert into public.products
+  (id, seller_id, title, is_published, price_czk, category_slug, subcategory_slug, dimensions)
+values
   ('22222222-2222-2222-2222-2222222222a1', '11111111-1111-1111-1111-1111111111a1',
-   'Visible product', true),
+   'Visible product', true, 100, 'sperky', 'prsteny', '1 cm'),
   ('22222222-2222-2222-2222-2222222222a2', '11111111-1111-1111-1111-1111111111a1',
-   'Draft product', false),
+   'Draft product', false, null, null, null, null),
   ('22222222-2222-2222-2222-2222222222b1', '11111111-1111-1111-1111-1111111111b1',
-   'Product of pending seller', true);
+   'Product of pending seller', true, 100, 'sperky', 'prsteny', '1 cm');
 
 insert into public.product_images (product_id, storage_path) values
-  ('22222222-2222-2222-2222-2222222222a1', '00000000-0000-0000-0000-0000000000a1/visible.jpg'),
-  ('22222222-2222-2222-2222-2222222222b1', '00000000-0000-0000-0000-0000000000b1/hidden.jpg');
+  ('22222222-2222-2222-2222-2222222222a1', 
+   '00000000-0000-0000-0000-0000000000a1/33333333-3333-3333-3333-3333333333a1.jpg'),
+  ('22222222-2222-2222-2222-2222222222b1', 
+   '00000000-0000-0000-0000-0000000000b1/33333333-3333-3333-3333-3333333333b1.jpg');
 
 -- ---------------------------------------------------------------------------
 -- Anonymous visitor

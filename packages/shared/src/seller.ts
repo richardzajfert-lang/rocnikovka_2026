@@ -21,7 +21,7 @@ export const sellerApplicationSchema = z.object({
   slug: sellerSlugSchema,
   name: z.string().trim().min(2).max(100),
   description: z.string().trim().max(2000).optional(),
-  /** Shown publicly on the seller profile. */
+  /** Private: readable only by the seller and admins. */
   contactEmail: z.string().trim().email().max(254).optional(),
 });
 export type SellerApplication = z.infer<typeof sellerApplicationSchema>;

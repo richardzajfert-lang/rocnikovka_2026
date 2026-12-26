@@ -4,12 +4,17 @@ import { sellerSlugSchema } from "./seller";
 /**
  * Public catalog types used by web and mobile.
  *
- * Title, description and alt text limits match the CHECK constraints in supabase/migrations.
- * Price, category, materials, options and stock have no database columns yet; they need a
- * migration before the catalog is connected to Supabase.
+ * Limits match the CHECK constraints in supabase/migrations (the database is the final
+ * authority). The website does not read the database yet, see docs/tasks/002-databaze-katalog.md.
  */
 
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+/** Slug of a category, subcategory or material. */
+const lookupSlugSchema = slugSchema.max(50);
+
+export const MAX_PRICE_CZK = 1_000_000;
+/** Pieces of one variant. */
+export const MAX_STOCK = 9999;
 
 /** Materials offered as a filter: slug used in URLs and the Czech label. */
 export const MATERIAL_LABELS = {
@@ -28,10 +33,10 @@ export const MATERIALS = Object.keys(MATERIAL_LABELS) as Material[];
 export const materialSchema = z.enum(MATERIALS);
 
 export const categorySchema = z.object({
-  slug: slugSchema,
-  name: z.string().min(1),
-  description: z.string().min(1),
-  subcategories: z.array(z.object({ slug: slugSchema, name: z.string().min(1) })),
+  slug: lookupSlugSchema,
+  name: z.string().min(1).max(100),
+  description: z.string().min(1).max(500),
+  subcategories: z.array(z.object({ slug: lookupSlugSchema, name: z.string().min(1).max(100) })),
 });
 export type Category = z.infer<typeof categorySchema>;
 
@@ -40,10 +45,10 @@ export const catalogSellerSchema = z.object({
   slug: sellerSlugSchema,
   name: z.string().min(2).max(100),
   description: z.string().max(2000),
-  city: z.string().min(1),
+  city: z.string().min(1).max(100),
   /** What the seller makes, e.g. "keramika a nádobí". */
-  craft: z.string().min(1),
-  quote: z.string().min(1),
+  craft: z.string().min(1).max(100),
+  quote: z.string().min(1).max(300),
   sellingSince: z.number().int(),
 });
 export type CatalogSeller = z.infer<typeof catalogSellerSchema>;
@@ -56,21 +61,21 @@ export const catalogImageSchema = z.object({
 export type CatalogImage = z.infer<typeof catalogImageSchema>;
 
 export const productSchema = z.object({
-  slug: slugSchema,
+  slug: slugSchema.max(100),
   title: z.string().min(2).max(150),
   description: z.string().max(5000),
   /** Whole Czech crowns including VAT. */
-  priceCzk: z.number().int().positive(),
-  categorySlug: slugSchema,
-  subcategorySlug: slugSchema,
+  priceCzk: z.number().int().positive().max(MAX_PRICE_CZK),
+  categorySlug: lookupSlugSchema,
+  subcategorySlug: lookupSlugSchema,
   sellerSlug: sellerSlugSchema,
   materials: z.array(materialSchema).min(1),
-  dimensions: z.string().min(1),
+  dimensions: z.string().min(1).max(200),
   /** One selectable option, e.g. chain length. */
   option: z
-    .object({ name: z.string().min(1), values: z.array(z.string().min(1)).min(2) })
+    .object({ name: z.string().min(1).max(50), values: z.array(z.string().min(1).max(50)).min(2) })
     .nullable(),
-  stock: z.number().int().nonnegative(),
+  stock: z.number().int().nonnegative().max(MAX_STOCK),
   images: z.array(catalogImageSchema).min(1),
   createdAt: z.iso.datetime(),
 });
