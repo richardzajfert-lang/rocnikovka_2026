@@ -31,6 +31,11 @@ const TYPE_SAMPLES = [
     text: "Ručně vyrobeno.",
   },
   {
+    token: "text-page-title",
+    className: "font-heading text-page-title font-medium",
+    text: "Šperky",
+  },
+  {
     token: "text-section",
     className: "font-heading text-section font-medium",
     text: "Příliš žluťoučký kůň úpěl ďábelské ódy",

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CustomOrderBanner } from "@/components/catalog/custom-order-banner";
 import { ProductCard } from "@/components/catalog/product-card";
 import { SellerCard } from "@/components/home/seller-card";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
@@ -15,7 +16,13 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { COMING_SOON } from "@/lib/navigation";
 import { products } from "@/mock/products";
 import { sellers } from "@/mock/sellers";
-import { ChipToggleDemo, PriceRangeDemo, SortSelectDemo } from "./interactive-demos";
+import {
+  ChipToggleDemo,
+  FilterDemo,
+  PaginationDemo,
+  PriceRangeDemo,
+  SortSelectDemo,
+} from "./interactive-demos";
 import { Section } from "./section";
 
 /** One state of a component with its name. */
@@ -236,6 +243,16 @@ export function ComponentsShowcase() {
             </div>
           </BlackBlock>
         )}
+      </Section>
+
+      <Section id="vypis" title="Výpis výrobků">
+        <FilterDemo />
+        <div className="mt-10 space-y-10">
+          <State name="Stránkování">
+            <PaginationDemo />
+          </State>
+          <CustomOrderBanner />
+        </div>
       </Section>
 
       <Section id="nadpis-sekce" title="Nadpis sekce">

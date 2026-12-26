@@ -7,6 +7,7 @@ import {
   filterProducts,
   paginate,
   sortProducts,
+  toggle,
   type CatalogFilters,
 } from "./filters";
 
@@ -111,7 +112,15 @@ describe("countActiveFilters", () => {
   it("counts the price range once", () => {
     const active = filters({ materials: ["stribro", "drevo"], price: { min: 1, max: 2 } });
     expect(countActiveFilters(active)).toBe(3);
+    expect(countActiveFilters({ ...active, subcategory: "prsteny" })).toBe(4);
     expect(countActiveFilters(EMPTY_FILTERS)).toBe(0);
+  });
+});
+
+describe("toggle", () => {
+  it("adds and removes a value", () => {
+    expect(toggle(["a"], "b")).toEqual(["a", "b"]);
+    expect(toggle(["a", "b"], "a")).toEqual(["b"]);
   });
 });
 

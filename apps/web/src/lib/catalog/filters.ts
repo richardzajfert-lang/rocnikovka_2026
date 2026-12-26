@@ -17,6 +17,9 @@ export interface CatalogFilters {
   price: PriceRange;
 }
 
+/** Changes the latest filters, so that quick successive changes add up. */
+export type UpdateFilters = (change: (current: CatalogFilters) => CatalogFilters) => void;
+
 /** Everything about a product listing that is stored in the URL. */
 export interface CatalogState {
   filters: CatalogFilters;
@@ -98,10 +101,16 @@ export function countFacets(products: readonly Product[], filters: CatalogFilter
   };
 }
 
+/** Adds a missing value or removes a present one. */
+export function toggle<T>(values: readonly T[], value: T): T[] {
+  return values.includes(value) ? values.filter((item) => item !== value) : [...values, value];
+}
+
 /** Selected values; the price range counts as one filter. */
-export function countActiveFilters({ materials, sellers, price }: CatalogFilters): number {
+export function countActiveFilters(filters: CatalogFilters): number {
+  const { subcategory, materials, sellers, price } = filters;
   const hasPrice = price.min !== null || price.max !== null;
-  return materials.length + sellers.length + (hasPrice ? 1 : 0);
+  return (subcategory !== null ? 1 : 0) + materials.length + sellers.length + (hasPrice ? 1 : 0);
 }
 
 export const PAGE_SIZE = 12;

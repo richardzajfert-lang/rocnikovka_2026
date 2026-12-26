@@ -46,6 +46,8 @@
   --text-*: initial;
   --text-hero: clamp(2.5rem, 3.8095vw + 1.5714rem, 5rem);
   --text-hero--line-height: 1.02;
+  --text-page-title: clamp(2.75rem, 2.6667vw + 2.1rem, 4.5rem);
+  --text-page-title--line-height: 1.1;
   --text-logo: clamp(2.0625rem, 1.7143vw + 1.6446rem, 3.1875rem);
   --text-logo--line-height: 1.1;
   --text-logo-footer: clamp(2.3125rem, 0.5714vw + 2.1732rem, 2.6875rem);

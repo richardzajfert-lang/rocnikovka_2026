@@ -125,7 +125,7 @@ function PriceField({ label, price, onCommit }: PriceFieldProps) {
         if (event.key === "Enter") finish();
         if (event.key === "Escape") setText(null);
       }}
-      className="min-h-10 w-full min-w-0 rounded-pill border border-ink bg-paper px-3.5 text-small focus-visible:-outline-offset-2"
+      className="min-h-10 w-full min-w-0 rounded-pill border border-ink bg-paper px-3.5 lg:text-small focus-visible:-outline-offset-2"
     />
   );
 }
