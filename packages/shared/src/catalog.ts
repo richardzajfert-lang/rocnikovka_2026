@@ -5,7 +5,7 @@ import { sellerSlugSchema } from "./seller";
  * Public catalog types used by web and mobile.
  *
  * Limits match the CHECK constraints in supabase/migrations (the database is the final
- * authority). The website does not read the database yet, see docs/tasks/002-databaze-katalog.md.
+ * authority). The database lets sellers and published products leave some texts empty.
  */
 
 const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -16,21 +16,12 @@ export const MAX_PRICE_CZK = 1_000_000;
 /** Pieces of one variant. */
 export const MAX_STOCK = 9999;
 
-/** Materials offered as a filter: slug used in URLs and the Czech label. */
-export const MATERIAL_LABELS = {
-  stribro: "Stříbro",
-  drevo: "Dřevo",
-  kuze: "Kůže",
-  "prirodni-kamen": "Přírodní kámen",
-  len: "Len",
-  vlna: "Vlna",
-  hlina: "Hlína",
-  papir: "Papír",
-} as const;
-
-export type Material = keyof typeof MATERIAL_LABELS;
-export const MATERIALS = Object.keys(MATERIAL_LABELS) as Material[];
-export const materialSchema = z.enum(MATERIALS);
+/** Lookup value with its Czech name, e.g. a material. */
+export const materialSchema = z.object({
+  slug: lookupSlugSchema,
+  name: z.string().min(1).max(100),
+});
+export type Material = z.infer<typeof materialSchema>;
 
 export const categorySchema = z.object({
   slug: lookupSlugSchema,
@@ -45,11 +36,14 @@ export const catalogSellerSchema = z.object({
   slug: sellerSlugSchema,
   name: z.string().min(2).max(100),
   description: z.string().max(2000),
-  city: z.string().min(1).max(100),
+  city: z.string().min(1).max(100).nullable(),
   /** What the seller makes, e.g. "keramika a nádobí". */
-  craft: z.string().min(1).max(100),
-  quote: z.string().min(1).max(300),
-  sellingSince: z.number().int(),
+  craft: z.string().min(1).max(100).nullable(),
+  quote: z.string().min(1).max(300).nullable(),
+  /** Year of the first approval. */
+  sellingSince: z.number().int().nullable(),
+  /** Published products. */
+  productCount: z.number().int().nonnegative(),
 });
 export type CatalogSeller = z.infer<typeof catalogSellerSchema>;
 
@@ -60,6 +54,13 @@ export const catalogImageSchema = z.object({
 });
 export type CatalogImage = z.infer<typeof catalogImageSchema>;
 
+/** One value of the option with its stock; `value` is null for a product without an option. */
+export const productVariantSchema = z.object({
+  value: z.string().min(1).max(50).nullable(),
+  stock: z.number().int().nonnegative().max(MAX_STOCK),
+});
+export type ProductVariant = z.infer<typeof productVariantSchema>;
+
 export const productSchema = z.object({
   slug: slugSchema.max(100),
   title: z.string().min(2).max(150),
@@ -68,15 +69,14 @@ export const productSchema = z.object({
   priceCzk: z.number().int().positive().max(MAX_PRICE_CZK),
   categorySlug: lookupSlugSchema,
   subcategorySlug: lookupSlugSchema,
-  sellerSlug: sellerSlugSchema,
-  materials: z.array(materialSchema).min(1),
+  seller: z.object({ slug: sellerSlugSchema, name: z.string().min(2).max(100) }),
+  materials: z.array(materialSchema),
   dimensions: z.string().min(1).max(200),
-  /** One selectable option, e.g. chain length. */
-  option: z
-    .object({ name: z.string().min(1).max(50), values: z.array(z.string().min(1).max(50)).min(2) })
-    .nullable(),
-  stock: z.number().int().nonnegative().max(MAX_STOCK),
+  /** Name of the one selectable option, e.g. chain length. */
+  optionName: z.string().min(1).max(50).nullable(),
+  /** A product without variants is sold out. */
+  variants: z.array(productVariantSchema),
   images: z.array(catalogImageSchema).min(1),
-  createdAt: z.iso.datetime(),
+  createdAt: z.iso.datetime({ offset: true }),
 });
 export type Product = z.infer<typeof productSchema>;

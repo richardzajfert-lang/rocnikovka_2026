@@ -1,4 +1,4 @@
-import { materialSchema, type Material, type PriceRange, type Product } from "@marketplace/shared";
+import type { PriceRange, Product } from "@marketplace/shared";
 
 export const SORT_LABELS = {
   nejnovejsi: "Nejnovější",
@@ -12,7 +12,8 @@ export const DEFAULT_SORT: SortKey = "nejnovejsi";
 
 export interface CatalogFilters {
   subcategory: string | null;
-  materials: Material[];
+  /** Slugs. */
+  materials: string[];
   sellers: string[];
   price: PriceRange;
 }
@@ -49,8 +50,9 @@ export function filterProducts(
   const { subcategory, materials, sellers, price } = filters;
   const checks: Record<FilterGroup, (product: Product) => boolean> = {
     subcategory: (p) => subcategory === null || p.subcategorySlug === subcategory,
-    materials: (p) => materials.length === 0 || p.materials.some((m) => materials.includes(m)),
-    sellers: (p) => sellers.length === 0 || sellers.includes(p.sellerSlug),
+    materials: (p) =>
+      materials.length === 0 || p.materials.some(({ slug }) => materials.includes(slug)),
+    sellers: (p) => sellers.length === 0 || sellers.includes(p.seller.slug),
     price: (p) =>
       (price.min === null || p.priceCzk >= price.min) &&
       (price.max === null || p.priceCzk <= price.max),
@@ -61,7 +63,7 @@ export function filterProducts(
 
 const czech = new Intl.Collator("cs");
 
-/** ISO dates in UTC sort correctly as plain strings. */
+/** ISO dates with the same offset sort correctly as plain strings. */
 function byNewest(a: Product, b: Product): number {
   return a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0;
 }
@@ -78,7 +80,7 @@ export function sortProducts(products: readonly Product[], sort: SortKey): Produ
 }
 
 export interface FacetCounts {
-  materials: Map<Material, number>;
+  materials: Map<string, number>;
   sellers: Map<string, number>;
 }
 
@@ -95,9 +97,11 @@ function countValues<T>(values: T[]): Map<T, number> {
 export function countFacets(products: readonly Product[], filters: CatalogFilters): FacetCounts {
   return {
     materials: countValues(
-      filterProducts(products, filters, "materials").flatMap((p) => p.materials),
+      filterProducts(products, filters, "materials").flatMap((p) =>
+        p.materials.map(({ slug }) => slug),
+      ),
     ),
-    sellers: countValues(filterProducts(products, filters, "sellers").map((p) => p.sellerSlug)),
+    sellers: countValues(filterProducts(products, filters, "sellers").map((p) => p.seller.slug)),
   };
 }
 
@@ -133,8 +137,4 @@ export function paginate<T>(items: readonly T[], page: number, pageSize = PAGE_S
     pageCount,
     total: items.length,
   };
-}
-
-export function isMaterial(value: string): value is Material {
-  return materialSchema.safeParse(value).success;
 }

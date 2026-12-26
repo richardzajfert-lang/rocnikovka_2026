@@ -1,14 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { products } from "@/mock/products";
 import { getFilterOptions } from "./filter-options";
+import { SAMPLE_PRODUCTS } from "./samples";
 
 describe("getFilterOptions", () => {
-  const jewelry = products.filter((product) => product.categorySlug === "sperky");
-  const options = getFilterOptions(jewelry, [], { "atelier-stribro": "Atelier Stříbro" });
-
-  it("offers only values from the category, the most frequent first", () => {
-    expect(options.materials[0]).toEqual({ value: "stribro", label: "Stříbro" });
-    expect(options.materials.map(({ value }) => value)).not.toContain("papir");
-    expect(options.sellers[0]).toEqual({ value: "atelier-stribro", label: "Atelier Stříbro" });
+  it("offers named values from the products, the most frequent first", () => {
+    const options = getFilterOptions(SAMPLE_PRODUCTS.toReversed(), []);
+    expect(options.materials).toEqual([
+      { value: "stribro", label: "Stříbro" },
+      { value: "drevo", label: "Dřevo" },
+    ]);
+    expect(options.sellers).toEqual([
+      { value: "atelier-stribro", label: "Atelier Stříbro" },
+      { value: "drevo-marek", label: "Dřevo Marek" },
+    ]);
   });
 });

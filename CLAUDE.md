@@ -68,6 +68,12 @@ pnpm db:types       # regenerate packages/shared/src/database.types.ts (after ev
 - `product_images` metadata; files in the public `media` bucket under `<user id>/...`
 - Admin approves or rejects sellers via `public.review_seller(...)`
 
+## Data access (web)
+
+- Pages read the catalog only through `apps/web/src/lib/catalog/data.ts`, straight from the
+  database on every request. Do not add caching without asking (ADR 0003)
+- `cacheComponents` stays off, otherwise unknown products answer 200 instead of 404
+
 ## Style
 
 - TypeScript strict, no `any` without a comment explaining why

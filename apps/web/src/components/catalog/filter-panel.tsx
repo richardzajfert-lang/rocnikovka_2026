@@ -67,21 +67,15 @@ export function FilterPanel({ options, filters, onChange }: FilterPanelProps) {
   );
 }
 
-interface CheckboxListProps<T extends string> {
+interface CheckboxListProps {
   label: string;
-  options: readonly Option<T>[];
-  selected: readonly T[];
-  counts: ReadonlyMap<T, number>;
-  onToggle: (value: T) => void;
+  options: readonly Option[];
+  selected: readonly string[];
+  counts: ReadonlyMap<string, number>;
+  onToggle: (value: string) => void;
 }
 
-function CheckboxList<T extends string>({
-  label,
-  options,
-  selected,
-  counts,
-  onToggle,
-}: CheckboxListProps<T>) {
+function CheckboxList({ label, options, selected, counts, onToggle }: CheckboxListProps) {
   return (
     <ul aria-label={label}>
       {options.map(({ value, label: optionLabel }) => {

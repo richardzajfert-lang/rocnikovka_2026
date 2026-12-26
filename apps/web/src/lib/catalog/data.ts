@@ -1,63 +1,109 @@
-import type { CatalogSeller, Category, Product } from "@marketplace/shared";
-import type { CardContext } from "@/components/catalog/product-grid";
-import { categories } from "@/mock/categories";
-import { favoriteProductSlugs, featuredProductSlugs, products } from "@/mock/products";
-import { sellers } from "@/mock/sellers";
+import {
+  categorySchema,
+  type CatalogSeller,
+  type Category,
+  type Product,
+} from "@marketplace/shared";
+import { cache } from "react";
+import { getPublicDb } from "@/lib/supabase/server";
+import { PRODUCT_COLUMNS, SELLER_COLUMNS, toProduct, toSeller } from "./rows";
+
+type Db = Awaited<ReturnType<typeof getPublicDb>>;
 
 /**
- * The only module that reads the sample data. The functions are async so that Supabase
- * queries can replace them without changing the pages.
+ * The only module that reads the catalog. Every page load reads the database: `cache` from React
+ * only shares a result within one request (header, footer, metadata and page), never between two.
  */
 
-export async function getCategories(): Promise<Category[]> {
-  return categories;
+function unwrap<T>({ data, error }: { data: T; error: { message: string } | null }) {
+  if (error) throw new Error(`Catalog query failed: ${error.message}`);
+  return data as NonNullable<T>;
 }
+
+// The builders are awaited by the callers: returning them from an async function would run them.
+// RLS already hides drafts from visitors; the filters keep them out for everyone else too.
+const publishedProducts = (db: Db) =>
+  db.from("products").select(PRODUCT_COLUMNS).eq("is_published", true);
+const approvedSellers = (db: Db) =>
+  db
+    .from("seller_profiles")
+    .select(SELLER_COLUMNS)
+    .eq("status", "approved")
+    .eq("products.is_published", true);
+
+export const getCategories = cache(async (): Promise<Category[]> => {
+  const db = await getPublicDb();
+  const rows = unwrap(
+    await db
+      .from("categories")
+      .select("slug, name, description, subcategories(slug, name)")
+      .order("sort_order")
+      .order("sort_order", { referencedTable: "subcategories" }),
+  );
+  return categorySchema.array().parse(rows);
+});
 
 export async function getCategory(slug: string): Promise<Category | null> {
-  return categories.find((category) => category.slug === slug) ?? null;
+  return (await getCategories()).find((category) => category.slug === slug) ?? null;
 }
 
-export async function getSellers(): Promise<CatalogSeller[]> {
-  return sellers;
+/** Number of published products by category slug. */
+export async function getCategoryProductCounts(): Promise<Map<string, number>> {
+  const db = await getPublicDb();
+  const rows = unwrap(
+    await db
+      .from("subcategories")
+      .select("category_slug, products(count)")
+      .eq("products.is_published", true),
+  );
+  const counts = new Map<string, number>();
+  for (const { category_slug, products } of rows) {
+    counts.set(category_slug, (counts.get(category_slug) ?? 0) + (products[0]?.count ?? 0));
+  }
+  return counts;
+}
+
+/** Sellers for the homepage, the longest selling first. */
+export async function getSellers(limit: number): Promise<CatalogSeller[]> {
+  const query = approvedSellers(await getPublicDb());
+  return unwrap(await query.order("approved_at").order("slug").limit(limit)).map(toSeller);
 }
 
 export async function getSeller(slug: string): Promise<CatalogSeller | null> {
-  return sellers.find((seller) => seller.slug === slug) ?? null;
+  const [row] = unwrap(await approvedSellers(await getPublicDb()).eq("slug", slug));
+  return row ? toSeller(row) : null;
 }
 
-export async function getProducts(): Promise<Product[]> {
-  return products;
-}
+export const getProduct = cache(async (slug: string): Promise<Product | null> => {
+  const [row] = unwrap(await publishedProducts(await getPublicDb()).eq("slug", slug));
+  return row ? toProduct(row) : null;
+});
 
-export async function getProduct(slug: string): Promise<Product | null> {
-  return products.find((product) => product.slug === slug) ?? null;
-}
-
+/**
+ * All products of a category; the browser filters them. The API returns at most 1000 rows, so
+ * filtering has to move into the query before a category grows that big.
+ */
 export async function getProductsByCategory(categorySlug: string): Promise<Product[]> {
-  return products.filter((product) => product.categorySlug === categorySlug);
+  const query = publishedProducts(await getPublicDb()).eq("category_slug", categorySlug);
+  return unwrap(await query.order("created_at", { ascending: false })).map(toProduct);
 }
 
-export async function getFeaturedProducts(): Promise<Product[]> {
-  return featuredProductSlugs.flatMap((slug) => products.filter((p) => p.slug === slug));
-}
-
-export async function countProductsBySeller(sellerSlug: string): Promise<number> {
-  return products.filter((product) => product.sellerSlug === sellerSlug).length;
+export async function getNewestProducts(limit: number): Promise<Product[]> {
+  const query = publishedProducts(await getPublicDb());
+  return unwrap(await query.order("created_at", { ascending: false }).limit(limit)).map(toProduct);
 }
 
 /** Other products from the same category; the same subcategory comes first. */
 export async function getSimilarProducts(product: Product, limit = 4): Promise<Product[]> {
-  const others = products.filter(
-    (other) => other.categorySlug === product.categorySlug && other.slug !== product.slug,
-  );
-  const isSameType = (other: Product) => other.subcategorySlug === product.subcategorySlug;
-  return [...others.filter(isSameType), ...others.filter((p) => !isSameType(p))].slice(0, limit);
-}
-
-/** Seller names and favorites needed to render product cards. */
-export async function getCardContext(): Promise<CardContext> {
-  return {
-    sellerNames: Object.fromEntries(sellers.map(({ slug, name }) => [slug, name])),
-    favoriteSlugs: favoriteProductSlugs,
-  };
+  const db = await getPublicDb();
+  const inCategory = () =>
+    publishedProducts(db)
+      .eq("category_slug", product.categorySlug)
+      .order("created_at", { ascending: false })
+      .limit(limit);
+  const [sameType, others] = await Promise.all([
+    inCategory().eq("subcategory_slug", product.subcategorySlug).neq("slug", product.slug),
+    inCategory().neq("subcategory_slug", product.subcategorySlug),
+  ]);
+  return [...unwrap(sameType), ...unwrap(others)].slice(0, limit).map(toProduct);
 }

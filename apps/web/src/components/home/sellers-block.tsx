@@ -4,18 +4,17 @@ import { BlackBlock } from "@/components/ui/black-block";
 import { Button } from "@/components/ui/button";
 import { Image } from "@/components/ui/image";
 import { SectionHeader } from "@/components/ui/section-header";
+import { joinDetails } from "@/lib/join-details";
 import { COMING_SOON } from "@/lib/navigation";
 import { SellerCard } from "./seller-card";
 
 interface SellersBlockProps {
   id: string;
   sellers: readonly CatalogSeller[];
-  /** Number of products by seller slug. */
-  productCounts: ReadonlyMap<string, number>;
 }
 
 /** Cards on wide screens, a collapsible list on phones. */
-export function SellersBlock({ id, sellers, productCounts }: SellersBlockProps) {
+export function SellersBlock({ id, sellers }: SellersBlockProps) {
   const headingId = `${id}-nadpis`;
   return (
     <BlackBlock id={id} aria-labelledby={headingId} className="scroll-mt-6 max-lg:pt-8">
@@ -27,11 +26,7 @@ export function SellersBlock({ id, sellers, productCounts }: SellersBlockProps) 
       <ul className="mt-9 grid grid-cols-3 gap-6 max-lg:hidden">
         {sellers.map((seller, index) => (
           <li key={seller.slug}>
-            <SellerCard
-              seller={seller}
-              productCount={productCounts.get(seller.slug) ?? 0}
-              tone={index}
-            />
+            <SellerCard seller={seller} tone={index} />
           </li>
         ))}
       </ul>
@@ -45,13 +40,13 @@ export function SellersBlock({ id, sellers, productCounts }: SellersBlockProps) 
                 <span>
                   <span className="block font-heading text-subtitle">{seller.name}</span>
                   <span className="block text-small text-on-dark-muted">
-                    {seller.city} · {seller.craft}
+                    {joinDetails(seller.city, seller.craft)}
                   </span>
                 </span>
               </span>
             }
           >
-            <p className="text-on-dark-muted">„{seller.quote}“</p>
+            {seller.quote && <p className="text-on-dark-muted">„{seller.quote}“</p>}
             <Button
               href={COMING_SOON}
               variant="on-dark-outline"

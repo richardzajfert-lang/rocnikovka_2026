@@ -29,5 +29,4 @@ sloužit i objednávkám a mobilní aplikaci. Zadání: `docs/tasks/002-databaze
   až po výslovném povolení.
 - Zveřejněný výrobek nemusí mít popis, materiál, variantu ani fotku. Databáze to nehlídá a web s tím
   musí počítat; výrobek bez varianty je vyprodaný.
-- Materiály jsou zatím i v `packages/shared` (`MATERIAL_LABELS`), sjednotí se při napojení webu.
 - Různé ceny variant nebo více voleb u výrobku by znamenaly novou migraci.

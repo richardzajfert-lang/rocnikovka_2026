@@ -11,7 +11,8 @@ packages/shared (Zod schémata, limity obrázků)
 
 ## Webová aplikace (`apps/web`)
 
-Veřejné stránky zatím běží nad ukázkovými daty a nejsou napojené na Supabase.
+Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipaměti
+([ADR 0003](adr/0003-cteni-bez-mezipameti.md)).
 
 | Cesta               | Obsah                                                             |
 | ------------------- | ----------------------------------------------------------------- |
@@ -23,12 +24,14 @@ Veřejné stránky zatím běží nad ukázkovými daty a nejsou napojené na Su
 
 - `src/app/globals.css`: jediné místo s hodnotami barev, zaoblení, velikostí a rozměrů.
 - `src/components/`: `ui` (základní prvky), `layout`, `catalog`, `product`, `home`.
-- `src/lib/catalog/data.ts`: jediný modul, který čte ukázková data ze `src/mock/`. Při napojení
-  na Supabase se nahradí jeho funkce, stránky zůstanou.
+- `src/lib/catalog/data.ts`: jediný modul, který čte katalog. `rows.ts` převádí řádky databáze na
+  sdílené typy a ověřuje je.
+- `src/lib/catalog/samples.ts`: vymyšlená data jen pro `/styleguide` a testy.
 - Sdílené typy katalogu a formátování cen jsou v `packages/shared`.
 
-Filtrování běží v prohlížeči nad všemi výrobky kategorie. Až jich budou stovky, patří do
-databázového dotazu. Pro fotky je nutné povolit adresu úložiště v `next.config.ts`.
+Filtry platí už v HTML ze serveru, další změny filtruje prohlížeč nad všemi výrobky kategorie. API
+vrací nejvýš 1000 řádků, takže před tímto počtem musí filtrování přejít do databázového dotazu.
+Fotky smí být jen z bucketu `media` na adrese `NEXT_PUBLIC_SUPABASE_URL` (viz `next.config.ts`).
 
 ## Katalog v databázi
 

@@ -6,7 +6,6 @@ import { FavoriteLink } from "./favorite-link";
 
 interface ProductCardProps {
   product: Product;
-  sellerName: string;
   favorite?: boolean;
   /** Shade of the photo placeholder. */
   tone?: number;
@@ -18,7 +17,6 @@ interface ProductCardProps {
 /** The title link covers the whole card; only the heart is a separate link above it. */
 export function ProductCard({
   product,
-  sellerName,
   favorite = false,
   tone = 0,
   sizes,
@@ -52,7 +50,7 @@ export function ProductCard({
         <div className="absolute inset-0 rounded-card border-[1.5px] border-transparent transition-colors card-hover:border-ink" />
       </div>
       <div className="px-1 pt-3">
-        <p className="type-label text-muted">{sellerName}</p>
+        <p className="type-label text-muted">{product.seller.name}</p>
         <h3 className="mt-1 font-heading text-card-title font-medium">
           <Link
             href={productPath(product.slug)}

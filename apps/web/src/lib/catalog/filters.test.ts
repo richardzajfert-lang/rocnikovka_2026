@@ -10,39 +10,29 @@ import {
   toggle,
   type CatalogFilters,
 } from "./filters";
+import { sampleProduct } from "./samples";
 
-function product(slug: string, overrides: Partial<Product>): Product {
-  return {
-    slug,
-    title: slug,
-    description: "",
-    priceCzk: 100,
-    categorySlug: "sperky",
-    subcategorySlug: "prsteny",
-    sellerSlug: "atelier",
-    materials: ["stribro"],
-    dimensions: "-",
-    option: null,
-    stock: 1,
-    images: [{ path: null, alt: slug }],
-    createdAt: "2026-01-01T00:00:00Z",
-    ...overrides,
-  };
-}
+const stribro = { slug: "stribro", name: "Stříbro" };
+const drevo = { slug: "drevo", name: "Dřevo" };
+const marek = { slug: "marek", name: "Marek" };
 
-const a = product("a", { title: "Čelenka", priceCzk: 300, createdAt: "2026-01-03T00:00:00Z" });
-const b = product("b", {
+const a = sampleProduct("a", {
+  title: "Čelenka",
+  priceCzk: 300,
+  createdAt: "2026-01-03T00:00:00Z",
+});
+const b = sampleProduct("b", {
   title: "Cop",
   priceCzk: 500,
-  materials: ["drevo", "stribro"],
-  sellerSlug: "marek",
+  materials: [drevo, stribro],
+  seller: marek,
   createdAt: "2026-01-02T00:00:00Z",
 });
-const c = product("c", {
+const c = sampleProduct("c", {
   title: "Dřívko",
   priceCzk: 300,
-  materials: ["drevo"],
-  sellerSlug: "marek",
+  materials: [drevo],
+  seller: marek,
   subcategorySlug: "naramky",
   createdAt: "2026-01-04T00:00:00Z",
 });
@@ -104,7 +94,7 @@ describe("countFacets", () => {
   it("ignores the selection in the same group but respects the others", () => {
     const counts = countFacets(all, filters({ materials: ["stribro"], sellers: ["marek"] }));
     expect(Object.fromEntries(counts.materials)).toEqual({ drevo: 2, stribro: 1 });
-    expect(Object.fromEntries(counts.sellers)).toEqual({ atelier: 1, marek: 1 });
+    expect(Object.fromEntries(counts.sellers)).toEqual({ "atelier-stribro": 1, marek: 1 });
   });
 });
 

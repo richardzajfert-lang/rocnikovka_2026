@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { products } from "@/mock/products";
 import { getPriceBounds, normalizeRange, parsePriceInput } from "./price-range";
+import { SAMPLE_PRODUCTS } from "./samples";
 
 const bounds = { min: 200, max: 3400 };
 
 describe("getPriceBounds", () => {
   it("covers all prices with whole steps", () => {
-    const { min, max } = getPriceBounds(products);
-    expect(products.every((p) => p.priceCzk >= min && p.priceCzk <= max)).toBe(true);
-    expect([min % 10, max % 10]).toEqual([0, 0]);
+    // The cheapest sample costs 595 Kč.
+    expect(getPriceBounds(SAMPLE_PRODUCTS)).toEqual({ min: 590, max: 1490 });
   });
 
   it("returns a usable range for no products", () => {

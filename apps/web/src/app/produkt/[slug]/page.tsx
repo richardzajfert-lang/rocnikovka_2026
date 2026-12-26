@@ -1,57 +1,38 @@
-import { MATERIAL_LABELS, formatPrice } from "@marketplace/shared";
+import { formatPrice } from "@marketplace/shared";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FavoriteLink } from "@/components/catalog/favorite-link";
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { BuyButton } from "@/components/product/buy-button";
 import { Gallery } from "@/components/product/gallery";
+import { PurchaseOptions } from "@/components/product/purchase-options";
 import { SellerBlock } from "@/components/product/seller-block";
-import { StickyBuyBar } from "@/components/product/sticky-buy-bar";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
-import { ChipRadioGroup } from "@/components/ui/chip";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeader } from "@/components/ui/section-header";
-import {
-  countProductsBySeller,
-  getCardContext,
-  getCategory,
-  getProduct,
-  getProducts,
-  getSeller,
-  getSimilarProducts,
-} from "@/lib/catalog/data";
+import { getCategory, getProduct, getSeller, getSimilarProducts } from "@/lib/catalog/data";
+import { joinDetails } from "@/lib/join-details";
 import { categoryPath } from "@/lib/navigation";
-
-// Unknown products are resolved before the response starts, so they get a real 404 status.
-export const ensureStatic = "navigation";
-
-export async function generateStaticParams() {
-  return (await getProducts()).map(({ slug }) => ({ slug }));
-}
 
 export async function generateMetadata({
   params,
 }: PageProps<"/produkt/[slug]">): Promise<Metadata> {
   const product = await getProduct((await params).slug);
-  return product ? { title: product.title, description: product.description } : {};
+  return product ? { title: product.title, description: product.description || undefined } : {};
 }
 
 export default async function ProductPage({ params }: PageProps<"/produkt/[slug]">) {
   const product = await getProduct((await params).slug);
   if (!product) notFound();
-  const [seller, category, similar, sellerProductCount, cardContext] = await Promise.all([
-    getSeller(product.sellerSlug),
+  const [seller, category, similar] = await Promise.all([
+    getSeller(product.seller.slug),
     getCategory(product.categorySlug),
     getSimilarProducts(product),
-    countProductsBySeller(product.sellerSlug),
-    getCardContext(),
   ]);
   if (!seller || !category) notFound();
 
-  const { title, option } = product;
-  const inStock = product.stock > 0;
-  const favorite = cardContext.favoriteSlugs.includes(product.slug);
+  const { title } = product;
+  const madeBy = joinDetails("Ručně vyrobeno", seller.city);
 
   return (
     <>
@@ -65,7 +46,7 @@ export default async function ProductPage({ params }: PageProps<"/produkt/[slug]
         <div className="px-block-edge lg:px-0">
           <Gallery
             images={product.images}
-            action={<FavoriteLink title={title} favorite={favorite} className="lg:hidden" />}
+            action={<FavoriteLink title={title} className="lg:hidden" />}
           />
         </div>
         <div className="px-gutter pt-5 lg:px-0 lg:pt-0">
@@ -74,25 +55,15 @@ export default async function ProductPage({ params }: PageProps<"/produkt/[slug]
           </p>
           <h1 className="mt-2 font-heading text-product-title font-medium">{title}</h1>
           <p className="mt-2 text-price font-bold">{formatPrice(product.priceCzk)}</p>
-          <p className="mt-1.5 text-small text-muted">
-            Včetně DPH · {inStock ? `Skladem ${product.stock} ks` : "Vyprodáno"}
-          </p>
-          {option && (
-            <div className="mt-6">
-              <ChipRadioGroup
-                legend={option.name}
-                name="varianta"
-                options={option.values}
-                defaultValue={option.values[Math.floor(option.values.length / 2)]}
-              />
-            </div>
-          )}
-          <div className="mt-6 flex gap-3 max-lg:hidden">
-            <BuyButton label="Přidat do košíku" inStock={inStock} className="min-h-14 grow" />
-            <FavoriteLink title={title} favorite={favorite} variant="outline" />
-          </div>
+          <PurchaseOptions
+            key={product.slug}
+            title={title}
+            priceCzk={product.priceCzk}
+            optionName={product.optionName}
+            variants={product.variants}
+          />
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-small text-ink-2 max-lg:flex-col">
-            {[`Ručně vyrobeno · ${seller.city}`, "Odesíláme do 3 dnů"].map((text) => (
+            {[madeBy, "Odesíláme do 3 dnů"].map((text) => (
               <li key={text} className="flex items-center gap-1.5">
                 <Icon name="check" size={16} />
                 {text}
@@ -100,14 +71,16 @@ export default async function ProductPage({ params }: PageProps<"/produkt/[slug]
             ))}
           </ul>
           <Accordion className="mt-7">
-            <AccordionItem title="Popis" defaultOpen>
-              <p className="text-ink-2">{product.description}</p>
-            </AccordionItem>
-            <AccordionItem title="Materiály">
-              <p className="text-ink-2">
-                {product.materials.map((material) => MATERIAL_LABELS[material]).join(", ")}
-              </p>
-            </AccordionItem>
+            {product.description && (
+              <AccordionItem title="Popis" defaultOpen>
+                <p className="text-ink-2">{product.description}</p>
+              </AccordionItem>
+            )}
+            {product.materials.length > 0 && (
+              <AccordionItem title="Materiály">
+                <p className="text-ink-2">{product.materials.map(({ name }) => name).join(", ")}</p>
+              </AccordionItem>
+            )}
             <AccordionItem title="Rozměry">
               <p className="text-ink-2">{product.dimensions}</p>
             </AccordionItem>
@@ -122,7 +95,7 @@ export default async function ProductPage({ params }: PageProps<"/produkt/[slug]
       </div>
 
       <div className="mx-auto mt-4 w-full max-w-page px-block-edge lg:mt-12 lg:px-gutter">
-        <SellerBlock seller={seller} productCount={sellerProductCount} />
+        <SellerBlock seller={seller} />
       </div>
 
       {similar.length > 0 && (
@@ -133,11 +106,9 @@ export default async function ProductPage({ params }: PageProps<"/produkt/[slug]
             link={{ label: "Zobrazit kategorii", href: categoryPath(category.slug) }}
             className="mb-5 lg:mb-9"
           />
-          <ProductGrid products={similar} {...cardContext} />
+          <ProductGrid products={similar} />
         </section>
       )}
-
-      <StickyBuyBar priceCzk={product.priceCzk} inStock={inStock} />
     </>
   );
 }

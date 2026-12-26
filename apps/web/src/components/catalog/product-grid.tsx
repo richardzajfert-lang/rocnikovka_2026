@@ -8,13 +8,7 @@ const COLUMNS = {
   4: { className: "lg:grid-cols-4", sizes: "(min-width: 1024px) 24vw, 50vw" },
 } as const;
 
-/** Data shared by all cards of a listing. Plain objects, so client components can receive it. */
-export interface CardContext {
-  sellerNames: Readonly<Record<string, string>>;
-  favoriteSlugs: readonly string[];
-}
-
-interface ProductGridProps extends CardContext {
+interface ProductGridProps {
   products: readonly Product[];
   /** Columns on wide screens; phones always have two. */
   columns?: keyof typeof COLUMNS;
@@ -29,14 +23,7 @@ interface ProductGridProps extends CardContext {
 
 const BANNER_POSITION = 6;
 
-export function ProductGrid({
-  products,
-  sellerNames,
-  favoriteSlugs,
-  columns = 4,
-  desktopStart = 0,
-  banner,
-}: ProductGridProps) {
+export function ProductGrid({ products, columns = 4, desktopStart = 0, banner }: ProductGridProps) {
   const { className, sizes } = COLUMNS[columns];
   const bannerAfter = Math.min(desktopStart + BANNER_POSITION, products.length) - 1;
   return (
@@ -44,13 +31,7 @@ export function ProductGrid({
       {products.map((product, index) => (
         <Fragment key={product.slug}>
           <li className={index < desktopStart ? "lg:hidden" : undefined}>
-            <ProductCard
-              product={product}
-              sellerName={sellerNames[product.sellerSlug] ?? ""}
-              favorite={favoriteSlugs.includes(product.slug)}
-              tone={index}
-              sizes={sizes}
-            />
+            <ProductCard product={product} tone={index} sizes={sizes} />
           </li>
           {banner && index === bannerAfter && (
             <li className="col-span-full max-lg:hidden">{banner}</li>

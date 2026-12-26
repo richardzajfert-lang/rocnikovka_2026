@@ -1,9 +1,9 @@
-import { MATERIAL_LABELS, type Category, type Material, type Product } from "@marketplace/shared";
+import type { Category, Product } from "@marketplace/shared";
 import { EMPTY_FILTERS, countFacets } from "./filters";
 import { getPriceBounds, type PriceBounds } from "./price-range";
 
-export interface Option<T extends string = string> {
-  value: T;
+export interface Option {
+  value: string;
   label: string;
 }
 
@@ -11,7 +11,7 @@ export interface Option<T extends string = string> {
 export interface FilterOptions {
   products: readonly Product[];
   subcategories: Option[];
-  materials: Option<Material>[];
+  materials: Option[];
   sellers: Option[];
   priceBounds: PriceBounds;
 }
@@ -20,21 +20,21 @@ export interface FilterOptions {
 export function getFilterOptions(
   products: readonly Product[],
   subcategories: Category["subcategories"],
-  sellerNames: Readonly<Record<string, string>>,
 ): FilterOptions {
   const counts = countFacets(products, EMPTY_FILTERS);
-  const byCount = <T>(map: Map<T, number>) => [...map].sort((a, b) => b[1] - a[1]);
+  const names = {
+    materials: new Map(products.flatMap((p) => p.materials).map(({ slug, name }) => [slug, name])),
+    sellers: new Map(products.map(({ seller }) => [seller.slug, seller.name])),
+  };
+  const byCount = (group: keyof typeof names) =>
+    [...counts[group]]
+      .sort((a, b) => b[1] - a[1])
+      .map(([value]) => ({ value, label: names[group].get(value) ?? value }));
   return {
     products,
     subcategories: subcategories.map(({ slug, name }) => ({ value: slug, label: name })),
-    materials: byCount(counts.materials).map(([value]) => ({
-      value,
-      label: MATERIAL_LABELS[value],
-    })),
-    sellers: byCount(counts.sellers).map(([value]) => ({
-      value,
-      label: sellerNames[value] ?? value,
-    })),
+    materials: byCount("materials"),
+    sellers: byCount("sellers"),
     priceBounds: getPriceBounds(products),
   };
 }

@@ -1,16 +1,16 @@
 import { formatProductCount, type CatalogSeller } from "@marketplace/shared";
 import Link from "next/link";
 import { Image } from "@/components/ui/image";
+import { joinDetails } from "@/lib/join-details";
 import { COMING_SOON } from "@/lib/navigation";
 
 interface SellerCardProps {
   seller: CatalogSeller;
-  productCount: number;
   tone?: number;
 }
 
 /** White card for black blocks. */
-export function SellerCard({ seller, productCount, tone = 0 }: SellerCardProps) {
+export function SellerCard({ seller, tone = 0 }: SellerCardProps) {
   return (
     <article className="group relative h-full rounded-card bg-paper p-3.5 pb-6 text-ink">
       <Image
@@ -31,9 +31,9 @@ export function SellerCard({ seller, productCount, tone = 0 }: SellerCardProps) 
           </Link>
         </h3>
         <p className="mt-1 text-small text-muted">
-          {seller.city} · {seller.craft} · {formatProductCount(productCount)}
+          {joinDetails(seller.city, seller.craft, formatProductCount(seller.productCount))}
         </p>
-        <p className="mt-2 text-ink-2">„{seller.quote}“</p>
+        {seller.quote && <p className="mt-2 text-ink-2">„{seller.quote}“</p>}
       </div>
     </article>
   );
