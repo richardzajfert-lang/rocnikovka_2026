@@ -7,13 +7,15 @@ import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
 import { PasswordInput } from "@/components/ui/password-input";
 import { signUp } from "@/lib/auth/actions";
-import { COMING_SOON, SIGN_IN } from "@/lib/navigation";
+import { signInPath } from "@/lib/auth/return-path";
+import { COMING_SOON } from "@/lib/navigation";
 import { AuthPage } from "./auth-page";
 import { FormResult } from "./form-result";
 import { TextLink } from "./text-link";
 import { useAuthForm } from "./use-auth-form";
 
-export function SignUpForm() {
+/** `returnTo` is the page to open after the e-mail is confirmed. */
+export function SignUpForm({ returnTo }: { returnTo: string }) {
   const { state, pending, formProps } = useAuthForm(signUp);
 
   if (state.done) {
@@ -26,7 +28,7 @@ export function SignUpForm() {
           </p>
           <p>
             E-mail nepřišel? Podívejte se do nevyžádané pošty. Pokud už u nás účet máte, rovnou se{" "}
-            <TextLink href={SIGN_IN}>přihlaste</TextLink>.
+            <TextLink href={signInPath(returnTo)}>přihlaste</TextLink>.
           </p>
         </FormResult>
       </AuthPage>
@@ -37,6 +39,7 @@ export function SignUpForm() {
     <AuthPage title="Vytvořte si účet" lead="S jedním účtem můžete nakupovat i prodávat.">
       <form {...formProps} className="space-y-5">
         {state.problem && <Notice title={state.problem} />}
+        <input type="hidden" name="zpet" value={returnTo} />
         <Input
           label="E-mail"
           name="email"
@@ -72,7 +75,7 @@ export function SignUpForm() {
         </Button>
       </form>
       <p className="mt-8 border-t border-line pt-6 text-ink-2">
-        Už účet máte? <TextLink href={SIGN_IN}>Přihlaste se</TextLink>
+        Už účet máte? <TextLink href={signInPath(returnTo)}>Přihlaste se</TextLink>
       </p>
     </AuthPage>
   );

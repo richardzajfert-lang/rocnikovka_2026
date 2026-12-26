@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Logo } from "@/components/ui/logo";
 import { getCategories } from "@/lib/catalog/data";
-import { COMING_SOON, getCategoryLinks, type NavLink } from "@/lib/navigation";
+import { BECOME_SELLER, COMING_SOON, getCategoryLinks, type NavLink } from "@/lib/navigation";
 import { NewsletterForm } from "./newsletter-form";
 
 const comingSoon = (label: string): NavLink => ({ label, href: COMING_SOON });
@@ -31,7 +31,10 @@ export async function Footer() {
     { title: "Nakupujte", links: getCategoryLinks(await getCategories()) },
     {
       title: "Prodávejte",
-      links: ["Stát se prodejcem", "Pravidla pro prodejce", "Poplatky a provize"].map(comingSoon),
+      links: [
+        { label: "Stát se prodejcem", href: BECOME_SELLER },
+        ...["Pravidla pro prodejce", "Poplatky a provize"].map(comingSoon),
+      ],
     },
     { title: "Pomoc", links: ["Doprava a platba", "Vrácení zboží", "Kontakt"].map(comingSoon) },
   ];

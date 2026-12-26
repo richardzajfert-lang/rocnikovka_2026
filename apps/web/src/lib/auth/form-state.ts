@@ -1,4 +1,4 @@
-/** Result of an auth form, returned by its Server Action. Never contains the password. */
+/** Result of a form, returned by its Server Action. Never contains a password. */
 export interface FormState<Field extends string = string> {
   /** First message for each invalid field. */
   errors?: Partial<Record<Field, string>>;
@@ -6,6 +6,8 @@ export interface FormState<Field extends string = string> {
   problem?: string;
   /** The typed e-mail; fills the field again when the page works without JavaScript. */
   email?: string;
+  /** The typed values of a longer form, for the same reason. */
+  values?: Partial<Record<Field, string>>;
   /** The form is finished and is replaced by a message. */
   done?: boolean;
 }

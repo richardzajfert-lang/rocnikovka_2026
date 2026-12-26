@@ -22,6 +22,18 @@ export const sellerSlugSchema = z
     "Použijte jen malá písmena bez diakritiky, číslice a jednotlivé pomlčky",
   );
 
+/** Suggests an address of the shop from its name: "Dílna U Šípku" becomes "dilna-u-sipku". */
+export function suggestSlug(name: string): string {
+  return name
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-/, "")
+    .slice(0, 50)
+    .replace(/-$/, "");
+}
+
 const requiredText = (max: number, missing: string) =>
   z.string().trim().min(1, missing).max(max, `Použijte nejvýš ${max} znaků`);
 
