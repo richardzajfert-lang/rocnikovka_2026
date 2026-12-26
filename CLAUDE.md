@@ -68,3 +68,13 @@ pnpm db:new <name>  # create a new migration file
 - TypeScript strict, no `any` without a comment explaining why
 - Prefer small pure functions and Zod parsing at boundaries (forms, API input)
 - Formatting is automatic (Prettier via hooks and pre-commit); do not hand-format
+
+## Design
+
+- The visual design is defined in `docs/design/design-system.md` and the mockups in `docs/design/mockups/` (direction "A1"). Read them before any UI work.
+- All UI text is Czech, formal address (vykání). Prices are formatted like `1 490 Kč` with non-breaking spaces.
+- Use design tokens only; never hardcode colors, radii or fonts in components.
+- Fonts: Playfair Display (headings), Source Sans 3 (text), Bodoni Moda (logo, uppercase "BYHAND"); always load with the `latin-ext` subset.
+- Palette is strictly black/white/grey so product photos stand out. Do not add accent colors without asking.
+- Mockups are the target at 1440 px and 390 px; pages must be fluid in between. If a mockup and the design system disagree, ask.
+- Every new UI component gets an entry on `/styleguide`.
