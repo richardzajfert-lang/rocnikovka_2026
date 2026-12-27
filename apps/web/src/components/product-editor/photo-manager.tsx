@@ -1,7 +1,7 @@
 "use client";
 
 import { ALLOWED_IMAGE_TYPES, MAX_PRODUCT_IMAGES } from "@marketplace/shared";
-import { useRef, useState, useTransition } from "react";
+import { useOptimistic, useRef, useState, useTransition, type DragEvent } from "react";
 import { useAuthForm } from "@/components/auth/use-auth-form";
 import { Button } from "@/components/ui/button";
 import { FieldMessage } from "@/components/ui/field-message";
@@ -9,6 +9,8 @@ import { Icon, type IconName } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { cn } from "@/lib/cn";
+import { getDropPosition, moveItem } from "@/lib/move-item";
 import type { OwnPhoto } from "@/lib/product/data";
 import { deletePhoto, savePhotoDescriptions, sortPhotos } from "@/lib/product/photo-actions";
 import { usePhotoUploads } from "./use-photo-uploads";
@@ -18,6 +20,12 @@ interface PhotoManagerProps {
   title: string;
   /** In their order, the first one is the main photo. */
   photos: readonly OwnPhoto[];
+}
+
+/** A photo being dragged, and the gap between photos where it would land. */
+interface Drag {
+  from: number;
+  gap: number;
 }
 
 interface IconButtonProps {
@@ -45,8 +53,17 @@ function IconButton({ icon, label, disabled, onClick, className }: IconButtonPro
   );
 }
 
+/** The gap before or behind the row number `index`, whichever is closer to the mouse. */
+function getGap(event: DragEvent<HTMLElement>, index: number): number {
+  const { top, height } = event.currentTarget.getBoundingClientRect();
+  return event.clientY < top + height / 2 ? index : index + 1;
+}
+
 /** Photos of one product: upload, order, descriptions and removal. */
-export function PhotoManager({ productId, title, photos }: PhotoManagerProps) {
+export function PhotoManager({ productId, title, photos: savedPhotos }: PhotoManagerProps) {
+  // A moved photo takes its new place at once; after an error it returns.
+  const [photos, showPhotos] = useOptimistic(savedPhotos);
+  const [drag, setDrag] = useState<Drag | null>(null);
   const { uploads, add, retry, remove } = usePhotoUploads(productId);
   const { state, pending: isSaving, formProps } = useAuthForm(savePhotoDescriptions);
   const [isWorking, startWork] = useTransition();
@@ -69,10 +86,16 @@ export function PhotoManager({ productId, title, photos }: PhotoManagerProps) {
     add(files.slice(0, Math.max(0, free)));
   }
 
-  function run(action: () => Promise<{ problem?: string }>, success: string, after?: () => void) {
+  function run(
+    action: () => Promise<{ problem?: string }>,
+    success: string,
+    after?: () => void,
+    expected?: readonly OwnPhoto[],
+  ) {
     setMessage("");
     setProblem(undefined);
     startWork(async () => {
+      if (expected) showPhotos(expected);
       let result: { problem?: string };
       try {
         result = await action();
@@ -88,32 +111,76 @@ export function PhotoManager({ productId, title, photos }: PhotoManagerProps) {
     });
   }
 
+  function place(from: number, to: number, after?: () => void) {
+    if (from === to) return;
+    const moved = moveItem(photos, from, to);
+    run(
+      () =>
+        sortPhotos(
+          productId,
+          moved.map(({ id }) => id),
+        ),
+      `Fotka je na ${to + 1}. místě z ${moved.length}.`,
+      after,
+      moved,
+    );
+  }
+
   function move(index: number, step: -1 | 1) {
-    const ids = photos.map(({ id }) => id);
-    const [moved] = ids.splice(index, 1);
-    if (!moved) return;
-    ids.splice(index + step, 0, moved);
+    const id = photos[index]?.id;
     // Moving the row in the page can take the focus away from the pressed button.
     const label = document.activeElement?.getAttribute("aria-label");
-    run(
-      () => sortPhotos(productId, ids),
-      `Fotka je na ${index + step + 1}. místě z ${ids.length}.`,
-      () => {
-        requestAnimationFrame(() => {
-          const row = list.current?.querySelector(`[data-photo="${moved}"]`);
-          const buttons = row?.querySelectorAll<HTMLButtonElement>("button") ?? [];
-          const same = [...buttons].find((button) => button.getAttribute("aria-label") === label);
-          (same ?? buttons[step === -1 ? 0 : 1])?.focus();
-        });
-      },
-    );
+    place(index, index + step, () => {
+      requestAnimationFrame(() => {
+        const row = list.current?.querySelector(`[data-photo="${id}"]`);
+        const buttons = row?.querySelectorAll<HTMLButtonElement>("button") ?? [];
+        const same = [...buttons].find((button) => button.getAttribute("aria-label") === label);
+        (same ?? buttons[step === -1 ? 0 : 1])?.focus();
+      });
+    });
+  }
+
+  function startDrag(event: DragEvent<HTMLElement>, from: number) {
+    const row = event.currentTarget.closest("li");
+    if (row) {
+      const { left, top } = row.getBoundingClientRect();
+      event.dataTransfer.setDragImage(row, event.clientX - left, event.clientY - top);
+    }
+    event.dataTransfer.effectAllowed = "move";
+    // Firefox drags only something with data. The own type cannot be dropped into a text field.
+    event.dataTransfer.setData("application/x-photo", String(from));
+    setDrag({ from, gap: from });
+  }
+
+  function dragOver(event: DragEvent<HTMLElement>, index: number) {
+    // Something else is dragged, e.g. a text.
+    if (!drag) return;
+    // Allows to drop here.
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    const gap = getGap(event, index);
+    if (gap !== drag.gap) setDrag({ ...drag, gap });
+  }
+
+  function drop(event: DragEvent<HTMLElement>, index: number) {
+    if (!drag) return;
+    event.preventDefault();
+    setDrag(null);
+    // Not `drag.gap`, which may be a moment behind a fast mouse.
+    place(drag.from, getDropPosition(drag.from, getGap(event, index)));
+  }
+
+  /** The line where the photo would land; none next to its own place, where nothing changes. */
+  function isGap(gap: number): boolean {
+    return drag?.gap === gap && getDropPosition(drag.from, gap) !== drag.from;
   }
 
   return (
     <div className="space-y-5">
       <p className="text-ink-2">
-        Nejvýš {MAX_PRODUCT_IMAGES} fotek, první je hlavní. Fotky před nahráním zmenšíme a
-        odstraníme z nich skryté údaje, například místo pořízení.
+        Nejvýš {MAX_PRODUCT_IMAGES} fotek, první je hlavní. Pořadí změníte přetažením fotky nebo
+        šipkami. Před nahráním fotky zmenšíme a odstraníme z nich skryté údaje, například místo
+        pořízení.
       </p>
       {problem && <Notice title={problem} />}
       {photos.length > 0 && (
@@ -122,14 +189,38 @@ export function PhotoManager({ productId, title, photos }: PhotoManagerProps) {
           {state.problem && <Notice title={state.problem} />}
           <ul ref={list} className="divide-y divide-line border-y border-line">
             {photos.map((photo, index) => (
-              <li key={photo.id} data-photo={photo.id} className="flex gap-4 py-4">
-                <Image
-                  path={photo.path}
-                  alt={photo.description ?? `Fotka ${index + 1}`}
-                  tone={index}
-                  sizes="112px"
-                  className="aspect-square w-28 shrink-0 self-start rounded-thumb"
-                />
+              <li
+                key={photo.id}
+                data-photo={photo.id}
+                onDragOver={(event) => dragOver(event, index)}
+                onDrop={(event) => drop(event, index)}
+                className={cn("relative flex gap-4 py-4", drag?.from === index && "opacity-40")}
+              >
+                {isGap(index) && (
+                  <span className="pointer-events-none absolute inset-x-0 -top-0.5 h-1 rounded-pill bg-ink" />
+                )}
+                {index === photos.length - 1 && isGap(photos.length) && (
+                  <span className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-1 rounded-pill bg-ink" />
+                )}
+                {/* Only the photo starts a drag, so the text in the field can still be selected. */}
+                <div
+                  draggable={!isWorking && photos.length > 1}
+                  onDragStart={(event) => startDrag(event, index)}
+                  onDragEnd={() => setDrag(null)}
+                  className={cn(
+                    "shrink-0 self-start",
+                    !isWorking && photos.length > 1 && "cursor-grab active:cursor-grabbing",
+                  )}
+                >
+                  <Image
+                    path={photo.path}
+                    alt={photo.description ?? `Fotka ${index + 1}`}
+                    tone={index}
+                    sizes="112px"
+                    // Otherwise the browser would drag the image file itself.
+                    className="pointer-events-none aspect-square w-28 rounded-thumb"
+                  />
+                </div>
                 <div className="min-w-0 grow space-y-3">
                   <Input
                     label={index === 0 ? "Popisek hlavní fotky" : `Popisek fotky ${index + 1}`}
