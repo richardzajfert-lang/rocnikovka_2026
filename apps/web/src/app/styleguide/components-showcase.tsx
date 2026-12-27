@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { CustomOrderBanner } from "@/components/catalog/custom-order-banner";
+import { SellerImage } from "@/components/seller/seller-image";
 import { ProductCard } from "@/components/catalog/product-card";
 import { SellerCard } from "@/components/home/seller-card";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
@@ -220,6 +221,12 @@ export function ComponentsShowcase() {
               value={60}
               className="upload-progress block h-1.5 w-full"
             />
+          </State>
+          <State name="Logo prodejce">
+            <SellerImage kind="logo" path={null} alt="Ukázka loga" />
+          </State>
+          <State name="Fotka dílny">
+            <SellerImage kind="workshop" path={null} alt="Ukázka fotky dílny" />
           </State>
           <State name="Heslo">
             <PasswordInput label="Heslo" hint="Alespoň 10 znaků" defaultValue="tajne heslo" />

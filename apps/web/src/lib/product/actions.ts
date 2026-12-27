@@ -5,10 +5,10 @@ import { refresh } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import type { FormState } from "@/lib/auth/form-state";
 import { NEW_PRODUCT, OWN_PRODUCTS, ownProductPath } from "@/lib/navigation";
+import { removeFiles } from "@/lib/media/storage";
 import { getUserDb } from "@/lib/supabase/user";
 import { isUuid } from "@/lib/uuid";
 import { requireApprovedSeller } from "./data";
-import { removeFiles } from "./files";
 import { MISSING_MESSAGES, getProductErrors, readProductForm, toProductArgs } from "./form";
 
 const FAILED = "Výrobek se nepodařilo uložit. Zkuste to prosím za chvíli znovu.";

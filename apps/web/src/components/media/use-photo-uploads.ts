@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
-import { addPhoto, createPhotoUpload } from "@/lib/product/photo-actions";
-import { PhotoError, preparePhoto, uploadPhoto } from "@/lib/product/prepare-photo";
+import { PhotoError, preparePhoto, uploadPhoto } from "@/lib/media/prepare-photo";
 
 export interface PhotoUpload {
   key: number;
@@ -11,13 +10,20 @@ export interface PhotoUpload {
   problem?: string;
 }
 
-const FAILED = "Fotku se nepodařilo nahrát.";
+const FAILED = "Soubor se nepodařilo nahrát.";
+
+interface UploadActions {
+  /** Asks the server for a one-time address. */
+  createTarget: () => Promise<{ problem?: string; path?: string; url?: string }>;
+  /** Tells the server to use the uploaded file. */
+  attach: (path: string) => Promise<{ problem?: string }>;
+}
 
 /**
  * Uploads photos one after another, so they keep the order in which they were chosen. A finished
- * photo leaves the list, because the page then shows it among the photos of the product.
+ * photo leaves the list, because the page then shows the photo itself.
  */
-export function usePhotoUploads(productId: string) {
+export function usePhotoUploads({ createTarget, attach }: UploadActions) {
   const [uploads, setUploads] = useState<PhotoUpload[]>([]);
   const queue = useRef(Promise.resolve());
   const nextKey = useRef(0);
@@ -36,10 +42,10 @@ export function usePhotoUploads(productId: string) {
     try {
       update(key, { progress: 0 });
       const photo = await preparePhoto(file);
-      const target = await createPhotoUpload(productId);
+      const target = await createTarget();
       if (!target.url || !target.path) throw new PhotoError(target.problem ?? FAILED);
       await uploadPhoto(target.url, photo, (progress) => update(key, { progress }));
-      const { problem } = await addPhoto(productId, target.path);
+      const { problem } = await attach(target.path);
       if (problem) throw new PhotoError(problem);
       remove(key);
     } catch (error) {

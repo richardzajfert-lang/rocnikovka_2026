@@ -3,6 +3,8 @@
 import { ALLOWED_IMAGE_TYPES, MAX_PRODUCT_IMAGES } from "@marketplace/shared";
 import { useOptimistic, useRef, useState, useTransition, type DragEvent } from "react";
 import { useAuthForm } from "@/components/auth/use-auth-form";
+import { UploadList } from "@/components/media/upload-list";
+import { usePhotoUploads } from "@/components/media/use-photo-uploads";
 import { Button } from "@/components/ui/button";
 import { FieldMessage } from "@/components/ui/field-message";
 import { Icon, type IconName } from "@/components/ui/icon";
@@ -12,8 +14,13 @@ import { Notice } from "@/components/ui/notice";
 import { cn } from "@/lib/cn";
 import { getDropPosition, moveItem } from "@/lib/move-item";
 import type { OwnPhoto } from "@/lib/product/data";
-import { deletePhoto, savePhotoDescriptions, sortPhotos } from "@/lib/product/photo-actions";
-import { usePhotoUploads } from "./use-photo-uploads";
+import {
+  addPhoto,
+  createPhotoUpload,
+  deletePhoto,
+  savePhotoDescriptions,
+  sortPhotos,
+} from "@/lib/product/photo-actions";
 
 interface PhotoManagerProps {
   productId: string;
@@ -64,7 +71,10 @@ export function PhotoManager({ productId, title, photos: savedPhotos }: PhotoMan
   // A moved photo takes its new place at once; after an error it returns.
   const [photos, showPhotos] = useOptimistic(savedPhotos);
   const [drag, setDrag] = useState<Drag | null>(null);
-  const { uploads, add, retry, remove } = usePhotoUploads(productId);
+  const { uploads, add, retry, remove } = usePhotoUploads({
+    createTarget: () => createPhotoUpload(productId),
+    attach: (path) => addPhoto(productId, path),
+  });
   const { state, pending: isSaving, formProps } = useAuthForm(savePhotoDescriptions);
   const [isWorking, startWork] = useTransition();
   const [problem, setProblem] = useState<string>();
@@ -271,43 +281,7 @@ export function PhotoManager({ productId, title, photos: savedPhotos }: PhotoMan
           </p>
         </form>
       )}
-      {uploads.length > 0 && (
-        <ul aria-label="Nahrávané fotky" className="space-y-4">
-          {uploads.map((upload) => (
-            <li key={upload.key} className="rounded-card border border-line px-5 py-4">
-              <p className="font-semibold break-words">{upload.file.name}</p>
-              {upload.problem ? (
-                <>
-                  <p role="alert" className="mt-1">
-                    <span aria-hidden="true">× </span>
-                    {upload.problem}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-3">
-                    <Button variant="secondary" onClick={() => retry(upload)}>
-                      Zkusit znovu
-                    </Button>
-                    <Button variant="secondary" onClick={() => remove(upload.key)}>
-                      Vynechat
-                    </Button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <progress
-                    aria-label={`Nahrávání ${upload.file.name}`}
-                    max={100}
-                    value={upload.progress ?? 0}
-                    className="upload-progress mt-3 block h-1.5 w-full"
-                  />
-                  <p className="mt-1.5 text-small text-muted">
-                    {upload.progress === null ? "Čeká" : "Nahráváme…"}
-                  </p>
-                </>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
+      <UploadList label="Nahrávané fotky" uploads={uploads} onRetry={retry} onRemove={remove} />
       <input
         ref={fileInput}
         type="file"

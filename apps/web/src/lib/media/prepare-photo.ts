@@ -27,7 +27,7 @@ export async function preparePhoto(file: Blob): Promise<Blob> {
     // Phones store some photos lying on their side with a note how to turn them.
     bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
   } catch {
-    throw new PhotoError("Tento soubor nejde otevřít jako fotka. Použijte JPEG, PNG nebo WebP.");
+    throw new PhotoError("Tento soubor nejde otevřít jako obrázek. Použijte JPEG, PNG nebo WebP.");
   }
   try {
     const { width, height } = fitInside(bitmap.width, bitmap.height, MAX_SIDE);
@@ -51,7 +51,7 @@ export async function preparePhoto(file: Blob): Promise<Blob> {
   } finally {
     bitmap.close();
   }
-  throw new PhotoError("Fotka je i po zmenšení příliš velká. Zkuste prosím jinou.");
+  throw new PhotoError("Obrázek je i po zmenšení příliš velký. Zkuste prosím jiný.");
 }
 
 /** Sends a photo to the one-time address. `fetch` cannot report the progress of an upload. */

@@ -1,16 +1,21 @@
 "use server";
 
-import { MAX_PRODUCT_IMAGES, buildMediaPath, photoDescriptionSchema } from "@marketplace/shared";
+import { MAX_PRODUCT_IMAGES, photoDescriptionSchema } from "@marketplace/shared";
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/lib/auth/form-state";
 import { signInPath } from "@/lib/auth/return-path";
 import { getUser } from "@/lib/auth/user";
+import {
+  createUploadTarget,
+  isUploaded,
+  removeFiles,
+  type UploadTarget,
+} from "@/lib/media/storage";
 import { ownProductPath } from "@/lib/navigation";
 import { getUserDb } from "@/lib/supabase/user";
 import { isUuid } from "@/lib/uuid";
 import { countPhotos, requireApprovedSeller } from "./data";
-import { removeFiles } from "./files";
 
 // The arguments come from the browser, so they are checked although they have types.
 
@@ -28,44 +33,24 @@ async function requireSeller(productId: string) {
   return { sellerId, userId: user.id };
 }
 
-/**
- * One-time address for uploading one photo straight to the storage. The session is in cookies that
- * scripts cannot read, so the browser could not get there on its own (ADR 0005).
- */
 export async function createPhotoUpload(
   productId: string,
-): Promise<Result & { path?: string; url?: string }> {
+): Promise<Result & Partial<UploadTarget>> {
   if (!isUuid(productId)) return { problem: GONE };
   const { sellerId, userId } = await requireSeller(productId);
   const count = await countPhotos(sellerId, productId);
   if (count === null) return { problem: GONE };
   if (count >= MAX_PRODUCT_IMAGES) return { problem: FULL };
 
-  const db = await getUserDb();
-  const path = buildMediaPath(userId, crypto.randomUUID(), "image/jpeg");
-  const { data, error } = await db.storage.from("media").createSignedUploadUrl(path);
-  if (error) {
-    console.error("Upload address not created:", error.message);
-    return { problem: FAILED };
-  }
-  return { path, url: data.signedUrl };
+  return (await createUploadTarget(await getUserDb(), userId)) ?? { problem: FAILED };
 }
 
 /** Attaches an uploaded file to the product. */
 export async function addPhoto(productId: string, path: string): Promise<Result> {
   if (!isUuid(productId)) return { problem: GONE };
   const { userId } = await requireSeller(productId);
-  const [folder, file, ...rest] = String(path).split("/");
-  if (folder !== userId || !file || !isUuid(file.replace(/\.jpg$/, "")) || rest.length > 0) {
-    return { problem: FAILED };
-  }
-
   const db = await getUserDb();
-  const { error: missing } = await db.storage.from("media").info(path);
-  if (missing) {
-    console.error("Uploaded photo not found:", missing.message);
-    return { problem: FAILED };
-  }
+  if (!(await isUploaded(db, userId, path))) return { problem: FAILED };
   const { error } = await db
     .from("product_images")
     .insert({ product_id: productId, storage_path: path });
