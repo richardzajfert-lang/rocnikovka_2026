@@ -19,6 +19,8 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
 | `/`                                        | Homepage                                                          |
 | `/kategorie/[slug]`                        | Výpis kategorie s filtry, řazením a stránkováním (stav je v URL)  |
 | `/produkt/[slug]`                          | Detail produktu                                                   |
+| `/prodejci`                                | Prodejci se zveřejněným výrobkem podle abecedy                    |
+| `/prodejce/[slug]`                         | Profil schváleného prodejce a jeho výrobky                        |
 | `/registrace`, `/prihlaseni`               | Vytvoření účtu a přihlášení                                       |
 | `/zapomenute-heslo`, `/nove-heslo`         | Obnova hesla                                                      |
 | `/overeni`                                 | Cíl odkazů z e-mailů                                              |

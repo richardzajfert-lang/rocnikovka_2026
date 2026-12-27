@@ -7,6 +7,7 @@ import {
 import { cache } from "react";
 import { getPublicDb } from "@/lib/supabase/public";
 import { PRODUCT_COLUMNS, SELLER_COLUMNS, toProduct, toSeller } from "./rows";
+import { sortByName } from "./seller-order";
 
 type Db = Awaited<ReturnType<typeof getPublicDb>>;
 
@@ -30,6 +31,14 @@ const approvedSellers = (db: Db) =>
     .select(SELLER_COLUMNS)
     .eq("status", "approved")
     .eq("products.is_published", true);
+/** Approved sellers with at least one published product; `listed` only filters the rows. */
+const listedSellers = (db: Db) =>
+  db
+    .from("seller_profiles")
+    .select(`${SELLER_COLUMNS}, listed:products!inner()`)
+    .eq("status", "approved")
+    .eq("products.is_published", true)
+    .eq("listed.is_published", true);
 
 export const getCategories = cache(async (): Promise<Category[]> => {
   const db = await getPublicDb();
@@ -65,14 +74,23 @@ export async function getCategoryProductCounts(): Promise<Map<string, number>> {
 
 /** Sellers for the homepage, the longest selling first. */
 export async function getSellers(limit: number): Promise<CatalogSeller[]> {
-  const query = approvedSellers(await getPublicDb());
+  const query = listedSellers(await getPublicDb());
   return unwrap(await query.order("approved_at").order("slug").limit(limit)).map(toSeller);
 }
 
-export async function getSeller(slug: string): Promise<CatalogSeller | null> {
+/**
+ * All sellers with something to buy, by name. The API returns at most 1000 rows, so sorting has
+ * to move into the database before there are that many sellers.
+ */
+export async function getListedSellers(): Promise<CatalogSeller[]> {
+  return sortByName(unwrap(await listedSellers(await getPublicDb())).map(toSeller));
+}
+
+/** Any approved seller, also one who has not published anything yet. */
+export const getSeller = cache(async (slug: string): Promise<CatalogSeller | null> => {
   const [row] = unwrap(await approvedSellers(await getPublicDb()).eq("slug", slug));
   return row ? toSeller(row) : null;
-}
+});
 
 export const getProduct = cache(async (slug: string): Promise<Product | null> => {
   const [row] = unwrap(await publishedProducts(await getPublicDb()).eq("slug", slug));
@@ -86,6 +104,21 @@ export const getProduct = cache(async (slug: string): Promise<Product | null> =>
 export async function getProductsByCategory(categorySlug: string): Promise<Product[]> {
   const query = publishedProducts(await getPublicDb()).eq("category_slug", categorySlug);
   return unwrap(await query.order("created_at", { ascending: false })).map(toProduct);
+}
+
+/** One page of the seller's products, the newest first. */
+export async function getProductsBySeller(
+  sellerSlug: string,
+  start: number,
+  limit: number,
+): Promise<Product[]> {
+  const query = publishedProducts(await getPublicDb()).eq("seller.slug", sellerSlug);
+  const rows = await query
+    .order("created_at", { ascending: false })
+    // Keeps the pages apart when more products have the same time.
+    .order("slug")
+    .range(start, start + limit - 1);
+  return unwrap(rows).map(toProduct);
 }
 
 export async function getNewestProducts(limit: number): Promise<Product[]> {

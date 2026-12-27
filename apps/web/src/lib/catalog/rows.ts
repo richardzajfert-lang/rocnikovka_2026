@@ -17,7 +17,7 @@ export const PRODUCT_COLUMNS = `
 
 /** `contact_email` is not readable, so the columns must be named. */
 export const SELLER_COLUMNS =
-  "slug, name, description, city, craft, quote, approved_at, products(count)" as const;
+  "slug, name, description, city, craft, quote, logo_path, workshop_path, approved_at, products(count)" as const;
 
 interface Sorted {
   sort_order: number;
@@ -46,6 +46,8 @@ export interface SellerRow {
   city: string | null;
   craft: string | null;
   quote: string | null;
+  logo_path: string | null;
+  workshop_path: string | null;
   approved_at: string | null;
   products: { count: number }[];
 }
@@ -83,6 +85,8 @@ export function toSeller(row: SellerRow): CatalogSeller {
     city: row.city,
     craft: row.craft,
     quote: row.quote,
+    logoPath: row.logo_path,
+    workshopPath: row.workshop_path,
     sellingSince: row.approved_at === null ? null : new Date(row.approved_at).getUTCFullYear(),
     productCount: row.products[0]?.count ?? 0,
   });

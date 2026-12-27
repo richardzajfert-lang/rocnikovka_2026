@@ -1,5 +1,6 @@
 import { formatPrice } from "@marketplace/shared";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FavoriteLink } from "@/components/catalog/favorite-link";
 import { ProductGrid } from "@/components/catalog/product-grid";
@@ -12,7 +13,7 @@ import { Icon } from "@/components/ui/icon";
 import { SectionHeader } from "@/components/ui/section-header";
 import { getCategory, getProduct, getSeller, getSimilarProducts } from "@/lib/catalog/data";
 import { joinDetails } from "@/lib/join-details";
-import { categoryPath } from "@/lib/navigation";
+import { categoryPath, sellerPath } from "@/lib/navigation";
 
 export async function generateMetadata({
   params,
@@ -51,7 +52,13 @@ export default async function ProductPage({ params }: PageProps<"/produkt/[slug]
         </div>
         <div className="px-gutter pt-5 lg:px-0 lg:pt-0">
           <p className="type-label text-muted">
-            {seller.name} · {category.name}
+            <Link
+              href={sellerPath(seller.slug)}
+              className="underline underline-offset-4 hovered:decoration-transparent"
+            >
+              {seller.name}
+            </Link>{" "}
+            · {category.name}
           </p>
           <h1 className="mt-2 font-heading text-product-title font-medium">{title}</h1>
           <p className="mt-2 text-price font-bold">{formatPrice(product.priceCzk)}</p>

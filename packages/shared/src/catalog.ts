@@ -40,6 +40,9 @@ export const catalogSellerSchema = z.object({
   /** What the seller makes, e.g. "keramika a nádobí". */
   craft: z.string().min(1).max(100).nullable(),
   quote: z.string().min(1).max(300).nullable(),
+  /** Paths in the `media` bucket; `null` renders a grey placeholder. */
+  logoPath: z.string().max(500).nullable(),
+  workshopPath: z.string().max(500).nullable(),
   /** Year of the first approval. */
   sellingSince: z.number().int().nullable(),
   /** Published products. */

@@ -1,6 +1,6 @@
 # Úkol 006: Veřejný profil prodejce
 
-Stav: schváleno
+Stav: hotovo
 
 ## Cíl
 
