@@ -1,10 +1,9 @@
 "use client";
 
-import type { ProductVariant } from "@marketplace/shared";
+import { getInitialVariant, type ProductVariant } from "@marketplace/shared";
 import { useState } from "react";
 import { FavoriteLink } from "@/components/catalog/favorite-link";
 import { ChipRadioGroup } from "@/components/ui/chip";
-import { getInitialVariant } from "@/lib/catalog/variants";
 import { BuyButton } from "./buy-button";
 import { StickyBuyBar } from "./sticky-buy-bar";
 

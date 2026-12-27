@@ -1,7 +1,6 @@
-import { formatProductCount, type CatalogSeller } from "@marketplace/shared";
+import { formatProductCount, joinDetails, type CatalogSeller } from "@marketplace/shared";
 import Link from "next/link";
 import { Image } from "@/components/ui/image";
-import { joinDetails } from "@/lib/join-details";
 import { sellerPath } from "@/lib/navigation";
 
 interface SellerCardProps {

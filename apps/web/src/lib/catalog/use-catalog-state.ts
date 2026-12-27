@@ -1,7 +1,7 @@
 "use client";
 
+import type { CatalogState } from "@marketplace/shared";
 import { useSearchParams } from "next/navigation";
-import type { CatalogState } from "./filters";
 import { parseCatalogState, toQueryString, type AllowedValues } from "./search-params";
 
 export type UpdateCatalogState = (change: (current: CatalogState) => CatalogState) => void;

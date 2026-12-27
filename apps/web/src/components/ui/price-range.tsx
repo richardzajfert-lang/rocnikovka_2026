@@ -1,13 +1,14 @@
 "use client";
 
-import { formatPrice, type PriceRange as PriceRangeValue } from "@marketplace/shared";
-import { useState } from "react";
 import {
-  PRICE_STEP,
+  formatPrice,
   normalizeRange,
   parsePriceInput,
+  PRICE_STEP,
   type PriceBounds,
-} from "@/lib/catalog/price-range";
+  type PriceRange as PriceRangeValue,
+} from "@marketplace/shared";
+import { useState } from "react";
 import { cn } from "@/lib/cn";
 
 interface PriceRangeProps {

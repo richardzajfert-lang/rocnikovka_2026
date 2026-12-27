@@ -1,7 +1,6 @@
-import { formatProductCount, type CatalogSeller } from "@marketplace/shared";
+import { formatProductCount, joinDetails, type CatalogSeller } from "@marketplace/shared";
 import Link from "next/link";
 import { Image } from "@/components/ui/image";
-import { joinDetails } from "@/lib/join-details";
 import { sellerPath } from "@/lib/navigation";
 
 /** Small card with the logo, so that sellers do not push the found products away. */

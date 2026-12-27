@@ -1,4 +1,4 @@
-import { formatProductCount } from "@marketplace/shared";
+import { formatProductCount, joinDetails } from "@marketplace/shared";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Pagination } from "@/components/catalog/pagination";
@@ -7,7 +7,6 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { SellerBlock } from "@/components/product/seller-block";
 import { SellerStory } from "@/components/product/seller-story";
 import { getProductsBySeller, getSeller } from "@/lib/catalog/data";
-import { joinDetails } from "@/lib/join-details";
 import { SELLERS, sellerPath } from "@/lib/navigation";
 import { parsePage } from "@/lib/page-number";
 

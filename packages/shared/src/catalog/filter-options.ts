@@ -1,4 +1,4 @@
-import type { Category, Product } from "@marketplace/shared";
+import type { Category, Product } from "./schemas";
 import { EMPTY_FILTERS, countFacets } from "./filters";
 import { getPriceBounds, type PriceBounds } from "./price-range";
 

@@ -1,9 +1,4 @@
-import {
-  catalogSellerSchema,
-  productSchema,
-  type CatalogSeller,
-  type Product,
-} from "@marketplace/shared";
+import { catalogSellerSchema, productSchema, type CatalogSeller, type Product } from "./schemas";
 
 /** Columns behind `toProduct`. One literal, so that supabase-js can infer the row type. */
 export const PRODUCT_COLUMNS = `

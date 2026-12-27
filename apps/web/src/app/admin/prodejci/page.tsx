@@ -1,4 +1,4 @@
-import { isSuspended, type SellerStatus } from "@marketplace/shared";
+import { isSuspended, joinDetails, type SellerStatus } from "@marketplace/shared";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Pagination } from "@/components/catalog/pagination";
@@ -13,7 +13,6 @@ import {
 } from "@/lib/admin/seller-list";
 import { requireAdmin } from "@/lib/auth/user";
 import { formatDate } from "@/lib/format-date";
-import { joinDetails } from "@/lib/join-details";
 import { ADMIN_SELLERS } from "@/lib/navigation";
 import { parsePage } from "@/lib/page-number";
 

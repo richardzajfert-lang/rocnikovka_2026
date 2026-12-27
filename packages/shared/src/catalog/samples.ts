@@ -1,4 +1,4 @@
-import type { CatalogSeller, Product } from "@marketplace/shared";
+import type { CatalogSeller, Product } from "./schemas";
 
 /** Made-up data for the style guide and unit tests. The pages read the database instead. */
 

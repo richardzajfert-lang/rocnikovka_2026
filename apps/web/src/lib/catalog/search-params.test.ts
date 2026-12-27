@@ -1,5 +1,5 @@
+import { DEFAULT_SORT, EMPTY_FILTERS, type CatalogState } from "@marketplace/shared";
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SORT, EMPTY_FILTERS, type CatalogState } from "./filters";
 import { parseCatalogState, toQueryString } from "./search-params";
 
 const allowed = {

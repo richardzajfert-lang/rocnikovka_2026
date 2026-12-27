@@ -1,8 +1,12 @@
-import { formatProductCount, getProductNoun, type CatalogSeller } from "@marketplace/shared";
+import {
+  formatProductCount,
+  getProductNoun,
+  joinDetails,
+  type CatalogSeller,
+} from "@marketplace/shared";
 import { BlackBlock } from "@/components/ui/black-block";
 import { Button } from "@/components/ui/button";
 import { Image } from "@/components/ui/image";
-import { joinDetails } from "@/lib/join-details";
 import { cn } from "@/lib/cn";
 import { COMING_SOON, sellerPath } from "@/lib/navigation";
 

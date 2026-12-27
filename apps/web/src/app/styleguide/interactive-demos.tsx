@@ -1,6 +1,15 @@
 "use client";
 
-import { formatPriceRange, type PriceRange as Range } from "@marketplace/shared";
+import {
+  DEFAULT_SORT,
+  EMPTY_FILTERS,
+  formatPriceRange,
+  getFilterOptions,
+  SORT_LABELS,
+  toggle,
+  type CatalogFilters,
+  type PriceRange as Range,
+} from "@marketplace/shared";
 import { useState } from "react";
 import { ActiveFilters } from "@/components/catalog/active-filters";
 import { FilterPanel } from "@/components/catalog/filter-panel";
@@ -9,15 +18,7 @@ import { Pagination } from "@/components/catalog/pagination";
 import { Chip, ChipRadioGroup } from "@/components/ui/chip";
 import { PriceRange } from "@/components/ui/price-range";
 import { SortSelect } from "@/components/ui/sort-select";
-import {
-  DEFAULT_SORT,
-  EMPTY_FILTERS,
-  SORT_LABELS,
-  toggle,
-  type CatalogFilters,
-} from "@/lib/catalog/filters";
-import { getFilterOptions } from "@/lib/catalog/filter-options";
-import { SAMPLE_PRODUCTS } from "@/lib/catalog/samples";
+import { SAMPLE_PRODUCTS } from "@marketplace/shared/catalog-samples";
 
 export function PriceRangeDemo() {
   const [range, setRange] = useState<Range>({ min: 700, max: 2300 });

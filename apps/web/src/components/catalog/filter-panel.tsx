@@ -1,16 +1,17 @@
+import {
+  countActiveFilters,
+  countFacets,
+  EMPTY_FILTERS,
+  toggle,
+  type CatalogFilters,
+  type FilterOptions,
+  type Option,
+  type UpdateFilters,
+} from "@marketplace/shared";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { PriceRange } from "@/components/ui/price-range";
-import type { FilterOptions, Option } from "@/lib/catalog/filter-options";
-import {
-  EMPTY_FILTERS,
-  countActiveFilters,
-  countFacets,
-  toggle,
-  type CatalogFilters,
-  type UpdateFilters,
-} from "@/lib/catalog/filters";
 
 interface FilterPanelProps {
   options: FilterOptions;

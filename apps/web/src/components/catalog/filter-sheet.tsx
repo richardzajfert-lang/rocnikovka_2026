@@ -1,20 +1,20 @@
 "use client";
 
-import { formatProductCount } from "@marketplace/shared";
+import {
+  countActiveFilters,
+  EMPTY_FILTERS,
+  filterProducts,
+  formatProductCount,
+  toggle,
+  type CatalogFilters,
+  type FilterOptions,
+} from "@marketplace/shared";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Icon } from "@/components/ui/icon";
 import { Modal } from "@/components/ui/modal";
 import { PriceRange } from "@/components/ui/price-range";
-import type { FilterOptions } from "@/lib/catalog/filter-options";
-import {
-  EMPTY_FILTERS,
-  countActiveFilters,
-  filterProducts,
-  toggle,
-  type CatalogFilters,
-} from "@/lib/catalog/filters";
 import { cn } from "@/lib/cn";
 
 interface FilterSheetProps {

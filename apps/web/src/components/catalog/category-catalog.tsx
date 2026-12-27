@@ -1,20 +1,22 @@
 "use client";
 
-import { formatProductCount, type Category, type Product } from "@marketplace/shared";
+import {
+  EMPTY_FILTERS,
+  filterProducts,
+  formatProductCount,
+  getFilterOptions,
+  PAGE_SIZE,
+  paginate,
+  SORT_LABELS,
+  sortProducts,
+  type CatalogState,
+  type Category,
+  type Product,
+  type UpdateFilters,
+} from "@marketplace/shared";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { SortSelect } from "@/components/ui/sort-select";
-import { getFilterOptions } from "@/lib/catalog/filter-options";
-import {
-  EMPTY_FILTERS,
-  PAGE_SIZE,
-  SORT_LABELS,
-  filterProducts,
-  paginate,
-  sortProducts,
-  type CatalogState,
-  type UpdateFilters,
-} from "@/lib/catalog/filters";
 import { toQueryString } from "@/lib/catalog/search-params";
 import { useCatalogState } from "@/lib/catalog/use-catalog-state";
 import { ActiveFilters } from "./active-filters";

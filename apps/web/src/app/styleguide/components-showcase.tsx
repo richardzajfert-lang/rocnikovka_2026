@@ -24,7 +24,7 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { Select } from "@/components/ui/select";
 import { TabLinks } from "@/components/ui/tab-links";
 import { SectionHeader } from "@/components/ui/section-header";
-import { SAMPLE_PRODUCTS, SAMPLE_SELLER } from "@/lib/catalog/samples";
+import { SAMPLE_PRODUCTS, SAMPLE_SELLER } from "@marketplace/shared/catalog-samples";
 import { NEWS } from "@/lib/navigation";
 import {
   ChipRadioDemo,

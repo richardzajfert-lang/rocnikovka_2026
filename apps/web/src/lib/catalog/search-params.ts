@@ -1,5 +1,10 @@
-import type { PriceRange } from "@marketplace/shared";
-import { DEFAULT_SORT, SORT_LABELS, type CatalogState, type SortKey } from "./filters";
+import {
+  DEFAULT_SORT,
+  SORT_LABELS,
+  type CatalogState,
+  type PriceRange,
+  type SortKey,
+} from "@marketplace/shared";
 
 /** Values that exist in the current category; anything else in the URL is ignored. */
 export interface AllowedValues {

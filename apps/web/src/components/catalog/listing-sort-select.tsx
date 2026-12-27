@@ -1,9 +1,10 @@
 "use client";
 
+import type { ListingSort, ListingState } from "@marketplace/shared";
 import { useRouter } from "next/navigation";
 import { startTransition, useOptimistic } from "react";
 import { SortSelect } from "@/components/ui/sort-select";
-import { listingPath, type ListingSort, type ListingState } from "@/lib/catalog/listing";
+import { listingPath } from "@/lib/catalog/listing";
 
 interface ListingSortSelectProps {
   path: string;

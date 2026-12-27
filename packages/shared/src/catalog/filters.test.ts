@@ -1,4 +1,4 @@
-import type { Product } from "@marketplace/shared";
+import type { Product } from "./schemas";
 import { describe, expect, it } from "vitest";
 import {
   EMPTY_FILTERS,

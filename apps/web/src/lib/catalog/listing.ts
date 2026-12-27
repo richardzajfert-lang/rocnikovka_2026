@@ -1,32 +1,16 @@
-import { DEFAULT_SORT, SORT_LABELS, type SortKey } from "./filters";
-
-/** Sorting of a listing that the database sorts and pages. */
-export type ListingSort = SortKey | "shoda";
-
-export const SEARCH_SORT_LABELS = { shoda: "Podle shody", ...SORT_LABELS } as const;
-
-/** Matches the limit in `get_search_words` in the database. */
-export const MAX_QUERY_LENGTH = 100;
-
-export interface ListingState {
-  /** Searched text; null in a listing without search, empty when nothing was typed. */
-  query: string | null;
-  /** Slug, not checked against the database. */
-  category: string | null;
-  sort: ListingSort;
-  page: number;
-}
+import {
+  DEFAULT_SORT,
+  SEARCH_SORT_LABELS,
+  SORT_LABELS,
+  cleanQuery,
+  type ListingSort,
+  type ListingState,
+} from "@marketplace/shared";
 
 type Params = Record<string, string | string[] | undefined>;
 
 function getText(value: string | string[] | undefined): string {
   return typeof value === "string" ? value : "";
-}
-
-/** The database refuses control characters and halves of characters such as emoji. */
-function cleanQuery(text: string): string {
-  const characters = [...text.replace(/[\s\p{Cc}]+/gu, " ").trim()];
-  return characters.slice(0, MAX_QUERY_LENGTH).join("").trim();
 }
 
 /** Reads the address. Never throws; invalid values are dropped. */

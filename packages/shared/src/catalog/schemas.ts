@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { sellerSlugSchema } from "./seller";
+import { sellerSlugSchema } from "../seller";
 
 /**
  * Public catalog types used by web and mobile.
