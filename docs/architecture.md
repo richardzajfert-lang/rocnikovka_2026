@@ -25,6 +25,8 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
 | `/ucet`                            | Účet přihlášeného, změna hesla, odhlášení                        |
 | `/stat-se-prodejcem`               | Postup a žádost prodejce                                         |
 | `/ucet/obchod`                     | Úprava údajů obchodu, opětovné podání žádosti                    |
+| `/admin/prodejci`                  | Žádosti prodejců podle stavu (jen admin)                         |
+| `/admin/prodejci/[id]`             | Údaje prodejce, rozhodnutí a jejich historie (jen admin)         |
 | `/pripravujeme`                    | Cíl všeho, co je zatím jen vizuální (košík, oblíbené, podmínky)  |
 | `/styleguide`                      | Přehled tokenů a komponent se stavy                              |
 
@@ -35,7 +37,9 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
 - `src/lib/catalog/samples.ts`: vymyšlená data jen pro `/styleguide` a testy.
 - `src/lib/auth/`: přihlášení ([ADR 0004](adr/0004-prihlaseni.md)). `src/proxy.ts` obnovuje končící
   přihlášení.
-- `src/lib/seller/`: vlastní žádost a údaje prodejce.
+- `src/lib/seller/`: žádost a údaje prodejce.
+- `src/lib/admin/`: seznam prodejců, rozhodnutí a jejich historie. Každá stránka i akce administrace
+  sama volá `requireAdmin`; kdo není admin, dostane 404. Konečné slovo má databáze.
 - Sdílené typy katalogu a formátování cen jsou v `packages/shared`.
 
 Filtry platí už v HTML ze serveru, další změny filtruje prohlížeč nad všemi výrobky kategorie. API

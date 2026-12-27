@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  isSuspended,
   isValidCompanyNumber,
   sellerApplicationSchema,
+  sellerReviewSchema,
   sellerSlugSchema,
   suggestSlug,
 } from "./seller";
@@ -95,6 +97,43 @@ describe("isValidCompanyNumber", () => {
 
   it.each(["27074359", "2707435", "270743588", "2707435x", ""])("rejects %j", (value) => {
     expect(isValidCompanyNumber(value)).toBe(false);
+  });
+});
+
+describe("sellerReviewSchema", () => {
+  it("approves without a reason", () => {
+    expect(sellerReviewSchema.parse({ decision: "approved", reason: "ignored" })).toEqual({
+      decision: "approved",
+    });
+  });
+
+  it("trims the reason and counts a line break as one character", () => {
+    const reason = `${"a".repeat(998)}\r\nb`;
+    expect(sellerReviewSchema.parse({ decision: "rejected", reason: ` ${reason} ` })).toEqual({
+      decision: "rejected",
+      reason: reason.replace("\r", ""),
+    });
+  });
+
+  it.each([undefined, "", " \r\n ", "a".repeat(1001)])("refuses the reason %j", (reason) => {
+    const result = sellerReviewSchema.safeParse({ decision: "rejected", reason });
+    expect(result.error?.issues[0]?.path).toEqual(["reason"]);
+  });
+
+  it.each(["pending", "", undefined])("refuses the decision %j", (decision) => {
+    expect(sellerReviewSchema.safeParse({ decision, reason: "Text" }).success).toBe(false);
+  });
+});
+
+describe("isSuspended", () => {
+  const approvedAt = "2026-01-01T00:00:00Z";
+  it.each([
+    ["rejected", approvedAt, true],
+    ["rejected", null, false],
+    ["pending", approvedAt, false],
+    ["approved", approvedAt, false],
+  ] as const)("%s, approved at %s: %s", (status, approved, expected) => {
+    expect(isSuspended({ status, approvedAt: approved })).toBe(expected);
   });
 });
 

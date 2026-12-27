@@ -17,6 +17,7 @@ import { Logo } from "@/components/ui/logo";
 import { Notice } from "@/components/ui/notice";
 import { Textarea } from "@/components/ui/textarea";
 import { PasswordInput } from "@/components/ui/password-input";
+import { TabLinks } from "@/components/ui/tab-links";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SAMPLE_PRODUCTS, SAMPLE_SELLER } from "@/lib/catalog/samples";
 import { COMING_SOON } from "@/lib/navigation";
@@ -236,6 +237,17 @@ export function ComponentsShowcase() {
             items={[{ label: "Šperky", href: "/kategorie/sperky" }, { label: "Náhrdelník Kapka" }]}
           />
         </State>
+        <div className="mt-8">
+          <State name="Záložky seznamu">
+            <TabLinks
+              label="Ukázka záložek"
+              items={[
+                { label: "Čekající", count: 3, href: "#navigace", current: true },
+                { label: "Schválení", count: 12, href: "#karty", current: false },
+              ]}
+            />
+          </State>
+        </div>
         <p className="mt-6 text-ink-2">
           Hlavička a patička jsou nahoře a dole na této stránce. Mobilní menu se zobrazí na užší
           obrazovce.
