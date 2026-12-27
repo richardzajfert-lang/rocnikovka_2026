@@ -392,7 +392,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      current_user_has_seller_profile: { Args: Record<PropertyKey, never>; Returns: boolean };
+      current_user_can_upload: { Args: Record<PropertyKey, never>; Returns: boolean };
       get_seller_private_details: {
         Args: { p_seller_id: string };
         Returns: {
@@ -413,6 +413,29 @@ export type Database = {
           p_status: Database["public"]["Enums"]["seller_status"];
           p_updated_at: string;
         };
+        Returns: undefined;
+      };
+      save_product: {
+        Args: {
+          p_category_slug?: string;
+          p_description?: string;
+          p_dimensions?: string;
+          p_materials: string[];
+          p_option_name?: string;
+          p_price_czk?: number;
+          p_product_id?: string;
+          p_subcategory_slug?: string;
+          p_title: string;
+          p_variants: Json;
+        };
+        Returns: string;
+      };
+      set_product_published: {
+        Args: { p_product_id: string; p_published: boolean };
+        Returns: undefined;
+      };
+      sort_product_images: {
+        Args: { p_image_ids: string[]; p_product_id: string };
         Returns: undefined;
       };
     };

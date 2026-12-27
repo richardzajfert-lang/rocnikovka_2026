@@ -229,9 +229,9 @@ select throws_ok(
 select lives_ok(
   $$update public.products
     set price_czk = 150, category_slug = 'umeni', subcategory_slug = 'tisky',
-        dimensions = 'A4', option_name = 'Barva', is_published = true
+        dimensions = 'A4', option_name = 'Barva'
     where id = '22222222-2222-2222-2222-2222222222d1'$$,
-  'a seller can complete and publish a draft'
+  'a seller can complete a draft'
 );
 select throws_ok(
   $$update public.products set slug = 'other'

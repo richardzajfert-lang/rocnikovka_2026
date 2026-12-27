@@ -67,6 +67,11 @@ pnpm db:types       # regenerate packages/shared/src/database.types.ts (after ev
 - `categories`, `subcategories` and `materials` are lookup tables filled by migrations
 - `seller_profiles.contact_email`, `address_*` and `company_number` are private: `select *` is
   refused, name the columns. The owner and admins read them by `get_seller_private_details(...)`
+- Sellers save a product with its materials and variants by `public.save_product(...)` and publish or
+  hide it by `public.set_product_published(...)`; `is_published` has no direct grant. Triggers keep a
+  published product complete (description, material, variant, photo)
+- A product has at most 10 photos, a new one goes to the end; `public.sort_product_images(...)` changes
+  the order, the first one is the main photo
 - `product_images` metadata; files in the public `media` bucket under `<user id>/...`
 - Admin approves or rejects sellers via `public.review_seller(...)`; a rejection needs a reason, and
   rejecting an approved seller suspends the shop. Pass `updated_at` exactly as read (as a string, a JS

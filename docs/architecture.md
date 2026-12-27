@@ -76,8 +76,10 @@ v [zadání 002](tasks/002-databaze-katalog.md).
    Při schválení se uživateli nastaví role `seller`. Zamítnutý prodejce údaje opraví a žádost pošle
    znovu funkcí `public.resubmit_seller_application()`, čas odeslání je v `submitted_at`.
    Zamítnutím schváleného prodejce se jeho obchod pozastaví: zmizí z webu i s výrobky.
-4. Schválený prodejce vytváří produkty a nahrává fotky do bucketu `media` do složky
-   `<id uživatele>/`.
+4. Schválený prodejce ukládá výrobek i s materiály a variantami funkcí `public.save_product(...)`
+   (uloží se vše, nebo nic) a fotky nahrává do bucketu `media` do složky `<id uživatele>/`.
+   Zveřejňuje a skrývá funkcí `public.set_product_published(...)`, která ověří úplnost. Zveřejněný
+   výrobek pak úplný zůstává, hlídají to triggery.
 5. Veřejnost vidí jen schválené prodejce a zveřejněné produkty (to vynucuje RLS v databázi).
 
 ## Kdo co smí
@@ -86,7 +88,7 @@ v [zadání 002](tasks/002-databaze-katalog.md).
 | ------------------- | ------------------------------------------------------ | ------------------------------------------- |
 | Nepřihlášený        | schválení prodejci, zveřejněné produkty a jejich fotky | nic                                         |
 | Přihlášený uživatel | vlastní profil a vlastní žádost prodejce               | vlastní jméno, jednu žádost prodejce        |
-| Prodejce (pending)  | vlastní profil prodejce                                | úprava vlastního profilu, nahrání loga      |
+| Prodejce (pending)  | vlastní profil prodejce                                | úprava vlastního profilu, nahrání souborů   |
 | Prodejce (approved) | totéž + vlastní nezveřejněné produkty                  | produkty a fotky ve vlastním obchodě        |
 | Admin               | všichni prodejci a historie rozhodnutí                 | schvalování a zamítání přes `review_seller` |
 
