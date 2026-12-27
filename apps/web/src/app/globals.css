@@ -185,6 +185,27 @@
   text-transform: uppercase;
 }
 
+/* Thin black bar of <progress>, the same in every browser. */
+@utility upload-progress {
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-line);
+
+  &::-webkit-progress-bar {
+    background: var(--color-line);
+  }
+
+  &::-webkit-progress-value {
+    background: var(--color-ink);
+  }
+
+  &::-moz-progress-bar {
+    background: var(--color-ink);
+  }
+}
+
 /*
  * One of the two overlaid <input type="range"> in PriceRange. The track lets clicks through,
  * only the thumb can be grabbed.

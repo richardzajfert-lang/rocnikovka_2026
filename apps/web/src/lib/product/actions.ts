@@ -8,6 +8,7 @@ import { NEW_PRODUCT, OWN_PRODUCTS, ownProductPath } from "@/lib/navigation";
 import { getUserDb } from "@/lib/supabase/user";
 import { isUuid } from "@/lib/uuid";
 import { requireApprovedSeller } from "./data";
+import { removeFiles } from "./files";
 import { MISSING_MESSAGES, getProductErrors, readProductForm, toProductArgs } from "./form";
 
 const FAILED = "Výrobek se nepodařilo uložit. Zkuste to prosím za chvíli znovu.";
@@ -54,36 +55,50 @@ export async function saveProduct(_previous: FormState, data: FormData): Promise
   return { done: true };
 }
 
-export async function hideProduct(_previous: FormState, data: FormData): Promise<FormState> {
+/** Publishes a product, or hides it when the pressed button says so. */
+export async function publishProduct(_previous: FormState, data: FormData): Promise<FormState> {
   const productId = getProductId(data);
   await requireApprovedSeller(ownProductPath(productId));
   const db = await getUserDb();
   const { error } = await db.rpc("set_product_published", {
     p_product_id: productId,
-    p_published: false,
+    p_published: data.get("publish") === "ano",
   });
   if (error?.code === "P0002") notFound();
-  if (error) {
-    console.error("Product not hidden:", error.code);
-    return { problem: "Výrobek se nepodařilo skrýt. Zkuste to prosím za chvíli znovu." };
+  if (error && error.code !== "23514") {
+    console.error("Product not published or hidden:", error.code);
+    return { problem: "Nepodařilo se to. Zkuste to prosím za chvíli znovu." };
   }
+  // Something was removed in another tab: the new page lists what is missing.
   refresh();
-  return { done: true };
+  return error ? { problem: "Výrobek ještě není úplný." } : { done: true };
 }
 
 export async function deleteProduct(_previous: FormState, data: FormData): Promise<FormState> {
   const productId = getProductId(data);
   const sellerId = await requireApprovedSeller(ownProductPath(productId));
   const db = await getUserDb();
+  const { data: photos, error: photosError } = await db
+    .from("product_images")
+    .select("storage_path")
+    .eq("product_id", productId);
   // A product that is already gone, e.g. deleted in another tab, is not a problem.
-  const { error } = await db
+  const { data: deleted, error } = await db
     .from("products")
     .delete()
     .eq("id", productId)
-    .eq("seller_id", sellerId);
+    .eq("seller_id", sellerId)
+    .select("id");
   if (error) {
     console.error("Product not deleted:", error.code);
     return { problem: "Výrobek se nepodařilo smazat. Zkuste to prosím za chvíli znovu." };
+  }
+  if (photosError) console.error("Photos of a deleted product not found:", photosError.code);
+  else if (deleted.length > 0) {
+    await removeFiles(
+      db,
+      photos.map(({ storage_path }) => storage_path),
+    );
   }
   redirect(OWN_PRODUCTS);
 }

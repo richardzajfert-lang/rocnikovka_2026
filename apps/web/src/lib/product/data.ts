@@ -17,6 +17,12 @@ export interface OwnProductItem {
   image: string | null;
 }
 
+export interface OwnPhoto {
+  id: string;
+  path: string;
+  description: string | null;
+}
+
 export interface OwnProduct {
   id: string;
   slug: string;
@@ -30,6 +36,8 @@ export interface OwnProduct {
   isPublished: boolean;
   materials: string[];
   variants: { value: string | null; stock: number }[];
+  /** In their order, the first one is the main photo. */
+  photos: OwnPhoto[];
 }
 
 /**
@@ -90,11 +98,12 @@ export async function getOwnProduct(sellerId: string, id: string): Promise<OwnPr
   const { data, error } = await db
     .from("products")
     .select(
-      "id, slug, title, description, price_czk, category_slug, subcategory_slug, dimensions, option_name, is_published, materials:product_materials(material_slug), variants:product_variants(value, stock)",
+      "id, slug, title, description, price_czk, category_slug, subcategory_slug, dimensions, option_name, is_published, materials:product_materials(material_slug), variants:product_variants(value, stock), images:product_images(id, storage_path, alt_text)",
     )
     .eq("id", id)
     .eq("seller_id", sellerId)
     .order("sort_order", { referencedTable: "variants" })
+    .order("sort_order", { referencedTable: "images" })
     .maybeSingle();
   if (error) throw new Error(`Product not loaded: ${error.code}`);
   return (
@@ -111,8 +120,26 @@ export async function getOwnProduct(sellerId: string, id: string): Promise<OwnPr
       isPublished: data.is_published,
       materials: data.materials.map(({ material_slug }) => material_slug),
       variants: data.variants,
+      photos: data.images.map(({ id: photoId, storage_path, alt_text }) => ({
+        id: photoId,
+        path: storage_path,
+        description: alt_text,
+      })),
     }
   );
+}
+
+/** Null when the seller has no such product. */
+export async function countPhotos(sellerId: string, productId: string): Promise<number | null> {
+  const db = await getUserDb();
+  const { data, error } = await db
+    .from("products")
+    .select("images:product_images(count)")
+    .eq("id", productId)
+    .eq("seller_id", sellerId)
+    .maybeSingle();
+  if (error) throw new Error(`Photos not counted: ${error.code}`);
+  return data && (data.images[0]?.count ?? 0);
 }
 
 /** All materials to choose from. */

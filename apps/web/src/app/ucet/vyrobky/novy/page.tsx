@@ -13,7 +13,7 @@ export default async function NewProductPage() {
   return (
     <AuthPage
       title="Nový výrobek"
-      lead="Nejdřív vznikne koncept, který uvidíte jen vy. Stačí název, ostatní můžete doplnit později."
+      lead="Nejdřív vznikne koncept, který uvidíte jen vy. Stačí název, fotky a ostatní údaje doplníte potom."
     >
       <ProductForm product={null} categories={categories} materials={materials} />
     </AuthPage>

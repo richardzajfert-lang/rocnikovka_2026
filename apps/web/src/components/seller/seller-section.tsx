@@ -1,7 +1,7 @@
 import { isSuspended, type SellerStatus } from "@marketplace/shared";
 import { TextLink } from "@/components/auth/text-link";
 import { Button } from "@/components/ui/button";
-import { BECOME_SELLER, COMING_SOON, SHOP_DETAILS } from "@/lib/navigation";
+import { BECOME_SELLER, OWN_PRODUCTS, SHOP_DETAILS } from "@/lib/navigation";
 import type { Seller } from "@/lib/seller/data";
 import { SellerSummary } from "./seller-summary";
 
@@ -24,7 +24,7 @@ const STATUS_TEXTS: Record<SellerStatus, StatusText> = {
   },
   approved: {
     title: "Jste prodejcem",
-    text: "Žádost jsme schválili. Na přidávání výrobků ještě pracujeme.",
+    text: "Žádost jsme schválili, můžete nabízet své výrobky.",
     action: "Upravit údaje",
   },
 };
@@ -64,7 +64,7 @@ export function SellerSection({ seller }: { seller: Seller | null }) {
       </Button>
       {seller?.status === "approved" && (
         <p className="mt-5">
-          <TextLink href={COMING_SOON}>Moje výrobky</TextLink>
+          <TextLink href={OWN_PRODUCTS}>Moje výrobky</TextLink>
         </p>
       )}
     </section>
