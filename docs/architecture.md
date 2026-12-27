@@ -24,7 +24,7 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
 | `/overeni`                                 | Cíl odkazů z e-mailů                                              |
 | `/ucet`                                    | Účet přihlášeného, změna hesla, odhlášení                         |
 | `/stat-se-prodejcem`                       | Postup a žádost prodejce                                          |
-| `/ucet/obchod`                             | Úprava údajů obchodu, opětovné podání žádosti                     |
+| `/ucet/obchod`                             | Logo, fotka dílny a údaje obchodu, opětovné podání žádosti        |
 | `/ucet/vyrobky`                            | Vlastní výrobky schváleného prodejce                              |
 | `/ucet/vyrobky/novy`, `/ucet/vyrobky/[id]` | Přidání výrobku; jeho úprava, fotky, zveřejnění, skrytí a smazání |
 | `/admin/prodejci`                          | Žádosti prodejců podle stavu (jen admin)                          |
@@ -39,9 +39,10 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
 - `src/lib/catalog/samples.ts`: vymyšlená data jen pro `/styleguide` a testy.
 - `src/lib/auth/`: přihlášení ([ADR 0004](adr/0004-prihlaseni.md)). `src/proxy.ts` obnovuje končící
   přihlášení.
-- `src/lib/seller/`: žádost a údaje prodejce.
+- `src/lib/media/`: zpracování fotky v prohlížeči a její nahrání přímo do úložiště
+  ([ADR 0005](adr/0005-nahravani-fotek.md)). Používají ho výrobky i obrázky obchodu.
+- `src/lib/seller/`: žádost, údaje, logo a fotka dílny prodejce.
 - `src/lib/product/`: správa vlastních výrobků. Stránky i akce volají `requireApprovedSeller`.
-  Fotky se nahrávají přímo do úložiště ([ADR 0005](adr/0005-nahravani-fotek.md)).
 - `src/lib/admin/`: seznam prodejců, rozhodnutí a jejich historie. Každá stránka i akce administrace
   sama volá `requireAdmin`; kdo není admin, dostane 404. Konečné slovo má databáze.
 - Sdílené typy katalogu a formátování cen jsou v `packages/shared`.

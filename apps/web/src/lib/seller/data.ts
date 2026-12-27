@@ -10,6 +10,8 @@ export interface Seller extends StoredDetails {
   name: string;
   status: SellerStatus;
   rejectionReason: string | null;
+  logoPath: string | null;
+  workshopPath: string | null;
   /** First approval; null for a seller who was never approved. */
   approvedAt: string | null;
   submittedAt: string;
@@ -23,7 +25,7 @@ async function getSeller(column: "id" | "owner_id", value: string): Promise<Sell
   const { data: seller, error } = await db
     .from("seller_profiles")
     .select(
-      "id, slug, name, city, craft, description, quote, status, rejection_reason, approved_at, submitted_at, updated_at",
+      "id, slug, name, city, craft, description, quote, logo_path, workshop_path, status, rejection_reason, approved_at, submitted_at, updated_at",
     )
     .eq(column, value)
     .maybeSingle();
@@ -44,6 +46,8 @@ async function getSeller(column: "id" | "owner_id", value: string): Promise<Sell
     craft: seller.craft,
     description: seller.description,
     quote: seller.quote,
+    logoPath: seller.logo_path,
+    workshopPath: seller.workshop_path,
     status: sellerStatusSchema.parse(seller.status),
     rejectionReason: seller.rejection_reason,
     approvedAt: seller.approved_at,

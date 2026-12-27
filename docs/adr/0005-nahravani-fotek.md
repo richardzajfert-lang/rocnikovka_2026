@@ -21,6 +21,9 @@ v cookies, které skripty nepřečtou (ADR 0004), a Server Action standardně p�
 - Smazání fotky nebo výrobku smaže nejdřív záznam a potom soubor. Opačné pořadí by mohlo na webu
   nechat rozbitou fotku.
 
+- Stejnou cestou se nahrává logo a fotka dílny prodejce (zadání 006). Výměna platí jen proti
+  obrázku, který akce přečetla, aby po dvou výměnách najednou nezůstal soubor navíc.
+
 ## Důsledky
 
 - Kdo volá API přímo, může do své složky nahrát i fotku s polohou. Týká se to jen jeho vlastních fotek.

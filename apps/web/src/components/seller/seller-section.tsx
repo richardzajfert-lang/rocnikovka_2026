@@ -14,8 +14,8 @@ interface StatusText {
 const STATUS_TEXTS: Record<SellerStatus, StatusText> = {
   pending: {
     title: "Žádost čeká na schválení",
-    text: "Výsledek uvidíte tady. Do té doby můžete údaje upravit.",
-    action: "Upravit údaje",
+    text: "Výsledek uvidíte tady. Do té doby můžete údaje upravit a přidat logo a fotku dílny.",
+    action: "Upravit údaje a obrázky",
   },
   rejected: {
     title: "Žádost jsme zatím neschválili",
@@ -25,7 +25,7 @@ const STATUS_TEXTS: Record<SellerStatus, StatusText> = {
   approved: {
     title: "Jste prodejcem",
     text: "Žádost jsme schválili, můžete nabízet své výrobky.",
-    action: "Upravit údaje",
+    action: "Upravit údaje a obrázky",
   },
 };
 
