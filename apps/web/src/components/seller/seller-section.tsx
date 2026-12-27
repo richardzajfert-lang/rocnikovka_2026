@@ -1,7 +1,7 @@
 import { isSuspended, type SellerStatus } from "@marketplace/shared";
 import { TextLink } from "@/components/auth/text-link";
 import { Button } from "@/components/ui/button";
-import { BECOME_SELLER, OWN_PRODUCTS, SHOP_DETAILS } from "@/lib/navigation";
+import { BECOME_SELLER, OWN_PRODUCTS, SHOP_DETAILS, sellerPath } from "@/lib/navigation";
 import type { Seller } from "@/lib/seller/data";
 import { SellerSummary } from "./seller-summary";
 
@@ -63,8 +63,9 @@ export function SellerSection({ seller }: { seller: Seller | null }) {
         {status ? status.action : "Stát se prodejcem"}
       </Button>
       {seller?.status === "approved" && (
-        <p className="mt-5">
+        <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
           <TextLink href={OWN_PRODUCTS}>Moje výrobky</TextLink>
+          <TextLink href={sellerPath(seller.slug)}>Můj profil na webu</TextLink>
         </p>
       )}
     </section>

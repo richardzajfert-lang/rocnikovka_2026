@@ -6,6 +6,7 @@ import { SellerCard } from "@/components/home/seller-card";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Gallery } from "@/components/product/gallery";
 import { SellerBlock } from "@/components/product/seller-block";
+import { SellerStory } from "@/components/product/seller-story";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { BlackBlock } from "@/components/ui/black-block";
 import { Button } from "@/components/ui/button";
@@ -330,6 +331,13 @@ export function ComponentsShowcase() {
           <div className="mt-10">
             <State name="Profil tvůrce">
               <SellerBlock seller={seller} />
+            </State>
+          </div>
+        )}
+        {seller && (
+          <div className="mt-10">
+            <State name="Motto na profilu prodejce, vedle něj bývá fotka dílny">
+              <SellerStory seller={seller} />
             </State>
           </div>
         )}

@@ -12,6 +12,7 @@ export const SIGN_IN = "/prihlaseni";
 export const SIGN_UP = "/registrace";
 export const FORGOTTEN_PASSWORD = "/zapomenute-heslo";
 export const NEW_PASSWORD = "/nove-heslo";
+export const SELLERS = "/prodejci";
 export const ACCOUNT = "/ucet";
 export const BECOME_SELLER = "/stat-se-prodejcem";
 export const SHOP_DETAILS = "/ucet/obchod";
@@ -27,6 +28,15 @@ export function productPath(slug: string): string {
   return `/produkt/${slug}`;
 }
 
+export function sellersPath(page = 1): string {
+  return page > 1 ? `${SELLERS}?strana=${page}` : SELLERS;
+}
+
+/** Public profile of a seller. */
+export function sellerPath(slug: string, page = 1): string {
+  return `/prodejce/${slug}${page > 1 ? `?strana=${page}` : ""}`;
+}
+
 /** Editing by the seller; `productPath` is the public page. */
 export function ownProductPath(id: string): string {
   return `${OWN_PRODUCTS}/${id}`;
@@ -40,6 +50,6 @@ export function getMainLinks(categories: readonly Category[]): NavLink[] {
   return [
     { label: "Novinky", href: COMING_SOON },
     ...getCategoryLinks(categories),
-    { label: "Prodejci", href: COMING_SOON },
+    { label: "Prodejci", href: SELLERS },
   ];
 }

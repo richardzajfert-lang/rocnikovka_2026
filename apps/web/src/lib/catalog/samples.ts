@@ -47,6 +47,8 @@ export const SAMPLE_SELLER: CatalogSeller = {
   city: "Praha",
   craft: "šperky ze stříbra",
   quote: "Šperky, které s vámi budou stárnout a zkrásní.",
+  logoPath: null,
+  workshopPath: null,
   sellingSince: 2026,
   productCount: 13,
 };

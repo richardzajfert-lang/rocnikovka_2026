@@ -91,6 +91,8 @@ pnpm db:types       # regenerate packages/shared/src/database.types.ts (after ev
 - Photos are redrawn in the browser (smaller, no GPS position) and uploaded by a one-time address;
   never store the original file (ADR 0005). Delete the record first, then the file
 - Admin pages and their actions call `requireAdmin` themselves, also in `generateMetadata`; others get 404
+- Seller lists show only sellers with a published product; the profile `/prodejce/[slug]` works for
+  every approved seller. Sort Czech names in the server code, the database sorts the English way
 - `cacheComponents` stays off, otherwise unknown products answer 200 instead of 404
 
 ## Style
