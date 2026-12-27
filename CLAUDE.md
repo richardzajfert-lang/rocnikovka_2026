@@ -68,8 +68,11 @@ pnpm db:types       # regenerate packages/shared/src/database.types.ts (after ev
 - `seller_profiles.contact_email`, `address_*` and `company_number` are private: `select *` is
   refused, name the columns. The owner and admins read them by `get_seller_private_details(...)`
 - `product_images` metadata; files in the public `media` bucket under `<user id>/...`
-- Admin approves or rejects sellers via `public.review_seller(...)`; a rejected seller applies again via
-  `public.resubmit_seller_application()`
+- Admin approves or rejects sellers via `public.review_seller(...)`; a rejection needs a reason, and
+  rejecting an approved seller suspends the shop. Pass `updated_at` exactly as read (as a string, a JS
+  `Date` loses microseconds); if the seller changed meanwhile, the call fails with `PT409`
+- `seller_reviews` is the history of these decisions, readable by admins only
+- A rejected seller applies again via `public.resubmit_seller_application()`
 
 ## Data access (web)
 
