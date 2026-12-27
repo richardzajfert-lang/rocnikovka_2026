@@ -80,6 +80,7 @@ export const productSchema = z.object({
   /** A product without variants is sold out. */
   variants: z.array(productVariantSchema),
   images: z.array(catalogImageSchema).min(1),
-  createdAt: z.iso.datetime({ offset: true }),
+  /** First publication; the newest products come first. */
+  publishedAt: z.iso.datetime({ offset: true }),
 });
 export type Product = z.infer<typeof productSchema>;

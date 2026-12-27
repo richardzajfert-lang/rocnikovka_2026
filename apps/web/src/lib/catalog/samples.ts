@@ -16,7 +16,7 @@ export function sampleProduct(slug: string, overrides: Partial<Product> = {}): P
     optionName: null,
     variants: [{ value: null, stock: 1 }],
     images: [{ path: null, alt: slug }],
-    createdAt: "2026-01-01T00:00:00+00:00",
+    publishedAt: "2026-01-01T00:00:00+00:00",
     ...overrides,
   };
 }

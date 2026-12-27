@@ -25,7 +25,7 @@ import { Select } from "@/components/ui/select";
 import { TabLinks } from "@/components/ui/tab-links";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SAMPLE_PRODUCTS, SAMPLE_SELLER } from "@/lib/catalog/samples";
-import { COMING_SOON } from "@/lib/navigation";
+import { NEWS } from "@/lib/navigation";
 import {
   ChipRadioDemo,
   ChipToggleDemo,
@@ -368,7 +368,7 @@ export function ComponentsShowcase() {
         <SectionHeader
           id="nadpis-sekce-ukazka"
           title="Vybrané výrobky"
-          link={{ label: "Zobrazit novinky", href: COMING_SOON }}
+          link={{ label: "Zobrazit novinky", href: NEWS }}
         />
       </Section>
 

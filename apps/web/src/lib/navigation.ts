@@ -12,6 +12,8 @@ export const SIGN_IN = "/prihlaseni";
 export const SIGN_UP = "/registrace";
 export const FORGOTTEN_PASSWORD = "/zapomenute-heslo";
 export const NEW_PASSWORD = "/nove-heslo";
+export const NEWS = "/novinky";
+export const ALL_PRODUCTS = "/vyrobky";
 export const SEARCH = "/hledani";
 export const SELLERS = "/prodejci";
 export const ACCOUNT = "/ucet";
@@ -27,6 +29,10 @@ export function categoryPath(slug: string): string {
 
 export function productPath(slug: string): string {
   return `/produkt/${slug}`;
+}
+
+export function newsPath(page = 1): string {
+  return page > 1 ? `${NEWS}?strana=${page}` : NEWS;
 }
 
 export function sellersPath(page = 1): string {
@@ -49,7 +55,7 @@ export function getCategoryLinks(categories: readonly Category[]): NavLink[] {
 
 export function getMainLinks(categories: readonly Category[]): NavLink[] {
   return [
-    { label: "Novinky", href: COMING_SOON },
+    { label: "Novinky", href: NEWS },
     ...getCategoryLinks(categories),
     { label: "Prodejci", href: SELLERS },
   ];
