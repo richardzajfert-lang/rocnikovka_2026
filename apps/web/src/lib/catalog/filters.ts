@@ -65,7 +65,7 @@ const czech = new Intl.Collator("cs");
 
 /** ISO dates with the same offset sort correctly as plain strings. */
 function byNewest(a: Product, b: Product): number {
-  return a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0;
+  return a.publishedAt < b.publishedAt ? 1 : a.publishedAt > b.publishedAt ? -1 : 0;
 }
 
 const COMPARATORS: Record<SortKey, (a: Product, b: Product) => number> = {

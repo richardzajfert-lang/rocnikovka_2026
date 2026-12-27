@@ -2,7 +2,7 @@ import type { Category } from "@marketplace/shared";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
-import { COMING_SOON, categoryPath } from "@/lib/navigation";
+import { ALL_PRODUCTS, categoryPath } from "@/lib/navigation";
 
 const PHOTO = "aspect-square rounded-thumb md:aspect-3/4 md:rounded-card";
 
@@ -39,7 +39,7 @@ export function CategoryTiles({ categories, productCounts }: CategoryTilesProps)
       ))}
       <li className="lg:hidden">
         <Link
-          href={COMING_SOON}
+          href={ALL_PRODUCTS}
           aria-label="Vše: všechny výrobky"
           className={`flex items-center justify-center gap-1.5 border border-ink font-semibold ${PHOTO}`}
         >

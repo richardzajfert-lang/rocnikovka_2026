@@ -10,7 +10,7 @@ const row: ProductRow = {
   subcategory_slug: "nahrdelniky",
   dimensions: "18 × 12 mm",
   option_name: "Délka řetízku",
-  created_at: "2026-12-20T09:00:00.123456+00:00",
+  published_at: "2026-12-20T09:00:00.123456+00:00",
   seller: { slug: "atelier-stribro", name: "Atelier Stříbro" },
   materials: [
     { material: { slug: "drevo", name: "Dřevo", sort_order: 2 } },

@@ -19,6 +19,8 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
 | `/`                                        | Homepage                                                                       |
 | `/kategorie/[slug]`                        | Výpis kategorie s filtry, řazením a stránkováním (stav je v URL)               |
 | `/produkt/[slug]`                          | Detail produktu                                                                |
+| `/novinky`                                 | 48 naposledy zveřejněných výrobků                                              |
+| `/vyrobky`                                 | Celá nabídka s výběrem kategorie a řazením (stav je v URL)                     |
 | `/hledani`                                 | Výsledky hledání: prodejci a výrobky (dotaz, kategorie, řazení a strana v URL) |
 | `/prodejci`                                | Prodejci se zveřejněným výrobkem podle abecedy                                 |
 | `/prodejce/[slug]`                         | Profil schváleného prodejce a jeho výrobky                                     |
@@ -50,7 +52,7 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
   sama volá `requireAdmin`; kdo není admin, dostane 404. Konečné slovo má databáze.
 - Sdílené typy katalogu a formátování cen jsou v `packages/shared`.
 
-Výsledky hledání vybírá, řadí a stránkuje databáze ([ADR 0006](adr/0006-hledani-v-databazi.md)).
+Výsledky hledání a všechny výrobky vybírá, řadí a stránkuje databáze ([ADR 0006](adr/0006-hledani-v-databazi.md)).
 Ve výpisu kategorie platí filtry už v HTML ze serveru, další změny filtruje prohlížeč nad všemi výrobky kategorie. API
 vrací nejvýš 1000 řádků, takže před tímto počtem musí filtrování přejít do databázového dotazu.
 Fotky smí být jen z bucketu `media` na adrese `NEXT_PUBLIC_SUPABASE_URL` (viz `next.config.ts`).

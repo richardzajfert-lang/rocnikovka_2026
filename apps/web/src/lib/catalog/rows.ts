@@ -8,7 +8,7 @@ import {
 /** Columns behind `toProduct`. One literal, so that supabase-js can infer the row type. */
 export const PRODUCT_COLUMNS = `
   slug, title, description, price_czk, category_slug, subcategory_slug, dimensions, option_name,
-  created_at,
+  published_at,
   seller:seller_profiles!inner(slug, name),
   materials:product_materials(material:materials(slug, name, sort_order)),
   variants:product_variants(value, stock, sort_order),
@@ -32,7 +32,7 @@ export interface ProductRow {
   subcategory_slug: string | null;
   dimensions: string | null;
   option_name: string | null;
-  created_at: string;
+  published_at: string | null;
   seller: { slug: string; name: string };
   materials: { material: { slug: string; name: string } & Sorted }[];
   variants: ({ value: string | null; stock: number } & Sorted)[];
@@ -73,7 +73,7 @@ export function toProduct(row: ProductRow): Product {
     variants: row.variants.toSorted(byOrder),
     // Without photos the page shows one grey placeholder.
     images: images.length > 0 ? images : [{ path: null, alt: row.title }],
-    createdAt: row.created_at,
+    publishedAt: row.published_at,
   });
 }
 

@@ -104,7 +104,7 @@ export const getProduct = cache(async (slug: string): Promise<Product | null> =>
  */
 export async function getProductsByCategory(categorySlug: string): Promise<Product[]> {
   const query = publishedProducts(await getPublicDb()).eq("category_slug", categorySlug);
-  return unwrap(await query.order("created_at", { ascending: false })).map(toProduct);
+  return unwrap(await query.order("published_at", { ascending: false })).map(toProduct);
 }
 
 /** One page of the seller's products, the newest first. */
@@ -115,7 +115,7 @@ export async function getProductsBySeller(
 ): Promise<Product[]> {
   const query = publishedProducts(await getPublicDb()).eq("seller.slug", sellerSlug);
   const rows = await query
-    .order("created_at", { ascending: false })
+    .order("published_at", { ascending: false })
     // Keeps the pages apart when more products have the same time.
     .order("slug")
     .range(start, start + limit - 1);
@@ -124,7 +124,9 @@ export async function getProductsBySeller(
 
 export async function getNewestProducts(limit: number): Promise<Product[]> {
   const query = publishedProducts(await getPublicDb());
-  return unwrap(await query.order("created_at", { ascending: false }).limit(limit)).map(toProduct);
+  return unwrap(await query.order("published_at", { ascending: false }).limit(limit)).map(
+    toProduct,
+  );
 }
 
 export interface ProductPage {
@@ -193,7 +195,7 @@ export async function getSimilarProducts(product: Product, limit = 4): Promise<P
   const inCategory = () =>
     publishedProducts(db)
       .eq("category_slug", product.categorySlug)
-      .order("created_at", { ascending: false })
+      .order("published_at", { ascending: false })
       .limit(limit);
   const [sameType, others] = await Promise.all([
     inCategory().eq("subcategory_slug", product.subcategorySlug).neq("slug", product.slug),

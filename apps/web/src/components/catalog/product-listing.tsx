@@ -53,7 +53,11 @@ export function ProductListing({ path, state, result, categories }: ProductListi
       {products.length > 0 ? (
         <ProductGrid products={products} />
       ) : (
-        <p className="text-ink-2">V této kategorii nic není. Zkuste výběr kategorie zrušit.</p>
+        <p className="text-ink-2">
+          {state.category
+            ? "V této kategorii nic není. Zkuste výběr kategorie zrušit."
+            : "Zatím tu nic není. První výrobky právě připravujeme."}
+        </p>
       )}
       <div className="mt-10 empty:hidden">
         <Pagination

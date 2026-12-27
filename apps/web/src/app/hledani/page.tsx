@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Chip } from "@/components/ui/chip";
 import { getCategories, searchProducts, searchSellers } from "@/lib/catalog/data";
 import { parseListing } from "@/lib/catalog/listing";
-import { SEARCH, getCategoryLinks } from "@/lib/navigation";
+import { ALL_PRODUCTS, SEARCH, getCategoryLinks } from "@/lib/navigation";
 
 export async function generateMetadata({
   searchParams,
@@ -47,8 +47,11 @@ export default async function SearchPage({ searchParams }: PageProps<typeof SEAR
           </p>
         )}
         {nothing && (
-          <ul aria-label="Kategorie" className="mt-6 flex flex-wrap gap-2.5">
-            {getCategoryLinks(categories).map(({ label, href }) => (
+          <ul aria-label="Nabídka" className="mt-6 flex flex-wrap gap-2.5">
+            {[
+              { label: "Všechny výrobky", href: ALL_PRODUCTS },
+              ...getCategoryLinks(categories),
+            ].map(({ label, href }) => (
               <li key={href}>
                 <Chip href={href}>{label}</Chip>
               </li>

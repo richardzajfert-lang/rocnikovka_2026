@@ -11,7 +11,7 @@ import {
   getNewestProducts,
   getSellers,
 } from "@/lib/catalog/data";
-import { COMING_SOON } from "@/lib/navigation";
+import { ALL_PRODUCTS, NEWS } from "@/lib/navigation";
 
 /** One row on wide screens. */
 const NEWEST_COUNT = 4;
@@ -39,7 +39,7 @@ export default async function HomePage() {
           id="kategorie-nadpis"
           title="Nakupujte podle kategorie"
           shortTitle="Kategorie"
-          link={{ label: "Všechny výrobky", href: COMING_SOON }}
+          link={{ label: "Všechny výrobky", href: ALL_PRODUCTS }}
           className="mb-5 lg:mb-9"
         />
         <CategoryTiles categories={categories} productCounts={productCounts} />
@@ -49,11 +49,11 @@ export default async function HomePage() {
         <SectionHeader
           id="vybrane-nadpis"
           title="Vybrané výrobky"
-          link={{ label: "Zobrazit novinky", href: COMING_SOON }}
+          link={{ label: "Zobrazit novinky", href: NEWS }}
           className="mb-5 lg:mb-9"
         />
         <ProductGrid products={newest} />
-        <Button href={COMING_SOON} variant="secondary" className="mt-6 w-full lg:hidden">
+        <Button href={ALL_PRODUCTS} variant="secondary" className="mt-6 w-full lg:hidden">
           Zobrazit všechny
         </Button>
       </section>

@@ -1,6 +1,6 @@
 # Úkol 007: Hledání, novinky a všechny výrobky
 
-Stav: schváleno
+Stav: hotovo
 
 ## Cíl
 

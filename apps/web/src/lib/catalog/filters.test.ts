@@ -19,14 +19,14 @@ const marek = { slug: "marek", name: "Marek" };
 const a = sampleProduct("a", {
   title: "Čelenka",
   priceCzk: 300,
-  createdAt: "2026-01-03T00:00:00Z",
+  publishedAt: "2026-01-03T00:00:00Z",
 });
 const b = sampleProduct("b", {
   title: "Cop",
   priceCzk: 500,
   materials: [drevo, stribro],
   seller: marek,
-  createdAt: "2026-01-02T00:00:00Z",
+  publishedAt: "2026-01-02T00:00:00Z",
 });
 const c = sampleProduct("c", {
   title: "Dřívko",
@@ -34,7 +34,7 @@ const c = sampleProduct("c", {
   materials: [drevo],
   seller: marek,
   subcategorySlug: "naramky",
-  createdAt: "2026-01-04T00:00:00Z",
+  publishedAt: "2026-01-04T00:00:00Z",
 });
 const all = [a, b, c];
 
