@@ -115,7 +115,7 @@ select throws_ok(
   'user cannot promote themselves to admin'
 );
 select throws_ok(
-  $$select public.review_seller('11111111-1111-1111-1111-1111111111b1', 'approved')$$,
+  $$select public.review_seller('11111111-1111-1111-1111-1111111111b1', 'approved', now())$$,
   '42501', null,
   'non-admin cannot review sellers'
 );
@@ -161,7 +161,7 @@ select is(
   'admin sees pending and approved sellers'
 );
 select lives_ok(
-  $$select public.review_seller('11111111-1111-1111-1111-1111111111b1', 'approved')$$,
+  $$select public.review_seller('11111111-1111-1111-1111-1111111111b1', 'approved', now())$$,
   'admin can approve a seller'
 );
 

@@ -256,6 +256,7 @@ export type Database = {
           rejection_reason: string | null;
           slug: string;
           status: Database["public"]["Enums"]["seller_status"];
+          submitted_at: string;
           updated_at: string;
         };
         ComputedFields: never;
@@ -278,6 +279,7 @@ export type Database = {
           rejection_reason?: string | null;
           slug: string;
           status?: Database["public"]["Enums"]["seller_status"];
+          submitted_at?: string;
           updated_at?: string;
         };
         Update: {
@@ -299,6 +301,7 @@ export type Database = {
           rejection_reason?: string | null;
           slug?: string;
           status?: Database["public"]["Enums"]["seller_status"];
+          submitted_at?: string;
           updated_at?: string;
         };
         Relationships: [
@@ -307,6 +310,49 @@ export type Database = {
             columns: ["owner_id"];
             isOneToOne: true;
             referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      seller_reviews: {
+        Row: {
+          created_at: string;
+          decision: Database["public"]["Enums"]["seller_status"];
+          id: string;
+          reason: string | null;
+          reviewed_by: string | null;
+          seller_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          decision: Database["public"]["Enums"]["seller_status"];
+          id?: string;
+          reason?: string | null;
+          reviewed_by?: string | null;
+          seller_id: string;
+        };
+        Update: {
+          created_at?: string;
+          decision?: Database["public"]["Enums"]["seller_status"];
+          id?: string;
+          reason?: string | null;
+          reviewed_by?: string | null;
+          seller_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "seller_reviews_reviewed_by_fkey";
+            columns: ["reviewed_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "seller_reviews_seller_id_fkey";
+            columns: ["seller_id"];
+            isOneToOne: false;
+            referencedRelation: "seller_profiles";
             referencedColumns: ["id"];
           },
         ];
@@ -365,6 +411,7 @@ export type Database = {
           p_reason?: string;
           p_seller_id: string;
           p_status: Database["public"]["Enums"]["seller_status"];
+          p_updated_at: string;
         };
         Returns: undefined;
       };

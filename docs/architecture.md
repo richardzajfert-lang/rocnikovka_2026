@@ -66,9 +66,12 @@ v [zadání 002](tasks/002-databaze-katalog.md).
 2. Přihlášený uživatel odešle žádost: vznikne `seller_profiles` se stavem `pending`. Povinné údaje
    vynucuje databáze. Poštovní adresu, IČO a kontaktní e-mail vidí jen majitel a admin (funkce
    `get_seller_private_details`).
-3. Admin žádost schválí nebo zamítne funkcí `public.review_seller(...)`. Při schválení se
-   uživateli nastaví role `seller`. Zamítnutý prodejce údaje opraví a žádost pošle znovu funkcí
-   `public.resubmit_seller_application()`.
+3. Admin žádost schválí nebo zamítne funkcí `public.review_seller(...)`. Zamítnutí vyžaduje důvod.
+   Funkce dostane i `updated_at`, které admin viděl, a když se žádost mezitím změnila, skončí
+   chybou (HTTP 409). Každé rozhodnutí se uloží do `seller_reviews`, historii čte jen admin.
+   Při schválení se uživateli nastaví role `seller`. Zamítnutý prodejce údaje opraví a žádost pošle
+   znovu funkcí `public.resubmit_seller_application()`, čas odeslání je v `submitted_at`.
+   Zamítnutím schváleného prodejce se jeho obchod pozastaví: zmizí z webu i s výrobky.
 4. Schválený prodejce vytváří produkty a nahrává fotky do bucketu `media` do složky
    `<id uživatele>/`.
 5. Veřejnost vidí jen schválené prodejce a zveřejněné produkty (to vynucuje RLS v databázi).
@@ -81,7 +84,7 @@ v [zadání 002](tasks/002-databaze-katalog.md).
 | Přihlášený uživatel | vlastní profil a vlastní žádost prodejce               | vlastní jméno, jednu žádost prodejce        |
 | Prodejce (pending)  | vlastní profil prodejce                                | úprava vlastního profilu, nahrání loga      |
 | Prodejce (approved) | totéž + vlastní nezveřejněné produkty                  | produkty a fotky ve vlastním obchodě        |
-| Admin               | všichni prodejci                                       | schvalování a zamítání přes `review_seller` |
+| Admin               | všichni prodejci a historie rozhodnutí                 | schvalování a zamítání přes `review_seller` |
 
 Pravidla jsou v `supabase/migrations/` a testovaná v `supabase/tests/database/`.
 

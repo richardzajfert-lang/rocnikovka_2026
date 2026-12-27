@@ -88,15 +88,15 @@ update public.profiles set role = 'admin'
 where id = (select id from auth.users where email = 'admin@example.test');
 ```
 
-Potom schvalte obchod podle jeho adresy. Pro zamítnutí použijte `'rejected'` a jako třetí hodnotu
-důvod, například `'Doplňte prosím popis.'`.
+Potom schvalte obchod podle jeho adresy. Pro zamítnutí použijte `'rejected'` a jako čtvrtou hodnotu
+důvod, například `'Doplňte prosím popis.'`. Třetí hodnota je čas poslední změny žádosti.
 
 ```sql
 begin;
 select set_config('request.jwt.claims', json_build_object('sub',
   (select id from auth.users where email = 'admin@example.test'))::text, true);
-select public.review_seller(
-  (select id from public.seller_profiles where slug = 'moje-dilna'), 'approved', null);
+select public.review_seller(id, 'approved', updated_at, null)
+from public.seller_profiles where slug = 'moje-dilna';
 commit;
 ```
 

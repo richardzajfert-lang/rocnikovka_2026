@@ -214,7 +214,7 @@ select is(
   '25596641', 'an admin reads the private details'
 );
 select lives_ok(
-  $$select public.review_seller('11111111-1111-1111-1111-1111111111a1', 'approved')$$,
+  $$select public.review_seller('11111111-1111-1111-1111-1111111111a1', 'approved', now())$$,
   'an admin can approve the repeated application'
 );
 reset role;

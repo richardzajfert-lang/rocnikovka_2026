@@ -332,7 +332,7 @@ select is(
   (select contact_email from public.get_seller_private_details('11111111-1111-1111-1111-1111111111a2')),
   'two@example.test', 'an admin reads contact e-mails'
 );
-select public.review_seller('11111111-1111-1111-1111-1111111111b1', 'approved');
+select public.review_seller('11111111-1111-1111-1111-1111111111b1', 'approved', now());
 select isnt(
   (select approved_at from public.seller_profiles
    where id = '11111111-1111-1111-1111-1111111111b1'),
