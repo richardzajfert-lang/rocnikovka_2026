@@ -12,6 +12,7 @@ export const SIGN_IN = "/prihlaseni";
 export const SIGN_UP = "/registrace";
 export const FORGOTTEN_PASSWORD = "/zapomenute-heslo";
 export const NEW_PASSWORD = "/nove-heslo";
+export const SEARCH = "/hledani";
 export const SELLERS = "/prodejci";
 export const ACCOUNT = "/ucet";
 export const BECOME_SELLER = "/stat-se-prodejcem";

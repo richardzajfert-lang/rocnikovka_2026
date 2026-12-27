@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { CustomOrderBanner } from "@/components/catalog/custom-order-banner";
 import { SellerImage } from "@/components/seller/seller-image";
+import { FoundSeller } from "@/components/catalog/found-seller";
 import { ProductCard } from "@/components/catalog/product-card";
 import { SellerCard } from "@/components/home/seller-card";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
@@ -307,6 +308,13 @@ export function ComponentsShowcase() {
             </State>
             <State name="V oblíbených">
               <ProductCard product={product} favorite />
+            </State>
+          </div>
+        )}
+        {seller && (
+          <div className="mt-8 max-w-100">
+            <State name="Prodejce ve výsledcích hledání">
+              <FoundSeller seller={seller} />
             </State>
           </div>
         )}

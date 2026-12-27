@@ -1,19 +1,26 @@
 "use client";
 
-import { SORT_LABELS, type SortKey } from "@/lib/catalog/filters";
 import { cn } from "@/lib/cn";
 import { Icon } from "./icon";
 
-interface SortSelectProps {
-  value: SortKey;
-  onChange: (value: SortKey) => void;
+interface SortSelectProps<Key extends string> {
+  /** Names of the offered orders by their keys. */
+  labels: Partial<Record<Key, string>>;
+  value: Key;
+  onChange: (value: Key) => void;
   /** Shows only "Řazení" on the button, for small screens. */
   compact?: boolean;
   className?: string;
 }
 
 /** Native select, so that phones show their own picker. */
-export function SortSelect({ value, onChange, compact = false, className }: SortSelectProps) {
+export function SortSelect<Key extends string>({
+  labels,
+  value,
+  onChange,
+  compact = false,
+  className,
+}: SortSelectProps<Key>) {
   return (
     <label
       className={cn(
@@ -33,8 +40,8 @@ export function SortSelect({ value, onChange, compact = false, className }: Sort
       <select
         value={value}
         onChange={(event) => {
-          const next = Object.keys(SORT_LABELS).find((key) => key === event.target.value);
-          if (next) onChange(next as SortKey);
+          const next = Object.keys(labels).find((key) => key === event.target.value);
+          if (next) onChange(next as Key);
         }}
         className={cn(
           "cursor-pointer appearance-none bg-transparent outline-none",
@@ -43,7 +50,7 @@ export function SortSelect({ value, onChange, compact = false, className }: Sort
             : "min-h-10 min-w-0 grow self-stretch pr-12 pl-1 field-sizing-content",
         )}
       >
-        {Object.entries(SORT_LABELS).map(([key, label]) => (
+        {Object.entries<string | undefined>(labels).map(([key, label]) => (
           <option key={key} value={key}>
             {label}
           </option>

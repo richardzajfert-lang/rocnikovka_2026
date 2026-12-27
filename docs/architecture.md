@@ -14,25 +14,26 @@ packages/shared (Zod schémata, limity obrázků)
 Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipaměti
 ([ADR 0003](adr/0003-cteni-bez-mezipameti.md)).
 
-| Cesta                                      | Obsah                                                             |
-| ------------------------------------------ | ----------------------------------------------------------------- |
-| `/`                                        | Homepage                                                          |
-| `/kategorie/[slug]`                        | Výpis kategorie s filtry, řazením a stránkováním (stav je v URL)  |
-| `/produkt/[slug]`                          | Detail produktu                                                   |
-| `/prodejci`                                | Prodejci se zveřejněným výrobkem podle abecedy                    |
-| `/prodejce/[slug]`                         | Profil schváleného prodejce a jeho výrobky                        |
-| `/registrace`, `/prihlaseni`               | Vytvoření účtu a přihlášení                                       |
-| `/zapomenute-heslo`, `/nove-heslo`         | Obnova hesla                                                      |
-| `/overeni`                                 | Cíl odkazů z e-mailů                                              |
-| `/ucet`                                    | Účet přihlášeného, změna hesla, odhlášení                         |
-| `/stat-se-prodejcem`                       | Postup a žádost prodejce                                          |
-| `/ucet/obchod`                             | Logo, fotka dílny a údaje obchodu, opětovné podání žádosti        |
-| `/ucet/vyrobky`                            | Vlastní výrobky schváleného prodejce                              |
-| `/ucet/vyrobky/novy`, `/ucet/vyrobky/[id]` | Přidání výrobku; jeho úprava, fotky, zveřejnění, skrytí a smazání |
-| `/admin/prodejci`                          | Žádosti prodejců podle stavu (jen admin)                          |
-| `/admin/prodejci/[id]`                     | Údaje prodejce, rozhodnutí a jejich historie (jen admin)          |
-| `/pripravujeme`                            | Cíl všeho, co je zatím jen vizuální (košík, oblíbené, podmínky)   |
-| `/styleguide`                              | Přehled tokenů a komponent se stavy                               |
+| Cesta                                      | Obsah                                                                          |
+| ------------------------------------------ | ------------------------------------------------------------------------------ |
+| `/`                                        | Homepage                                                                       |
+| `/kategorie/[slug]`                        | Výpis kategorie s filtry, řazením a stránkováním (stav je v URL)               |
+| `/produkt/[slug]`                          | Detail produktu                                                                |
+| `/hledani`                                 | Výsledky hledání: prodejci a výrobky (dotaz, kategorie, řazení a strana v URL) |
+| `/prodejci`                                | Prodejci se zveřejněným výrobkem podle abecedy                                 |
+| `/prodejce/[slug]`                         | Profil schváleného prodejce a jeho výrobky                                     |
+| `/registrace`, `/prihlaseni`               | Vytvoření účtu a přihlášení                                                    |
+| `/zapomenute-heslo`, `/nove-heslo`         | Obnova hesla                                                                   |
+| `/overeni`                                 | Cíl odkazů z e-mailů                                                           |
+| `/ucet`                                    | Účet přihlášeného, změna hesla, odhlášení                                      |
+| `/stat-se-prodejcem`                       | Postup a žádost prodejce                                                       |
+| `/ucet/obchod`                             | Logo, fotka dílny a údaje obchodu, opětovné podání žádosti                     |
+| `/ucet/vyrobky`                            | Vlastní výrobky schváleného prodejce                                           |
+| `/ucet/vyrobky/novy`, `/ucet/vyrobky/[id]` | Přidání výrobku; jeho úprava, fotky, zveřejnění, skrytí a smazání              |
+| `/admin/prodejci`                          | Žádosti prodejců podle stavu (jen admin)                                       |
+| `/admin/prodejci/[id]`                     | Údaje prodejce, rozhodnutí a jejich historie (jen admin)                       |
+| `/pripravujeme`                            | Cíl všeho, co je zatím jen vizuální (košík, oblíbené, podmínky)                |
+| `/styleguide`                              | Přehled tokenů a komponent se stavy                                            |
 
 - `src/app/globals.css`: jediné místo s hodnotami barev, zaoblení, velikostí a rozměrů.
 - `src/components/`: `ui` (základní prvky), `layout`, `catalog`, `product`, `home`.
@@ -49,7 +50,8 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
   sama volá `requireAdmin`; kdo není admin, dostane 404. Konečné slovo má databáze.
 - Sdílené typy katalogu a formátování cen jsou v `packages/shared`.
 
-Filtry platí už v HTML ze serveru, další změny filtruje prohlížeč nad všemi výrobky kategorie. API
+Výsledky hledání vybírá, řadí a stránkuje databáze ([ADR 0006](adr/0006-hledani-v-databazi.md)).
+Ve výpisu kategorie platí filtry už v HTML ze serveru, další změny filtruje prohlížeč nad všemi výrobky kategorie. API
 vrací nejvýš 1000 řádků, takže před tímto počtem musí filtrování přejít do databázového dotazu.
 Fotky smí být jen z bucketu `media` na adrese `NEXT_PUBLIC_SUPABASE_URL` (viz `next.config.ts`).
 
