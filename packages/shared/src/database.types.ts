@@ -258,6 +258,7 @@ export type Database = {
           status: Database["public"]["Enums"]["seller_status"];
           submitted_at: string;
           updated_at: string;
+          workshop_path: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -281,6 +282,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["seller_status"];
           submitted_at?: string;
           updated_at?: string;
+          workshop_path?: string | null;
         };
         Update: {
           address_city?: string | null;
@@ -303,6 +305,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["seller_status"];
           submitted_at?: string;
           updated_at?: string;
+          workshop_path?: string | null;
         };
         Relationships: [
           {

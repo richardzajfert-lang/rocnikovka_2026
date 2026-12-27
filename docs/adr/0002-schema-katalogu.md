@@ -21,7 +21,7 @@ sloužit i objednávkám a mobilní aplikaci. Zadání: `docs/tasks/002-databaze
 - **Koncept smí být neúplný.** Cenu, podkategorii a rozměry u zveřejněného výrobku vynucuje CHECK.
 - **Kontaktní e-mail prodejce není veřejný.** Sloupec nemá právo čtení, majitel a admin ho čtou
   funkcí `get_seller_private_details` (původně `get_seller_contact_email`, změnilo zadání 003).
-- **Fotky a logo musí ležet ve složce prodejce**, kontroluje to databáze.
+- **Fotky výrobků, logo a fotka dílny musí ležet ve složce prodejce**, kontroluje to databáze.
 
 ## Důsledky
 
