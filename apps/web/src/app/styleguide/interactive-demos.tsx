@@ -9,7 +9,13 @@ import { Pagination } from "@/components/catalog/pagination";
 import { Chip, ChipRadioGroup } from "@/components/ui/chip";
 import { PriceRange } from "@/components/ui/price-range";
 import { SortSelect } from "@/components/ui/sort-select";
-import { DEFAULT_SORT, EMPTY_FILTERS, toggle, type CatalogFilters } from "@/lib/catalog/filters";
+import {
+  DEFAULT_SORT,
+  EMPTY_FILTERS,
+  SORT_LABELS,
+  toggle,
+  type CatalogFilters,
+} from "@/lib/catalog/filters";
 import { getFilterOptions } from "@/lib/catalog/filter-options";
 import { SAMPLE_PRODUCTS } from "@/lib/catalog/samples";
 
@@ -29,8 +35,8 @@ export function SortSelectDemo() {
   const [sort, setSort] = useState(DEFAULT_SORT);
   return (
     <div className="flex flex-wrap gap-4">
-      <SortSelect value={sort} onChange={setSort} />
-      <SortSelect compact value={sort} onChange={setSort} className="w-44" />
+      <SortSelect labels={SORT_LABELS} value={sort} onChange={setSort} />
+      <SortSelect labels={SORT_LABELS} compact value={sort} onChange={setSort} className="w-44" />
     </div>
   );
 }

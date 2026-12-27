@@ -8,6 +8,7 @@ import { getFilterOptions } from "@/lib/catalog/filter-options";
 import {
   EMPTY_FILTERS,
   PAGE_SIZE,
+  SORT_LABELS,
   filterProducts,
   paginate,
   sortProducts,
@@ -79,13 +80,24 @@ export function CategoryCatalog({ category, products }: CategoryCatalogProps) {
               filters={filters}
               onApply={(next) => setFilters(() => next)}
             />
-            <SortSelect compact value={sort} onChange={setSort} className="min-h-11.5" />
+            <SortSelect
+              labels={SORT_LABELS}
+              compact
+              value={sort}
+              onChange={setSort}
+              className="min-h-11.5"
+            />
           </div>
           <div className="mb-5 flex items-start justify-between gap-6 max-lg:mt-3.5">
             <div className="lg:pt-1">
               <ActiveFilters options={options} filters={filters} onChange={setFilters} />
             </div>
-            <SortSelect value={sort} onChange={setSort} className="shrink-0 max-lg:hidden" />
+            <SortSelect
+              labels={SORT_LABELS}
+              value={sort}
+              onChange={setSort}
+              className="shrink-0 max-lg:hidden"
+            />
           </div>
           <p role="status" className="sr-only">
             {formatProductCount(total)}
