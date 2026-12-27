@@ -1,4 +1,4 @@
-import { isSuspended, type SellerStatus } from "@marketplace/shared";
+import { isSuspended, joinDetails, type SellerStatus } from "@marketplace/shared";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ReviewForm } from "@/components/admin/review-form";
@@ -9,7 +9,6 @@ import { getSellerReviews } from "@/lib/admin/data";
 import { sellerListPath, sellerReviewPath } from "@/lib/admin/seller-list";
 import { requireAdmin } from "@/lib/auth/user";
 import { formatDateTime } from "@/lib/format-date";
-import { joinDetails } from "@/lib/join-details";
 import { getSellerForReview } from "@/lib/seller/data";
 import { isUuid } from "@/lib/uuid";
 

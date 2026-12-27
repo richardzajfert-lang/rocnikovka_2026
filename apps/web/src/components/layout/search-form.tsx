@@ -1,10 +1,10 @@
 "use client";
 
+import { MAX_QUERY_LENGTH } from "@marketplace/shared";
 import Form from "next/form";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
-import { MAX_QUERY_LENGTH } from "@/lib/catalog/listing";
 import { SEARCH } from "@/lib/navigation";
 
 /** Search in the header. Without JavaScript it is an ordinary form. */

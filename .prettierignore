@@ -7,3 +7,4 @@ coverage
 pnpm-lock.yaml
 supabase/.temp
 supabase/.branches
+expo-env.d.ts

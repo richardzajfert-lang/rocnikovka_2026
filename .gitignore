@@ -5,6 +5,7 @@ node_modules/
 .next/
 .turbo/
 .expo/
+expo-env.d.ts
 dist/
 coverage/
 *.tsbuildinfo

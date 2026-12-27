@@ -1,11 +1,10 @@
-import { formatPrice } from "@marketplace/shared";
+import { formatPrice, joinDetails } from "@marketplace/shared";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TextLink } from "@/components/auth/text-link";
 import { Pagination } from "@/components/catalog/pagination";
 import { Button } from "@/components/ui/button";
 import { Image } from "@/components/ui/image";
-import { joinDetails } from "@/lib/join-details";
 import { ACCOUNT, NEW_PRODUCT, OWN_PRODUCTS, ownProductPath } from "@/lib/navigation";
 import { parsePage } from "@/lib/page-number";
 import {

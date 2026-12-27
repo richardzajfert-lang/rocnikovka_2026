@@ -1,7 +1,12 @@
-import { formatPriceRange } from "@marketplace/shared";
+import {
+  EMPTY_FILTERS,
+  formatPriceRange,
+  type CatalogFilters,
+  type FilterOptions,
+  type Option,
+  type UpdateFilters,
+} from "@marketplace/shared";
 import { Chip } from "@/components/ui/chip";
-import type { FilterOptions, Option } from "@/lib/catalog/filter-options";
-import { EMPTY_FILTERS, type CatalogFilters, type UpdateFilters } from "@/lib/catalog/filters";
 
 interface ActiveFiltersProps {
   options: FilterOptions;

@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "ByHand",
+    "slug": "byhand",
+    "scheme": "byhand",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": false },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": ["expo-router", "expo-font", "expo-image", "expo-splash-screen", "expo-status-bar"]
+  }
+}

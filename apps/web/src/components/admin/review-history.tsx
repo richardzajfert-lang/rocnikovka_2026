@@ -1,7 +1,7 @@
+import { joinDetails } from "@marketplace/shared";
 import type { SellerReviewRecord } from "@/lib/admin/data";
 import { getDecisionLabel } from "@/lib/admin/decision-label";
 import { formatDateTime } from "@/lib/format-date";
-import { joinDetails } from "@/lib/join-details";
 
 interface ReviewHistoryProps {
   /** From the newest. */

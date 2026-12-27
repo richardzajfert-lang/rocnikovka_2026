@@ -6,7 +6,7 @@ apps/web (Next.js)  ──┐
 apps/mobile (Expo)  ──┘        │
         ▲                      └─ Auth (registrace a přihlášení)
         │
-packages/shared (Zod schémata, limity obrázků)
+packages/shared (Zod schémata, dotazy na katalog, limity obrázků)
 ```
 
 ## Webová aplikace (`apps/web`)
@@ -39,9 +39,8 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
 
 - `src/app/globals.css`: jediné místo s hodnotami barev, zaoblení, velikostí a rozměrů.
 - `src/components/`: `ui` (základní prvky), `layout`, `catalog`, `product`, `home`.
-- `src/lib/catalog/data.ts`: jediný modul, který čte katalog. `rows.ts` převádí řádky databáze na
-  sdílené typy a ověřuje je.
-- `src/lib/catalog/samples.ts`: vymyšlená data jen pro `/styleguide` a testy.
+- `src/lib/catalog/data.ts`: jediný modul, přes který stránky čtou katalog. Dotazy jsou společné
+  s mobilní aplikací, viz níže.
 - `src/lib/auth/`: přihlášení ([ADR 0004](adr/0004-prihlaseni.md)). `src/proxy.ts` obnovuje končící
   přihlášení.
 - `src/lib/media/`: zpracování fotky v prohlížeči a její nahrání přímo do úložiště
@@ -50,12 +49,35 @@ Veřejné stránky čtou katalog ze Supabase při každém načtení, bez mezipa
 - `src/lib/product/`: správa vlastních výrobků. Stránky i akce volají `requireApprovedSeller`.
 - `src/lib/admin/`: seznam prodejců, rozhodnutí a jejich historie. Každá stránka i akce administrace
   sama volá `requireAdmin`; kdo není admin, dostane 404. Konečné slovo má databáze.
-- Sdílené typy katalogu a formátování cen jsou v `packages/shared`.
 
 Výsledky hledání a všechny výrobky vybírá, řadí a stránkuje databáze ([ADR 0006](adr/0006-hledani-v-databazi.md)).
 Ve výpisu kategorie platí filtry už v HTML ze serveru, další změny filtruje prohlížeč nad všemi výrobky kategorie. API
 vrací nejvýš 1000 řádků, takže před tímto počtem musí filtrování přejít do databázového dotazu.
 Fotky smí být jen z bucketu `media` na adrese `NEXT_PUBLIC_SUPABASE_URL` (viz `next.config.ts`).
+
+## Mobilní aplikace (`apps/mobile`)
+
+Aplikace v Expu pro prohlížení nabídky bez přihlášení ([ADR 0007](adr/0007-mobilni-aplikace.md),
+spuštění v [mobile-setup.md](mobile-setup.md)). Vzniká po částech podle
+[zadání 008](tasks/008-mobilni-aplikace.md).
+
+| Obrazovka                   | Obsah                                                |
+| --------------------------- | ---------------------------------------------------- |
+| Domů                        | nejnovější výrobky                                   |
+| Kategorie, Hledat, Prodejci | zatím jen text, že se připravují                     |
+| `/pripravujeme`             | cíl všeho, co je zatím jen vizuální (srdíčka, košík) |
+
+- `src/app/`: obrazovky, cesta souboru je adresa obrazovky (Expo Router).
+- `src/theme/tokens.ts`: jediné místo s hodnotami barev, zaoblení a velikostí.
+- `src/lib/use-load.ts`: načtení dat při otevření obrazovky, obnovení a chyba.
+- `src/lib/supabase.ts`: klient databáze pro nepřihlášeného a adresy fotek.
+
+## Společný katalog (`packages/shared/src/catalog`)
+
+- `queries.ts`: všechny dotazy na veřejný katalog (`@marketplace/shared/catalog-queries`).
+- `rows.ts`: převod řádků databáze na sdílené typy a jejich ověření.
+- `filters.ts`, `filter-options.ts`, `listing.ts`: filtry, řazení a stav výpisů.
+- `samples.ts`: vymyšlená data jen pro `/styleguide` a testy.
 
 ## Katalog v databázi
 
@@ -108,4 +130,4 @@ Pravidla jsou v `supabase/migrations/` a testovaná v `supabase/tests/database/`
 ## Dále (mimo prototyp)
 
 Platby a provize (Stripe Connect), košík a objednávky, moderace obsahu (nahlášení, blokace),
-mobilní aplikace, e-mailová oznámení o schválení.
+vydání mobilní aplikace v obchodech, e-mailová oznámení o schválení.

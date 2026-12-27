@@ -12,8 +12,9 @@ file in English. User-facing UI text is Czech unless told otherwise.
 
 - Monorepo: pnpm workspaces + Turborepo, TypeScript (strict) everywhere
 - `apps/web`: Next.js (App Router) + Tailwind
-- `apps/mobile`: React Native + Expo (added after the web prototype)
-- `packages/shared`: Zod schemas, constants and helpers used by web and mobile
+- `apps/mobile`: React Native + Expo SDK 58 (Expo Router), browsing without sign-in, tried in Expo Go
+  on an iPhone (ADR 0007, `docs/mobile-setup.md`)
+- `packages/shared`: Zod schemas, constants, catalog queries and helpers used by web and mobile
 - `supabase/`: Postgres schema (migrations), RLS policies, pgTAP tests. Backend = Supabase
   (Auth, Postgres, Storage)
 - Tests: Vitest (unit), Playwright (web e2e, later), Maestro (mobile e2e, later), pgTAP (database)
@@ -25,6 +26,7 @@ file in English. User-facing UI text is Czech unless told otherwise.
 pnpm check          # format:check + lint + typecheck + test  (run before every commit)
 pnpm format         # prettier --write .
 pnpm lint | typecheck | test | build
+pnpm mobile         # start the mobile app for Expo Go (needs apps/mobile/.env.local)
 pnpm db:start       # start local Supabase (Docker must be running)
 pnpm db:test        # pgTAP tests in supabase/tests/database
 pnpm db:reset       # recreate the local database from migrations and supabase/seed.sql
@@ -87,7 +89,8 @@ pnpm db:types       # regenerate packages/shared/src/database.types.ts (after ev
 ## Data access (web)
 
 - Pages read the catalog only through `apps/web/src/lib/catalog/data.ts`, straight from the
-  database on every request. Do not add caching without asking (ADR 0003)
+  database on every request. The queries are in `packages/shared/src/catalog/queries.ts`, shared with
+  the mobile app. Do not add caching without asking (ADR 0003)
 - `getPublicDb` reads as an anonymous visitor (catalog), `getUserDb` as the signed-in user
   (account). Pages behind sign-in call `requireUser` themselves; `src/proxy.ts` only renews the
   session (ADR 0004)
@@ -98,6 +101,16 @@ pnpm db:types       # regenerate packages/shared/src/database.types.ts (after ev
 - Seller lists show only sellers with a published product; the profile `/prodejce/[slug]` works for
   every approved seller. Sort Czech names in the server code, the database sorts the English way
 - `cacheComponents` stays off, otherwise unknown products answer 200 instead of 404
+
+## Mobile app
+
+- Only native libraries that Expo Go contains. Versions come from the Expo SDK: add packages with
+  `pnpm exec expo install` in `apps/mobile`, check them with `pnpm exec expo install --check`
+- Screens load data by `useLoad` each time they open, nothing is cached. Every screen has a loading,
+  empty and error state
+- Design tokens are in `apps/mobile/src/theme/tokens.ts` and must match `globals.css` (tested). Text
+  goes through `AppText`; font weights are separate files, never use `fontWeight`
+- `EXPO_PUBLIC_*` values are readable by anyone who has the app: only the public key
 
 ## Style
 
@@ -113,4 +126,4 @@ pnpm db:types       # regenerate packages/shared/src/database.types.ts (after ev
 - Fonts: Playfair Display (headings), Source Sans 3 (text), Playfair Display (logo, "ByHand"); always load with the `latin-ext` subset.
 - Palette is strictly black/white/grey so product photos stand out. Do not add accent colors without asking.
 - Mockups are the target at 1440 px and 390 px; pages must be fluid in between. If a mockup and the design system disagree, ask.
-- Every new UI component gets an entry on `/styleguide`.
+- Every new UI component of the web gets an entry on `/styleguide`.

@@ -1,10 +1,9 @@
-import type { CatalogSeller } from "@marketplace/shared";
+import { joinDetails, type CatalogSeller } from "@marketplace/shared";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { BlackBlock } from "@/components/ui/black-block";
 import { Button } from "@/components/ui/button";
 import { Image } from "@/components/ui/image";
 import { SectionHeader } from "@/components/ui/section-header";
-import { joinDetails } from "@/lib/join-details";
 import { SELLERS, sellerPath } from "@/lib/navigation";
 import { SellerCard } from "./seller-card";
 

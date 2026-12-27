@@ -9,8 +9,8 @@ prodejců, profily, nahrávání fotek produktů a veřejné procházení.
 | Složka            | Obsah                                                         |
 | ----------------- | ------------------------------------------------------------- |
 | `apps/web`        | Web (Next.js), vznikne podle `docs/local-setup.md`            |
-| `apps/mobile`     | Aplikace pro Android a iPhone (Expo), další krok              |
-| `packages/shared` | Sdílená schémata a konstanty (Zod, limity obrázků)            |
+| `apps/mobile`     | Aplikace pro iPhone a Android (Expo), `docs/mobile-setup.md`  |
+| `packages/shared` | Sdílená schémata, konstanty a dotazy na katalog               |
 | `supabase/`       | Databázové migrace, pravidla přístupu (RLS), databázové testy |
 | `docs/`           | Dokumentace a rozhodnutí o architektuře                       |
 | `.github/`        | CI, Dependabot, šablona pull requestu, CODEOWNERS             |

@@ -1,4 +1,5 @@
-import type { PriceRange, Product } from "@marketplace/shared";
+import type { PriceRange } from "../price";
+import type { Product } from "./schemas";
 
 export const PRICE_STEP = 10;
 

@@ -1,4 +1,4 @@
-import { formatPrice } from "@marketplace/shared";
+import { formatPrice, joinDetails } from "@marketplace/shared";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,7 +12,6 @@ import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeader } from "@/components/ui/section-header";
 import { getCategory, getProduct, getSeller, getSimilarProducts } from "@/lib/catalog/data";
-import { joinDetails } from "@/lib/join-details";
 import { categoryPath, sellerPath } from "@/lib/navigation";
 
 export async function generateMetadata({

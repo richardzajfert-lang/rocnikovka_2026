@@ -1,8 +1,12 @@
-import type { Category } from "@marketplace/shared";
+import {
+  SEARCH_SORT_LABELS,
+  SORT_LABELS,
+  type Category,
+  type ListingState,
+} from "@marketplace/shared";
 import { Chip } from "@/components/ui/chip";
 import type { ProductPage } from "@/lib/catalog/data";
-import { SORT_LABELS } from "@/lib/catalog/filters";
-import { SEARCH_SORT_LABELS, listingPath, type ListingState } from "@/lib/catalog/listing";
+import { listingPath } from "@/lib/catalog/listing";
 import { ListingSortSelect } from "./listing-sort-select";
 import { Pagination } from "./pagination";
 import { ProductGrid } from "./product-grid";

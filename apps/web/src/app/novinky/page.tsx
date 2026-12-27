@@ -1,10 +1,10 @@
+import { paginate } from "@marketplace/shared";
 import type { Metadata } from "next";
 import { Pagination } from "@/components/catalog/pagination";
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { TextLink } from "@/components/auth/text-link";
 import { getNewestProducts } from "@/lib/catalog/data";
-import { paginate } from "@/lib/catalog/filters";
 import { ALL_PRODUCTS, NEWS, newsPath } from "@/lib/navigation";
 import { parsePage } from "@/lib/page-number";
 
