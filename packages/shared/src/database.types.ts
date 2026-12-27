@@ -154,6 +154,7 @@ export type Database = {
           is_published: boolean;
           option_name: string | null;
           price_czk: number | null;
+          published_at: string | null;
           seller_id: string;
           slug: string;
           subcategory_slug: string | null;
@@ -170,6 +171,7 @@ export type Database = {
           is_published?: boolean;
           option_name?: string | null;
           price_czk?: number | null;
+          published_at?: string | null;
           seller_id: string;
           slug: string;
           subcategory_slug?: string | null;
@@ -185,6 +187,7 @@ export type Database = {
           is_published?: boolean;
           option_name?: string | null;
           price_czk?: number | null;
+          published_at?: string | null;
           seller_id?: string;
           slug?: string;
           subcategory_slug?: string | null;
@@ -396,6 +399,7 @@ export type Database = {
     };
     Functions: {
       current_user_can_upload: { Args: Record<PropertyKey, never>; Returns: boolean };
+      get_search_words: { Args: { p_query: string }; Returns: string[] };
       get_seller_private_details: {
         Args: { p_seller_id: string };
         Returns: {
@@ -407,6 +411,8 @@ export type Database = {
         }[];
       };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      match_search_word: { Args: { p_text: string; p_word: string }; Returns: number };
+      normalize_search_text: { Args: { p_text: string }; Returns: string };
       owns_approved_seller: { Args: { p_seller_id: string }; Returns: boolean };
       resubmit_seller_application: { Args: Record<PropertyKey, never>; Returns: undefined };
       review_seller: {
@@ -433,6 +439,22 @@ export type Database = {
         };
         Returns: string;
       };
+      search_products: {
+        Args: {
+          p_category?: string;
+          p_page?: number;
+          p_page_size?: number;
+          p_query?: string;
+          p_sort?: string;
+        };
+        Returns: {
+          categories: string[];
+          page: number;
+          slugs: string[];
+          total: number;
+        }[];
+      };
+      search_sellers: { Args: { p_limit?: number; p_query: string }; Returns: string[] };
       set_product_published: {
         Args: { p_product_id: string; p_published: boolean };
         Returns: undefined;
