@@ -1,5 +1,5 @@
 import { isAuthRetryableFetchError, type User } from "@supabase/supabase-js";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { getUserDb } from "@/lib/supabase/user";
 import { signInPath } from "./return-path";
@@ -16,6 +16,21 @@ export const getUser = cache(async (): Promise<User | null> => {
 /** For pages behind sign-in. `path` is the page to return to. */
 export async function requireUser(path: string): Promise<User> {
   return (await getUser()) ?? redirect(signInPath(path));
+}
+
+/** Role read from the database on every request, so a removed admin loses access at once. */
+export const isAdmin = cache(async (userId: string): Promise<boolean> => {
+  const db = await getUserDb();
+  const { data, error } = await db.from("profiles").select("role").eq("id", userId).maybeSingle();
+  if (error) throw new Error(`Role not loaded: ${error.code}`);
+  return data?.role === "admin";
+});
+
+/** For admin pages and actions. Other signed-in users get the same page as for a wrong address. */
+export async function requireAdmin(path: string): Promise<User> {
+  const user = await requireUser(path);
+  if (!(await isAdmin(user.id))) notFound();
+  return user;
 }
 
 /** For the header, which is on every page and must not fail. Never use it to protect data. */

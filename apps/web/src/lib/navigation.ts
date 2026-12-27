@@ -15,6 +15,7 @@ export const NEW_PASSWORD = "/nove-heslo";
 export const ACCOUNT = "/ucet";
 export const BECOME_SELLER = "/stat-se-prodejcem";
 export const SHOP_DETAILS = "/ucet/obchod";
+export const ADMIN_SELLERS = "/admin/prodejci";
 
 export function categoryPath(slug: string): string {
   return `/kategorie/${slug}`;

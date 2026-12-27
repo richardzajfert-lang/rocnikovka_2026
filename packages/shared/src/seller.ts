@@ -93,3 +93,22 @@ export type SellerDetails = z.infer<typeof sellerDetailsSchema>;
 /** Data a seller submits when applying for an account. */
 export const sellerApplicationSchema = sellerDetailsSchema.extend({ slug: sellerSlugSchema });
 export type SellerApplication = z.infer<typeof sellerApplicationSchema>;
+
+/** Decision of an admin. Rejecting an approved seller suspends the shop. */
+export const sellerReviewSchema = z.discriminatedUnion("decision", [
+  z.object({ decision: z.literal("approved") }),
+  z.object({
+    decision: z.literal("rejected"),
+    reason: z
+      .string()
+      // Browsers send line breaks as two characters, which would count twice.
+      .transform((value) => value.replace(/\r\n/g, "\n"))
+      .pipe(requiredText(1000, "Napište důvod")),
+  }),
+]);
+export type SellerReview = z.infer<typeof sellerReviewSchema>;
+
+/** A rejected seller who was approved before has a suspended shop. */
+export function isSuspended(seller: { status: SellerStatus; approvedAt: string | null }): boolean {
+  return seller.status === "rejected" && seller.approvedAt !== null;
+}

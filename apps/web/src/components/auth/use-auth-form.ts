@@ -18,7 +18,9 @@ export function useAuthForm<Field extends string>(
   // the user would have to type the password again because of a typo in the e-mail.
   function onSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    // The pressed button is included, so one form can offer more actions.
+    const { submitter } = event.nativeEvent;
+    const data = new FormData(event.currentTarget, submitter);
     startTransition(() => action(data));
   }
 

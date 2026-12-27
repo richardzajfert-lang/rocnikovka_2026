@@ -1,6 +1,6 @@
 # Úkol 004: Administrace žádostí prodejců
 
-Stav: schváleno
+Stav: hotovo
 
 ## Cíl
 

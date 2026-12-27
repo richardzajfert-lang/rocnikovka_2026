@@ -5,18 +5,22 @@ interface PaginationProps {
   page: number;
   pageCount: number;
   getHref: (page: number) => string;
-  onSelect: (page: number) => void;
+  /** Handles a plain click in place. Without it the links just open the page. */
+  onSelect?: (page: number) => void;
 }
 
-/** Real links, so a page can be opened in a new tab; a plain click is handled in place. */
+/** Real links, so a page can be opened in a new tab. */
 export function Pagination({ page, pageCount, getHref, onSelect }: PaginationProps) {
   if (pageCount <= 1) return null;
 
-  function handleClick(event: MouseEvent, target: number) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    onSelect(target);
-  }
+  // Server Components may render this too, so there is no handler unless it is needed.
+  const handleClick =
+    onSelect &&
+    ((event: MouseEvent, target: number) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      onSelect(target);
+    });
 
   return (
     <nav aria-label="Stránkování">
@@ -27,7 +31,7 @@ export function Pagination({ page, pageCount, getHref, onSelect }: PaginationPro
               href={getHref(number)}
               aria-label={`Strana ${number}`}
               aria-current={number === page ? "page" : undefined}
-              onClick={(event) => handleClick(event, number)}
+              onClick={handleClick && ((event) => handleClick(event, number))}
               className={cn(
                 "flex size-10.5 items-center justify-center rounded-pill border font-semibold transition-colors",
                 number === page ? "border-ink bg-ink text-paper" : "border-line hovered:border-ink",

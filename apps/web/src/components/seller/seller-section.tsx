@@ -1,10 +1,17 @@
-import type { SellerStatus } from "@marketplace/shared";
+import { isSuspended, type SellerStatus } from "@marketplace/shared";
 import { TextLink } from "@/components/auth/text-link";
 import { Button } from "@/components/ui/button";
 import { BECOME_SELLER, COMING_SOON, SHOP_DETAILS } from "@/lib/navigation";
-import type { OwnSeller } from "@/lib/seller/data";
+import type { Seller } from "@/lib/seller/data";
+import { SellerSummary } from "./seller-summary";
 
-const STATUS_TEXTS: Record<SellerStatus, { title: string; text: string; action: string }> = {
+interface StatusText {
+  title: string;
+  text: string;
+  action: string;
+}
+
+const STATUS_TEXTS: Record<SellerStatus, StatusText> = {
   pending: {
     title: "Žádost čeká na schválení",
     text: "Výsledek uvidíte tady. Do té doby můžete údaje upravit.",
@@ -22,38 +29,15 @@ const STATUS_TEXTS: Record<SellerStatus, { title: string; text: string; action: 
   },
 };
 
-function SellerSummary({ seller }: { seller: OwnSeller }) {
-  const postalCode = seller.addressPostalCode?.replace(/^(\d{3})/, "$1\u00a0");
-  const town = [postalCode, seller.addressCity].filter(Boolean).join(" ");
-  const rows = [
-    ["Obchod", seller.name],
-    ["Adresa na webu", seller.slug],
-    ["Místo tvorby", seller.city],
-    ["Co vyrábíte", seller.craft],
-    ["Popis", seller.description],
-    ["Motto", seller.quote],
-    ["Kontaktní e-mail", seller.contactEmail],
-    ["Poštovní adresa", [seller.addressStreet, town].filter(Boolean).join(", ")],
-    ["IČO", seller.companyNumber],
-  ] as const;
-  return (
-    <dl className="mt-6 divide-y divide-line border-y border-line">
-      {rows.map(
-        ([label, value]) =>
-          value && (
-            <div key={label} className="py-3">
-              <dt className="text-small text-muted">{label}</dt>
-              <dd className="break-words whitespace-pre-line">{value}</dd>
-            </div>
-          ),
-      )}
-    </dl>
-  );
-}
+const SUSPENDED_TEXT: StatusText = {
+  title: "Váš obchod jsme pozastavili",
+  text: "Obchod ani výrobky teď nejsou na webu. Upravte údaje a požádejte o obnovení.",
+  action: "Upravit a požádat znovu",
+};
 
 /** Part of the account about selling: an invitation, or the state of the application. */
-export function SellerSection({ seller }: { seller: OwnSeller | null }) {
-  const status = seller && STATUS_TEXTS[seller.status];
+export function SellerSection({ seller }: { seller: Seller | null }) {
+  const status = seller && (isSuspended(seller) ? SUSPENDED_TEXT : STATUS_TEXTS[seller.status]);
   return (
     <section aria-labelledby="prodej" className="mt-10 border-t border-line pt-8">
       <h2 id="prodej" className="font-heading text-subtitle font-medium">
@@ -70,7 +54,11 @@ export function SellerSection({ seller }: { seller: OwnSeller | null }) {
           </p>
         </div>
       )}
-      {seller && <SellerSummary seller={seller} />}
+      {seller && (
+        <div className="mt-6">
+          <SellerSummary seller={seller} />
+        </div>
+      )}
       <Button href={seller ? SHOP_DETAILS : BECOME_SELLER} variant="secondary" className="mt-6">
         {status ? status.action : "Stát se prodejcem"}
       </Button>
