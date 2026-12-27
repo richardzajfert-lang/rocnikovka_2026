@@ -213,6 +213,14 @@ export function ComponentsShowcase() {
               error="Vyberte alespoň jeden materiál"
             />
           </State>
+          <State name="Průběh nahrávání">
+            <progress
+              aria-label="Ukázka průběhu"
+              max={100}
+              value={60}
+              className="upload-progress block h-1.5 w-full"
+            />
+          </State>
           <State name="Heslo">
             <PasswordInput label="Heslo" hint="Alespoň 10 znaků" defaultValue="tajne heslo" />
           </State>

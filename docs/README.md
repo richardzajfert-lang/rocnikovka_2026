@@ -7,7 +7,9 @@
 - Zadání úkolů: `tasks/`
 - Rozhodnutí o architektuře (ADR): [0001 Technologický stack](adr/0001-tech-stack.md),
   [0002 Schéma katalogu](adr/0002-schema-katalogu.md),
-  [0003 Čtení bez mezipaměti](adr/0003-cteni-bez-mezipameti.md)
+  [0003 Čtení bez mezipaměti](adr/0003-cteni-bez-mezipameti.md),
+  [0004 Přihlášení](adr/0004-prihlaseni.md),
+  [0005 Nahrávání fotek](adr/0005-nahravani-fotek.md)
 
 Nová významná rozhodnutí zapisujte jako další soubor v `adr/` (číslo, název, kontext,
 rozhodnutí, důsledky).

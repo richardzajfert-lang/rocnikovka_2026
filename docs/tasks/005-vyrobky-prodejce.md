@@ -1,6 +1,6 @@
 # Úkol 005: Výrobky a fotky prodejce
 
-Stav: schváleno
+Stav: hotovo
 
 ## Cíl
 

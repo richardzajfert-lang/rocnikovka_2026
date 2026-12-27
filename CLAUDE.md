@@ -87,6 +87,8 @@ pnpm db:types       # regenerate packages/shared/src/database.types.ts (after ev
   (account). Pages behind sign-in call `requireUser` themselves; `src/proxy.ts` only renews the
   session (ADR 0004)
 - Pages and actions with own products call `requireApprovedSeller`; it sends others to `/ucet`
+- Photos are redrawn in the browser (smaller, no GPS position) and uploaded by a one-time address;
+  never store the original file (ADR 0005). Delete the record first, then the file
 - Admin pages and their actions call `requireAdmin` themselves, also in `generateMetadata`; others get 404
 - `cacheComponents` stays off, otherwise unknown products answer 200 instead of 404
 
