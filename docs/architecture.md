@@ -55,13 +55,13 @@ Fotky smí být jen z bucketu `media` na adrese `NEXT_PUBLIC_SUPABASE_URL` (viz 
 
 ## Katalog v databázi
 
-| Tabulka                                    | Obsah                                                      |
-| ------------------------------------------ | ---------------------------------------------------------- |
-| `categories`, `subcategories`, `materials` | číselníky, plní je migrace                                 |
-| `products`                                 | název, popis, cena, podkategorie, rozměry, název volby     |
-| `product_variants`                         | hodnoty volby a sklad; výrobek bez volby má jednu variantu |
-| `product_materials`                        | materiály výrobku                                          |
-| `product_images`                           | cesty k fotkám v bucketu `media`                           |
+| Tabulka                                    | Obsah                                                                    |
+| ------------------------------------------ | ------------------------------------------------------------------------ |
+| `categories`, `subcategories`, `materials` | číselníky, plní je migrace                                               |
+| `products`                                 | název, popis, cena, podkategorie, rozměry, název volby, datum zveřejnění |
+| `product_variants`                         | hodnoty volby a sklad; výrobek bez volby má jednu variantu               |
+| `product_materials`                        | materiály výrobku                                                        |
+| `product_images`                           | cesty k fotkám v bucketu `media`                                         |
 
 Ukázkové prodejce a výrobky pro lokální vývoj vkládá `supabase/seed.sql`, do produkce nepatří.
 Typy v `packages/shared/src/database.types.ts` se po každé migraci generují příkazem `pnpm db:types`;

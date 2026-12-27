@@ -238,9 +238,9 @@ insert into seed_products values
 
 insert into public.products
   (seller_id, slug, title, description, price_czk, category_slug, subcategory_slug, dimensions,
-   option_name, is_published, created_at)
+   option_name, is_published, created_at, published_at)
 select s.id, p.slug, p.title, p.description, p.price_czk, p.category_slug, p.subcategory_slug,
-  p.dimensions, p.option_name, true, p.created_at
+  p.dimensions, p.option_name, true, p.created_at, p.created_at
 from seed_products p
 left join public.seller_profiles s on s.slug = p.seller_slug;
 
