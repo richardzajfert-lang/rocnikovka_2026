@@ -16,12 +16,6 @@ export function parseStatus(value: Param): SellerStatus {
   return SELLER_TABS.find(({ param }) => param === value)?.status ?? "pending";
 }
 
-/** Page number inside the list, whatever the address says. */
-export function parsePage(value: Param, pageCount: number): number {
-  const page = typeof value === "string" && /^[0-9]{1,6}$/.test(value) ? Number(value) : 1;
-  return Math.max(1, Math.min(page, pageCount));
-}
-
 export function sellerListPath(status: SellerStatus, page = 1): string {
   const params = new URLSearchParams();
   const tab = SELLER_TABS.find((item) => item.status === status);

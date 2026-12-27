@@ -11,7 +11,7 @@ export function useAuthForm<Field extends string>(
   const ref = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    ref.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    ref.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid]')?.focus();
   }, [state]);
 
   // `action` alone works without JavaScript, but React then clears the form after each submit and

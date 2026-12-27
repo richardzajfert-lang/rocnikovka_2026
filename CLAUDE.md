@@ -86,6 +86,7 @@ pnpm db:types       # regenerate packages/shared/src/database.types.ts (after ev
 - `getPublicDb` reads as an anonymous visitor (catalog), `getUserDb` as the signed-in user
   (account). Pages behind sign-in call `requireUser` themselves; `src/proxy.ts` only renews the
   session (ADR 0004)
+- Pages and actions with own products call `requireApprovedSeller`; it sends others to `/ucet`
 - Admin pages and their actions call `requireAdmin` themselves, also in `generateMetadata`; others get 404
 - `cacheComponents` stays off, otherwise unknown products answer 200 instead of 404
 

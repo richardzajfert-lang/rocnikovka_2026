@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { emailSchema } from "./auth";
+import { emptyToNull, optionalText, requiredText, withoutSpaces } from "./text";
 
 /**
  * Seller validation shared by web, mobile and (later) any API.
@@ -34,14 +35,6 @@ export function suggestSlug(name: string): string {
     .replace(/-$/, "");
 }
 
-const requiredText = (max: number, missing: string) =>
-  z.string().trim().min(1, missing).max(max, `Použijte nejvýš ${max} znaků`);
-
-/** An empty form field means "not given" and is stored as null. */
-const emptyToNull = (value: string) => value || null;
-
-const withoutSpaces = (value: string) => value.replace(/\s/g, "");
-
 /** Czech company number (IČO): 8 digits, the last one is a checksum of the others. */
 export function isValidCompanyNumber(value: string): boolean {
   if (!/^[0-9]{8}$/.test(value)) return false;
@@ -57,13 +50,7 @@ export const sellerDetailsSchema = z.object({
   city: requiredText(100, "Vyplňte město"),
   craft: requiredText(100, "Vyplňte, co vyrábíte"),
   description: requiredText(2000, "Popište svou tvorbu"),
-  quote: z
-    .string()
-    .trim()
-    .max(300, "Použijte nejvýš 300 znaků")
-    .transform(emptyToNull)
-    .nullable()
-    .default(null),
+  quote: optionalText(300),
   // Private: only the seller and admins can read everything below.
   contactEmail: emailSchema,
   addressStreet: requiredText(150, "Vyplňte ulici a číslo"),
@@ -99,11 +86,7 @@ export const sellerReviewSchema = z.discriminatedUnion("decision", [
   z.object({ decision: z.literal("approved") }),
   z.object({
     decision: z.literal("rejected"),
-    reason: z
-      .string()
-      // Browsers send line breaks as two characters, which would count twice.
-      .transform((value) => value.replace(/\r\n/g, "\n"))
-      .pipe(requiredText(1000, "Napište důvod")),
+    reason: requiredText(1000, "Napište důvod"),
   }),
 ]);
 export type SellerReview = z.infer<typeof sellerReviewSchema>;

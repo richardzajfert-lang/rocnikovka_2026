@@ -15,6 +15,8 @@ export const NEW_PASSWORD = "/nove-heslo";
 export const ACCOUNT = "/ucet";
 export const BECOME_SELLER = "/stat-se-prodejcem";
 export const SHOP_DETAILS = "/ucet/obchod";
+export const OWN_PRODUCTS = "/ucet/vyrobky";
+export const NEW_PRODUCT = "/ucet/vyrobky/novy";
 export const ADMIN_SELLERS = "/admin/prodejci";
 
 export function categoryPath(slug: string): string {
@@ -23,6 +25,11 @@ export function categoryPath(slug: string): string {
 
 export function productPath(slug: string): string {
   return `/produkt/${slug}`;
+}
+
+/** Editing by the seller; `productPath` is the public page. */
+export function ownProductPath(id: string): string {
+  return `${OWN_PRODUCTS}/${id}`;
 }
 
 export function getCategoryLinks(categories: readonly Category[]): NavLink[] {

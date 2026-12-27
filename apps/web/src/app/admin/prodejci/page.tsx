@@ -7,7 +7,6 @@ import { getSellerCounts, getSellers, type SellerListItem } from "@/lib/admin/da
 import {
   SELLERS_PER_PAGE,
   SELLER_TABS,
-  parsePage,
   parseStatus,
   sellerListPath,
   sellerReviewPath,
@@ -16,6 +15,7 @@ import { requireAdmin } from "@/lib/auth/user";
 import { formatDate } from "@/lib/format-date";
 import { joinDetails } from "@/lib/join-details";
 import { ADMIN_SELLERS } from "@/lib/navigation";
+import { parsePage } from "@/lib/page-number";
 
 // Checked here too, otherwise the title of the 404 page would tell that the page exists.
 export async function generateMetadata(): Promise<Metadata> {
