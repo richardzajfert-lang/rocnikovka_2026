@@ -11,6 +11,7 @@ import { requireAdmin } from "@/lib/auth/user";
 import { formatDateTime } from "@/lib/format-date";
 import { joinDetails } from "@/lib/join-details";
 import { getSellerForReview } from "@/lib/seller/data";
+import { isUuid } from "@/lib/uuid";
 
 // Checked here too, otherwise the title of the 404 page would tell that the page exists.
 export async function generateMetadata({
@@ -27,12 +28,10 @@ const STATUS_LABELS: Record<SellerStatus, string> = {
   rejected: "Zamítnutý",
 };
 
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-
 export default async function SellerReviewPage({ params }: PageProps<"/admin/prodejci/[id]">) {
   const { id } = await params;
   const admin = await requireAdmin(sellerReviewPath(id));
-  if (!UUID.test(id)) notFound();
+  if (!isUuid(id)) notFound();
   const [seller, reviews] = await Promise.all([getSellerForReview(id), getSellerReviews(id)]);
   if (!seller) notFound();
   const suspended = isSuspended(seller);

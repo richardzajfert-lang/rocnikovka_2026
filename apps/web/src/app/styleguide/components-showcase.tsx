@@ -9,6 +9,7 @@ import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { BlackBlock } from "@/components/ui/black-block";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { CheckboxGroup } from "@/components/ui/checkbox-group";
 import { Chip } from "@/components/ui/chip";
 import { ICON_NAMES, Icon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
@@ -17,6 +18,7 @@ import { Logo } from "@/components/ui/logo";
 import { Notice } from "@/components/ui/notice";
 import { Textarea } from "@/components/ui/textarea";
 import { PasswordInput } from "@/components/ui/password-input";
+import { Select } from "@/components/ui/select";
 import { TabLinks } from "@/components/ui/tab-links";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SAMPLE_PRODUCTS, SAMPLE_SELLER } from "@/lib/catalog/samples";
@@ -186,6 +188,30 @@ export function ComponentsShowcase() {
           </State>
           <State name="Delší text s chybou">
             <Textarea label="Popis" error="Popište svou tvorbu" />
+          </State>
+          <State name="Výběr ze seznamu">
+            <Select label="Kategorie" hint="Vyberte jednu">
+              <optgroup label="Šperky">
+                <option>Náhrdelníky</option>
+                <option>Prsteny</option>
+              </optgroup>
+            </Select>
+          </State>
+          <State name="Výběr ze seznamu s chybou">
+            <Select label="Kategorie" error="Vyberte kategorii">
+              <option value="">Vyberte kategorii</option>
+            </Select>
+          </State>
+          <State name="Skupina zaškrtávacích polí s chybou">
+            <CheckboxGroup
+              legend="Materiály"
+              name="ukazka-materialy"
+              options={[
+                { value: "drevo", label: "Dřevo" },
+                { value: "hlina", label: "Hlína" },
+              ]}
+              error="Vyberte alespoň jeden materiál"
+            />
           </State>
           <State name="Heslo">
             <PasswordInput label="Heslo" hint="Alespoň 10 znaků" defaultValue="tajne heslo" />
